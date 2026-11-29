@@ -530,6 +530,7 @@
         .pie-mail { display: block; margin-top: 10px; }
         #pd-fallo .pd-check { font-size: 26px; }
         #pd-fallo .pd-priv b { color: var(--ink); word-break: break-all; }
+        .pd-priv a, .op-nota a { color: var(--rose-d); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
     </style>
 </head>
 <body>
@@ -724,7 +725,7 @@
                 <label>Tu correo o teléfono <span>· no se publica</span><input class="campo" id="op-contacto" type="text" maxlength="80" autocomplete="email" placeholder="Para comprobar que has recibido un ramo"></label>
                 <label>Tu opinión<textarea class="campo" id="op-texto" maxlength="500" rows="4" placeholder="¿Qué te pareció? ¿Le gustó a quien lo recibió?"></textarea></label>
                 <button class="btn btn-rose" type="submit">Enviar mi opinión</button>
-                <p class="op-nota">Solo publicamos opiniones de personas que han recibido un ramo nuestro: lo comprobamos con tu correo o teléfono, que no se publica. Las publicamos tal cual nos llegan, buenas o malas, con el nombre que pongas.</p>
+                <p class="op-nota">Solo publicamos opiniones de personas que han recibido un ramo nuestro: lo comprobamos con tu correo o teléfono, que no se publica. Las publicamos tal cual nos llegan, buenas o malas, con el nombre que pongas. <a href="privacidad.html">Privacidad</a></p>
             </form>
         </div>
     </div>
@@ -770,7 +771,7 @@
 </section>
 </main>
 
-<footer><b>Pétalo Eterno</b>Ramos de flores de limpiapipas hechos a mano, con delicadeza, cariño y alegría · <span id="anio">2026</span><span id="pie-ig"></span><span class="pie-mail">¿Dudas? Escríbenos a <a href="mailto:petaloeterno026@gmail.com">petaloeterno026@gmail.com</a></span></footer>
+<footer><b>Pétalo Eterno</b>Ramos de flores de limpiapipas hechos a mano, con delicadeza, cariño y alegría · <span id="anio">2026</span><span id="pie-ig"></span><span class="pie-mail">¿Dudas? Escríbenos a <a href="mailto:petaloeterno026@gmail.com">petaloeterno026@gmail.com</a></span><span class="pie-mail"><a href="privacidad.html">Política de privacidad</a></span></footer>
 
 <div class="barra"><a class="btn btn-rose" href="#disena">Diseñar su ramo</a></div>
 <div class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pd-titulo" hidden>
@@ -786,7 +787,7 @@
             <input class="trampa" id="pd-trampa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
             <label>¿Para cuándo lo necesitas? <span>· si tienes fecha</span><input class="campo" id="pd-fecha" type="date"></label>
             <button class="btn btn-rose" type="submit" id="pd-enviar">Enviar pedido</button>
-            <p class="pd-priv">Solo usamos tus datos para contestarte sobre este pedido.</p>
+            <p class="pd-priv">Solo usamos tus datos para contestarte sobre este pedido. <a href="privacidad.html">Privacidad</a></p>
         </div>
         <div class="pd-paso pd-ok" id="pd-ok" hidden>
             <div class="pd-check" aria-hidden="true">✓</div>
@@ -842,12 +843,12 @@
         var datos = { _subject: asunto, _template: 'table', _captcha: 'false' };
         Object.keys(campos).forEach(function (k) { datos[k] = campos[k]; });
         if (/^\S+@\S+\.\S+$/.test(contacto)) datos._replyto = contacto;
-        boton.disabled = true;
+        var txt = boton.innerHTML; boton.disabled = true; boton.setAttribute('aria-busy', 'true'); boton.textContent = 'Enviando…';
         fetch(FORMULARIO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos) })
             .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }); })
             .then(listo)
             .catch(function () { document.getElementById('pd-mail').href = enCorreo(asunto, campos); mostrar('pd-fallo'); })
-            .then(function () { boton.disabled = false; });
+            .then(function () { boton.disabled = false; boton.removeAttribute('aria-busy'); boton.innerHTML = txt; });
     }
     function abrirPedido(t) {
         document.getElementById('pd-que').value = t || '';
