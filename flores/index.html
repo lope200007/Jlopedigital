@@ -409,6 +409,7 @@
         .giro.p1 { --t: translate3d(172px, 48px, -150px) rotateY(-22deg) scale(.86); z-index: 3; }
         .giro.p2 { --t: translate3d(0px, 30px, -330px) rotateY(0deg) scale(.74); z-index: 1; }
         .giro.p3 { --t: translate3d(-172px, 48px, -150px) rotateY(22deg) scale(.86); z-index: 3; }
+        .giro.p4 { --t: translate3d(0px, 40px, -470px) rotateY(0deg) scale(.66); z-index: 0; opacity: 0; pointer-events: none; }
         .giro .cuadro { cursor: pointer; }
         .giro .cuadro.zoom { cursor: zoom-in; }
         .velo { position: absolute; inset: 0; z-index: 1; background: #1E0E14; opacity: 0; pointer-events: none; }
@@ -435,6 +436,7 @@
             .giro.p1 { --t: translate3d(100px, 34px, -150px) rotateY(-22deg) scale(.8); }
             .giro.p2 { --t: translate3d(0px, 22px, -300px) rotateY(0deg) scale(.7); }
             .giro.p3 { --t: translate3d(-100px, 34px, -150px) rotateY(22deg) scale(.8); }
+            .giro.p4 { --t: translate3d(0px, 30px, -430px) rotateY(0deg) scale(.62); }
             .s-sello { right: 0; top: -24px; width: 84px; height: 84px; --t: translateZ(60px); }
             .s-sello .sello, .s-sello .sello-c { width: 84px; height: 84px; }
             .s-sello .sello-c span { width: 42px; height: 42px; font-size: 17px; }
@@ -564,10 +566,13 @@
         <div class="trio escena" id="marco">
           <div class="escena-in" id="esc-hero">
             <div class="halo" aria-hidden="true"></div>
-            <div class="slot giro p0"><div class="cuadro zoom" data-big="img/rojo.jpg"><div class="pic"><img src="img/rojo.jpg" alt="Ramo Rojo Pasión: lirios rojos con borde blanco, un tulipán rojo y capullos verdes" width="1300" height="1311" fetchpriority="high"><i class="velo"></i></div><span class="cuadro-n">Rojo Pasión</span></div></div>
-            <div class="slot giro p1"><div class="cuadro" data-big="img/rosa-1.jpg"><div class="pic"><img src="img/rosa-1.jpg" alt="Ramo Jardín Rosa: gerbera rosa, lirios rosas y blancos y margaritas" width="1400" height="1325" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Jardín Rosa</span></div></div>
-            <div class="slot giro p2"><div class="cuadro" data-big="img/girasol-1.jpg"><div class="pic"><img src="img/girasol-1.jpg" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Girasol</span></div></div>
-            <div class="slot giro p3"><div class="cuadro" data-big="img/lavanda.jpg"><div class="pic"><img src="img/lavanda.jpg" alt="Ramo Lavanda: lirios morados y lavanda de limpiapipas" width="1100" height="1127" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Lavanda</span></div></div>
+            <div class="slot giro p0" data-q="0"><div class="cuadro zoom" data-big="img/rojo.jpg"><div class="pic"><img src="img/rojo.jpg" alt="Ramo Rojo Pasión: lirios rojos con borde blanco, un tulipán rojo y capullos verdes" width="1300" height="1311" fetchpriority="high"><i class="velo"></i></div><span class="cuadro-n">Rojo Pasión</span></div></div>
+            <div class="slot giro p1" data-q="1"><div class="cuadro" data-big="img/rosa-1.jpg"><div class="pic"><img src="img/rosa-1.jpg" alt="Ramo Jardín Rosa: gerbera rosa, lirios rosas y blancos y margaritas" width="1400" height="1325" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Jardín Rosa</span></div></div>
+            <div class="slot giro p2" data-q="2"><div class="cuadro" data-big="img/sol.jpg"><div class="pic"><img src="img/sol.jpg" alt="Ramo Sol y Mariposas: girasol, lirio y tulipán naranjas en papel kraft con mariposas" width="1200" height="1600" loading="lazy" style="object-position:50% 30%"><i class="velo"></i></div><span class="cuadro-n">Sol y Mariposas</span></div></div>
+            <div class="slot giro p4" data-q="3"><div class="cuadro" data-big="img/encaje.jpg"><div class="pic"><img src="img/encaje.jpg" alt="Ramo Encaje Rosa: lirios rosas con el borde rizado y capullos" width="1200" height="1600" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Encaje Rosa</span></div></div>
+            <div class="slot giro p4" data-q="4"><div class="cuadro" data-big="img/girasol-1.jpg"><div class="pic"><img src="img/girasol-1.jpg" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Girasol</span></div></div>
+            <div class="slot giro p4" data-q="5"><div class="cuadro" data-big="img/caja-rosa.jpg"><div class="pic"><img src="img/caja-rosa.jpg" alt="Caja Rosa: gerbera, rosa, tulipán, lirio y florecitas con perlas en una caja redonda" width="1200" height="1420" loading="lazy" style="object-position:50% 25%"><i class="velo"></i></div><span class="cuadro-n">Caja Rosa</span></div></div>
+            <div class="slot giro p3" data-q="6"><div class="cuadro" data-big="img/lavanda.jpg"><div class="pic"><img src="img/lavanda.jpg" alt="Ramo Lavanda: lirios morados y lavanda de limpiapipas" width="1100" height="1127" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Lavanda</span></div></div>
             <div class="slot s-sello" aria-hidden="true"><svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="#fff" stroke="#EEDCE0"/><text font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#3A2229"><textPath href="#circ">HECHO A MANO · PARA SIEMPRE · </textPath></text></svg><div class="sello-c"><span>✿</span></div></div>
             <div class="slot s-chip"><div class="real"><i></i><div><b>Fotos reales</b><span>de nuestros ramos</span></div></div></div>
             <div class="petalos" id="petalos" aria-hidden="true"></div>
@@ -1053,23 +1058,25 @@
 
         // Carrusel de la portada: cada pocos segundos todas avanzan un puesto (derecha -> delante -> izquierda -> detrás -> derecha)
         var carr = (function () {
+            // Anillo de fotos: delante (0), derecha (1), detrás (2), izquierda (última). Las demás esperan escondidas detrás.
             var cartas = [].slice.call(document.querySelectorAll('#esc-hero .giro')); if (!cartas.length) return null;
-            var movil = window.innerWidth < 600;
+            var N = cartas.length, movil = window.innerWidth < 600;
             var POS = movil
-                ? [{ x: 0, y: 0, z: 60, a: 0, s: 1, v: 0 }, { x: 100, y: 34, z: -150, a: -22, s: .8, v: .16 }, { x: 0, y: 22, z: -300, a: 0, s: .7, v: .3 }, { x: -100, y: 34, z: -150, a: 22, s: .8, v: .16 }]
-                : [{ x: 0, y: 0, z: 60, a: 0, s: 1, v: 0 }, { x: 172, y: 48, z: -150, a: -22, s: .86, v: .16 }, { x: 0, y: 30, z: -330, a: 0, s: .74, v: .3 }, { x: -172, y: 48, z: -150, a: 22, s: .86, v: .16 }];
-            function copia(o) { return { x: o.x, y: o.y, z: o.z, a: o.a, s: o.s, v: o.v }; }
-            var st = cartas.map(function (c) { var q = +c.className.match(/\bp(\d)\b/)[1]; return { el: c, cu: c.querySelector('.cuadro'), velo: c.querySelector('.velo'), p: q, de: copia(POS[q]), a: copia(POS[q]), ya: copia(POS[q]) }; });
+                ? [{ x: 0, y: 0, z: 60, a: 0, s: 1, v: 0, o: 1 }, { x: 100, y: 34, z: -150, a: -22, s: .8, v: .16, o: 1 }, { x: 0, y: 22, z: -300, a: 0, s: .7, v: .3, o: 1 }, { x: -100, y: 34, z: -150, a: 22, s: .8, v: .16, o: 1 }, { x: 0, y: 30, z: -430, a: 0, s: .62, v: .4, o: 0 }]
+                : [{ x: 0, y: 0, z: 60, a: 0, s: 1, v: 0, o: 1 }, { x: 172, y: 48, z: -150, a: -22, s: .86, v: .16, o: 1 }, { x: 0, y: 30, z: -330, a: 0, s: .74, v: .3, o: 1 }, { x: -172, y: 48, z: -150, a: 22, s: .86, v: .16, o: 1 }, { x: 0, y: 40, z: -470, a: 0, s: .66, v: .4, o: 0 }];
+            function rol(q) { return q === 0 ? 0 : q === 1 ? 1 : q === N - 1 ? 3 : q === 2 ? 2 : 4; }
+            function copia(o) { return { x: o.x, y: o.y, z: o.z, a: o.a, s: o.s, v: o.v, o: o.o }; }
+            var st = cartas.map(function (c, i) { var q = c.dataset.q != null ? +c.dataset.q : i, r = rol(q); return { el: c, cu: c.querySelector('.cuadro'), velo: c.querySelector('.velo'), q: q, r: r, de: copia(POS[r]), a: copia(POS[r]), ya: copia(POS[r]) }; });
             var DUR = 1300, ESPERA = 3000, t0 = -1e9, ultimo = performance.now(), pausa = false;
             function suave(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
             function avanza(dir) {
                 st.forEach(function (c) {
-                    c.de = copia(c.ya); c.p = dir > 0 ? (c.p + 3) % 4 : (c.p + 1) % 4; c.a = POS[c.p];
-                    c.el.className = c.el.className.replace(/\bp\d\b/, 'p' + c.p); c.cu.classList.toggle('zoom', c.p === 0);
+                    c.de = copia(c.ya); c.q = (c.q + (dir > 0 ? N - 1 : 1)) % N; c.r = rol(c.q); c.a = POS[c.r];
+                    c.el.className = c.el.className.replace(/\bp\d\b/, 'p' + c.r); c.cu.classList.toggle('zoom', c.r === 0);
                 });
                 t0 = ultimo = performance.now(); arranca();
             }
-            st.forEach(function (c) { c.cu.addEventListener('click', function (e) { if (c.p === 0) return; e.stopPropagation(); avanza(c.p === 3 ? -1 : 1); }); });
+            st.forEach(function (c) { c.cu.addEventListener('click', function (e) { if (c.r === 0) return; e.stopPropagation(); if (c.r !== 4) avanza(c.r === 3 ? -1 : 1); }); });
             var marco = document.getElementById('marco');
             if (fino) { marco.addEventListener('pointerenter', function () { pausa = true; }); marco.addEventListener('pointerleave', function () { pausa = false; ultimo = performance.now() - ESPERA * 0.5; }); }
             document.addEventListener('visibilitychange', function () { ultimo = performance.now(); });
@@ -1080,6 +1087,8 @@
                     var v = c.ya; for (var k in v) v[k] = c.de[k] + (c.a[k] - c.de[k]) * e;
                     c.el.style.transform = 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + v.x.toFixed(1) + 'px,' + v.y.toFixed(1) + 'px,' + v.z.toFixed(1) + 'px) rotateY(' + v.a.toFixed(2) + 'deg) scale(' + v.s.toFixed(3) + ')';
                     c.el.style.zIndex = Math.round(500 + v.z);
+                    c.el.style.opacity = v.o.toFixed(3);
+                    c.el.style.pointerEvents = v.o < .5 ? 'none' : '';
                     c.velo.style.opacity = v.v.toFixed(3);
                 });
             };
