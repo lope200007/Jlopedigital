@@ -17,11 +17,11 @@
     <meta property="og:locale" content="es_ES">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"Pétalo Eterno","description":"Ramos de flores de limpiapipas hechos a mano que no se marchitan, con el nombre en la tarjeta.","url":"https://petaloeterno.vercel.app/","logo":"https://petaloeterno.vercel.app/img/logo-480.jpg","image":["https://petaloeterno.vercel.app/img/compartir.jpg","https://petaloeterno.vercel.app/img/rojo.jpg"],"email":"petaloeterno026@gmail.com","founder":{"@type":"Person","name":"Raissa"}}</script>
     <link rel="canonical" href="https://petaloeterno.vercel.app/">
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
     <link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -533,6 +533,20 @@
         #pd-fallo .pd-check { font-size: 26px; }
         #pd-fallo .pd-priv b { color: var(--ink); word-break: break-all; }
         .pd-priv a, .op-nota a { color: var(--rose-d); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+        /* Móvil: título y carrusel en la primera pantalla; el texto y los botones, justo debajo */
+        @media (max-width: 759px) {
+            .hero { padding-top: 22px; }
+            .hero .wrap { gap: 0; }
+            .hero-txt { display: contents; }
+            .hero .pill { order: 1; justify-self: start; margin-bottom: 14px; }
+            .hero h1 { order: 2; }
+            .hero #marco { order: 3; margin-top: 22px; }
+            .hero .s-sello { top: 6px; }
+            .hero .lead { order: 4; margin-top: 6px; }
+            .hero .cta { order: 5; }
+            .hero .ventajas { order: 6; }
+        }
+        .tams button { min-height: 44px; }
     </style>
 </head>
 <body>
@@ -549,10 +563,10 @@
 <main>
 <section class="hero">
     <div class="wrap">
-        <div>
+        <div class="hero-txt">
             <span class="pill"><b>Hecho a mano</b> Pétalo a pétalo</span>
             <h1>Regala flores que <span class="subraya"><em>nunca</em><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3,14 C50,4 120,2 197,10" stroke="#E0708F" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> se marchitan.</h1>
-            <p class="lead">Lirios, gerberas, tulipanes y lavanda hechos a mano con limpiapipas de terciopelo. Tú eliges las flores, los colores y su nombre en la tarjeta. Quien lo reciba lo tendrá a la vista cada día, no una semana.</p>
+            <p class="lead">Lirios, girasoles, rosas, gerberas y tulipanes hechos a mano con limpiapipas de terciopelo. Tú eliges las flores, los colores y su nombre en la tarjeta. Quien lo reciba lo tendrá a la vista cada día, no una semana.</p>
             <div class="cta">
                 <a class="btn btn-rose" href="#disena">Diseñar su ramo</a>
                 <a class="btn btn-line" href="#ramos">Ver ramos reales</a>
@@ -566,13 +580,13 @@
         <div class="trio escena" id="marco">
           <div class="escena-in" id="esc-hero">
             <div class="halo" aria-hidden="true"></div>
-            <div class="slot giro p0" data-q="0"><div class="cuadro zoom" data-big="img/rojo.jpg"><div class="pic"><img src="img/rojo.jpg" alt="Ramo Rojo Pasión: lirios rojos con borde blanco, un tulipán rojo y capullos verdes" width="1300" height="1311" fetchpriority="high"><i class="velo"></i></div><span class="cuadro-n">Rojo Pasión</span></div></div>
-            <div class="slot giro p1" data-q="1"><div class="cuadro" data-big="img/rosa-1.jpg"><div class="pic"><img src="img/rosa-1.jpg" alt="Ramo Jardín Rosa: gerbera rosa, lirios rosas y blancos y margaritas" width="1400" height="1325" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Jardín Rosa</span></div></div>
-            <div class="slot giro p2" data-q="2"><div class="cuadro" data-big="img/sol.jpg"><div class="pic"><img src="img/sol.jpg" alt="Ramo Sol y Mariposas: girasol, lirio y tulipán naranjas en papel kraft con mariposas" width="1200" height="1600" loading="lazy" style="object-position:50% 30%"><i class="velo"></i></div><span class="cuadro-n">Sol y Mariposas</span></div></div>
-            <div class="slot giro p4" data-q="3"><div class="cuadro" data-big="img/encaje.jpg"><div class="pic"><img src="img/encaje.jpg" alt="Ramo Encaje Rosa: lirios rosas con el borde rizado y capullos" width="1200" height="1600" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Encaje Rosa</span></div></div>
-            <div class="slot giro p4" data-q="4"><div class="cuadro" data-big="img/girasol-1.jpg"><div class="pic"><img src="img/girasol-1.jpg" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Girasol</span></div></div>
-            <div class="slot giro p4" data-q="5"><div class="cuadro" data-big="img/caja-rosa.jpg"><div class="pic"><img src="img/caja-rosa.jpg" alt="Caja Rosa: gerbera, rosa, tulipán, lirio y florecitas con perlas en una caja redonda" width="1200" height="1420" loading="lazy" style="object-position:50% 25%"><i class="velo"></i></div><span class="cuadro-n">Caja Rosa</span></div></div>
-            <div class="slot giro p3" data-q="6"><div class="cuadro" data-big="img/lavanda.jpg"><div class="pic"><img src="img/lavanda.jpg" alt="Ramo Lavanda: lirios morados y lavanda de limpiapipas" width="1100" height="1127" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Lavanda</span></div></div>
+            <div class="slot giro p0" data-q="0"><div class="cuadro zoom" data-big="img/rojo.jpg"><div class="pic"><img src="img/rojo-700.jpg" srcset="img/rojo-700.jpg 700w, img/rojo.jpg 1300w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Rojo Pasión: lirios rojos con borde blanco, un tulipán rojo y capullos verdes" width="1300" height="1311" fetchpriority="high"><i class="velo"></i></div><span class="cuadro-n">Rojo Pasión</span></div></div>
+            <div class="slot giro p1" data-q="1"><div class="cuadro" data-big="img/rosa-1.jpg"><div class="pic"><img src="img/rosa-1-700.jpg" srcset="img/rosa-1-700.jpg 700w, img/rosa-1.jpg 1400w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Jardín Rosa: gerbera rosa, lirios rosas y blancos y margaritas" width="1400" height="1325" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Jardín Rosa</span></div></div>
+            <div class="slot giro p2" data-q="2"><div class="cuadro" data-big="img/sol.jpg"><div class="pic"><img src="img/sol-700.jpg" srcset="img/sol-700.jpg 700w, img/sol.jpg 1200w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Sol y Mariposas: girasol, lirio y tulipán naranjas en papel kraft con mariposas" width="1200" height="1600" loading="lazy" style="object-position:50% 30%"><i class="velo"></i></div><span class="cuadro-n">Sol y Mariposas</span></div></div>
+            <div class="slot giro p4" data-q="3"><div class="cuadro" data-big="img/encaje.jpg"><div class="pic"><img src="img/encaje-700.jpg" srcset="img/encaje-700.jpg 700w, img/encaje.jpg 1200w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Encaje Rosa: lirios rosas con el borde rizado y capullos" width="1200" height="1600" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Encaje Rosa</span></div></div>
+            <div class="slot giro p4" data-q="4"><div class="cuadro" data-big="img/girasol-1.jpg"><div class="pic"><img src="img/girasol-1-700.jpg" srcset="img/girasol-1-700.jpg 700w, img/girasol-1.jpg 1300w" sizes="(max-width: 520px) 192px, 264px" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Girasol</span></div></div>
+            <div class="slot giro p4" data-q="5"><div class="cuadro" data-big="img/caja-rosa.jpg"><div class="pic"><img src="img/caja-rosa-700.jpg" srcset="img/caja-rosa-700.jpg 700w, img/caja-rosa.jpg 1200w" sizes="(max-width: 520px) 192px, 264px" alt="Caja Rosa: gerbera, rosa, tulipán, lirio y florecitas con perlas en una caja redonda" width="1200" height="1420" loading="lazy" style="object-position:50% 25%"><i class="velo"></i></div><span class="cuadro-n">Caja Rosa</span></div></div>
+            <div class="slot giro p3" data-q="6"><div class="cuadro" data-big="img/lavanda.jpg"><div class="pic"><img src="img/lavanda-700.jpg" srcset="img/lavanda-700.jpg 700w, img/lavanda.jpg 1100w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Lavanda: lirios morados y lavanda de limpiapipas" width="1100" height="1127" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Lavanda</span></div></div>
             <div class="slot s-sello" aria-hidden="true"><svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="#fff" stroke="#EEDCE0"/><text font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#3A2229"><textPath href="#circ">HECHO A MANO · PARA SIEMPRE · </textPath></text></svg><div class="sello-c"><span>✿</span></div></div>
             <div class="slot s-chip"><div class="real"><i></i><div><b>Fotos reales</b><span>de nuestros ramos</span></div></div></div>
             <div class="petalos" id="petalos" aria-hidden="true"></div>
@@ -597,7 +611,7 @@
             <div class="halo" aria-hidden="true"></div>
             <div class="grosor g-rect" aria-hidden="true"></div>
             <span class="real-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto real</span>
-            <div class="foto principal zoom" data-big="img/girasol-1.jpg"><img src="img/girasol-1.jpg" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"></div>
+            <div class="foto principal zoom" data-big="img/girasol-1.jpg"><img src="img/girasol-1-700.jpg" srcset="img/girasol-1-700.jpg 700w, img/girasol-1.jpg 1300w" sizes="(min-width: 760px) 470px, 80vw" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"></div>
             <div class="polaroid zoom" data-big="img/girasol-2.jpg"><div class="foto"><img src="img/girasol-2.jpg" alt="El mismo girasol visto desde otro ángulo" loading="lazy"></div><span>desde otro lado</span></div>
           </div>
         </div>
@@ -687,7 +701,7 @@
             <div class="paso-p rv"><div class="ilu" id="ilu1"></div><div><h3>Elegimos los colores</h3><p>Limpiapipas de terciopelo en los tonos de tu ramo.</p></div></div>
             <div class="paso-p rv"><div class="ilu" id="ilu2"></div><div><h3>Doblamos cada pétalo</h3><p>Uno a uno, con sus estrías y su forma.</p></div></div>
             <div class="paso-p rv"><div class="ilu" id="ilu3"></div><div><h3>Montamos la flor</h3><p>Pétalos, estambres y tallo, hasta que parece de verdad.</p></div></div>
-            <div class="paso-p rv"><div class="ilu f"><div class="foto"><img src="img/rosa-1.jpg" alt="Ramo terminado de gerbera y lirios rosas, envuelto en papel" loading="lazy"></div></div><div><h3>Lo envolvemos</h3><p>Papel de floristería en capas, listo para regalar.</p></div></div>
+            <div class="paso-p rv"><div class="ilu f"><div class="foto"><img src="img/rosa-1-700.jpg" alt="Ramo terminado de gerbera y lirios rosas, envuelto en papel" loading="lazy"></div></div><div><h3>Lo envolvemos</h3><p>Papel de floristería en capas, listo para regalar.</p></div></div>
         </div>
     </div>
 </section>
@@ -905,7 +919,7 @@
           base: { flor: 'mezcla', color: 'rosa', color2: 'blanco', papel: 'blanco', tam: 'mediano', gerbera: true, lavanda: false, perlas: false, tarjeta: false } },
         { id: 'lavanda', n: 'Lavanda', d: 'Para quien te da calma. Lirios morados y lavanda en dos tonos, en papel kraft con mariposas.', tag: 'Nuevo', fotos: ['img/lavanda.jpg'], lleva: ['Lirios', 'Lavanda', 'Papel kraft'],
           base: { flor: 'lirios', color: 'morado', color2: 'lila', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: true, perlas: false, tarjeta: false } },
-        { id: 'rojo', n: 'Rojo Pasión', d: 'Para decir «te quiero» sin decir nada. Lirios rojos con borde blanco, un tulipán rojo y capullos verdes.', tag: 'Para San Valentín', fotos: ['img/rojo.jpg'], lleva: ['Lirios', 'Tulipán', 'Capullos'],
+        { id: 'rojo', n: 'Rojo Pasión', d: 'Para decir «te quiero» sin decir nada. Lirios rojos con borde blanco, un tulipán rojo y capullos verdes.', tag: (function () { var d = new Date(), mes = d.getMonth(); return mes >= 10 ? 'Para Navidad' : (mes === 0 || (mes === 1 && d.getDate() <= 14)) ? 'Para San Valentín' : 'Para decir te quiero'; })(), fotos: ['img/rojo.jpg'], lleva: ['Lirios', 'Tulipán', 'Capullos'],
           base: { flor: 'mezcla', color: 'rojo', color2: 'blanco', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: true } },
         { id: 'sol', n: 'Sol y Mariposas', d: 'Para quien te alegra los días. Un girasol, un lirio y un tulipán naranjas, en papel kraft con mariposas y lazo dorado.', tag: 'Para alegrar el día', fotos: ['img/sol.jpg'], pos: '50% 20%', lleva: ['Girasol', 'Lirio', 'Tulipán', 'Mariposa'],
           base: { flor: 'mezcla', color: 'amarillo', color2: 'melocoton', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: false } },
@@ -914,12 +928,14 @@
         { id: 'encaje', n: 'Encaje Rosa', d: 'Para quien lo cuida todo con detalle. Lirios rosas con el borde rizado y capullos a punto de abrirse, en papel de seda rosa.', tag: 'Nuevo', fotos: ['img/encaje.jpg'], pos: '50% 45%', lleva: ['Lirios', 'Capullos', 'Borde rizado'],
           base: { flor: 'lirios', color: 'rosa', color2: 'rosaclaro', papel: 'rosa', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: false } }
     ];
+    var ANCHO = {"rojo": 1300, "rosa-1": 1400, "rosa-2": 1400, "sol": 1200, "encaje": 1200, "caja-rosa": 1200, "lavanda": 1100, "girasol-1": 1300};
+    function ligera(f) { var n = f.replace('img/', '').replace('.jpg', ''); return ANCHO[n] ? 'img/' + n + '-700.jpg' : f; }
     var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     var lista = document.getElementById('lista');
     RAMOS.forEach(function (r) {
         var card = document.createElement('article'); card.className = 'card rv';
         card.innerHTML = '<div class="foto zoom" data-big="' + r.fotos[0] + '"><span class="tag ok">' + r.tag + '</span><span class="real-t">' + CAM + 'Foto real</span>' +
-            '<img src="' + r.fotos[0] + '" alt="Ramo ' + r.n + ' de limpiapipas" loading="lazy"' + (r.pos ? ' style="object-position:' + r.pos + '"' : '') + '>' + (r.fotos[1] ? '<img class="b" src="' + r.fotos[1] + '" alt="" loading="lazy">' : '') + '</div>' +
+            '<img src="' + ligera(r.fotos[0]) + '" alt="Ramo ' + r.n + ' de limpiapipas" loading="lazy"' + (r.pos ? ' style="object-position:' + r.pos + '"' : '') + '>' + (r.fotos[1] ? '<img class="b" src="' + ligera(r.fotos[1]) + '" alt="" loading="lazy">' : '') + '</div>' +
             '<div class="in"><h3>' + r.n + '</h3><p>' + r.d + '</p><div class="lleva">' + r.lleva.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
             '<div class="tams" role="group" aria-label="Tamaño"><button aria-pressed="false" data-t="pequeño">Pequeño</button><button aria-pressed="true" data-t="mediano">Mediano</button><button aria-pressed="false" data-t="grande">Grande</button></div>' +
             '<div class="acc"><a class="btn btn-rose pedir" href="#">Quiero este</a><a class="btn btn-line crear" href="#disena">Personalizar</a></div></div>';
@@ -966,12 +982,12 @@
         res.innerHTML = 'Tu ramo: <b>' + texto() + '</b>';
         var r = RAMOS.filter(function (x) { return x.id === base; })[0], d = document.getElementById('desde');
         document.querySelectorAll('#reales button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === base ? 'true' : 'false'); });
-        if (r) { d.querySelector('img').src = r.fotos[0]; d.querySelector('span').innerHTML = 'basado en<br>' + r.n; d.classList.add('on'); } else d.classList.remove('on');
+        if (r) { d.querySelector('img').src = ligera(r.fotos[0]); d.querySelector('span').innerHTML = 'basado en<br>' + r.n; d.classList.add('on'); } else d.classList.remove('on');
     }
     document.getElementById('para').addEventListener('input', function (e) { para = e.target.value.trim(); pintar(); });
     function desdeReal(id) { var r = RAMOS.filter(function (x) { return x.id === id; })[0]; if (!r) return; Object.keys(r.base).forEach(function (k) { est[k] = r.base[k]; }); base = id; pintar(); }
     var reales = document.getElementById('reales');
-    RAMOS.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.id = r.id; b.innerHTML = '<img src="' + r.fotos[0] + '" alt="">' + r.n; b.addEventListener('click', function () { desdeReal(r.id); }); reales.appendChild(b); });
+    RAMOS.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.id = r.id; b.innerHTML = '<img src="' + ligera(r.fotos[0]) + '" alt="" loading="lazy">' + r.n; b.addEventListener('click', function () { desdeReal(r.id); }); reales.appendChild(b); });
     document.querySelectorAll('.opts[data-k]').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = g.dataset.k; if (k === 'ocasion') { est.ocasion = est.ocasion === b.dataset.v ? null : b.dataset.v; } else { est[k] = b.dataset.v; base = null; } pintar(); }); });
     document.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', function () { est[b.dataset.x] = !est[b.dataset.x]; base = null; pintar(); }); });
     document.querySelectorAll('[data-e]').forEach(function (b) { b.addEventListener('click', function () { extras[b.dataset.e] = !extras[b.dataset.e]; pintar(); }); });
