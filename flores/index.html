@@ -900,14 +900,20 @@
         { id: 'lavanda', n: 'Lavanda', d: 'Para quien te da calma. Lirios morados y lavanda en dos tonos, en papel kraft con mariposas.', tag: 'Nuevo', fotos: ['img/lavanda.jpg'], lleva: ['Lirios', 'Lavanda', 'Papel kraft'],
           base: { flor: 'lirios', color: 'morado', color2: 'lila', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: true, perlas: false, tarjeta: false } },
         { id: 'rojo', n: 'Rojo Pasión', d: 'Para decir «te quiero» sin decir nada. Lirios rojos con borde blanco, un tulipán rojo y capullos verdes.', tag: 'Para San Valentín', fotos: ['img/rojo.jpg'], lleva: ['Lirios', 'Tulipán', 'Capullos'],
-          base: { flor: 'mezcla', color: 'rojo', color2: 'blanco', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: true } }
+          base: { flor: 'mezcla', color: 'rojo', color2: 'blanco', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: true } },
+        { id: 'sol', n: 'Sol y Mariposas', d: 'Para quien te alegra los días. Un girasol, un lirio y un tulipán naranjas, en papel kraft con mariposas y lazo dorado.', tag: 'Para alegrar el día', fotos: ['img/sol.jpg'], pos: '50% 20%', lleva: ['Girasol', 'Lirio', 'Tulipán', 'Mariposa'],
+          base: { flor: 'mezcla', color: 'amarillo', color2: 'melocoton', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: false } },
+        { id: 'caja', n: 'Caja Rosa', d: 'Para quien merece un detalle con lazo. Gerbera, rosa, tulipán, lirio y florecitas con perlas, en una caja redonda de regalo.', tag: 'En caja de regalo', fotos: ['img/caja-rosa.jpg'], pos: '50% 6%', lleva: ['Gerbera', 'Rosa', 'Tulipán', 'Lirio', 'Perlas', 'Caja'],
+          base: { flor: 'mezcla', color: 'rosa', color2: 'rosaclaro', papel: 'rosa', tam: 'pequeno', gerbera: true, lavanda: false, perlas: true, tarjeta: false } },
+        { id: 'encaje', n: 'Encaje Rosa', d: 'Para quien lo cuida todo con detalle. Lirios rosas con el borde rizado y capullos a punto de abrirse, en papel de seda rosa.', tag: 'Nuevo', fotos: ['img/encaje.jpg'], pos: '50% 45%', lleva: ['Lirios', 'Capullos', 'Borde rizado'],
+          base: { flor: 'lirios', color: 'rosa', color2: 'rosaclaro', papel: 'rosa', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: false } }
     ];
     var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
     var lista = document.getElementById('lista');
     RAMOS.forEach(function (r) {
         var card = document.createElement('article'); card.className = 'card rv';
         card.innerHTML = '<div class="foto zoom" data-big="' + r.fotos[0] + '"><span class="tag ok">' + r.tag + '</span><span class="real-t">' + CAM + 'Foto real</span>' +
-            '<img src="' + r.fotos[0] + '" alt="Ramo ' + r.n + ' de limpiapipas" loading="lazy">' + (r.fotos[1] ? '<img class="b" src="' + r.fotos[1] + '" alt="" loading="lazy">' : '') + '</div>' +
+            '<img src="' + r.fotos[0] + '" alt="Ramo ' + r.n + ' de limpiapipas" loading="lazy"' + (r.pos ? ' style="object-position:' + r.pos + '"' : '') + '>' + (r.fotos[1] ? '<img class="b" src="' + r.fotos[1] + '" alt="" loading="lazy">' : '') + '</div>' +
             '<div class="in"><h3>' + r.n + '</h3><p>' + r.d + '</p><div class="lleva">' + r.lleva.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
             '<div class="tams" role="group" aria-label="Tamaño"><button aria-pressed="false" data-t="pequeño">Pequeño</button><button aria-pressed="true" data-t="mediano">Mediano</button><button aria-pressed="false" data-t="grande">Grande</button></div>' +
             '<div class="acc"><a class="btn btn-rose pedir" href="#">Quiero este</a><a class="btn btn-line crear" href="#disena">Personalizar</a></div></div>';
