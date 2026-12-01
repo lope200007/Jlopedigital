@@ -769,7 +769,7 @@
     <div class="wrap">
         <div class="ig rv">
             <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
-            <div><b>Síguenos en Instagram</b><p>Allí subimos nuestros ramos nuevos<span id="ig-user"></span>.</p></div>
+            <div><b>Síguenos en Instagram</b><p>Allí subimos nuestros ramos nuevos<span id="ig-user"></span></p></div>
             <a class="btn btn-line" href="#" id="ig-btn">Ver Instagram</a>
         </div>
     </div>
@@ -1030,12 +1030,12 @@
     });
 
     // Instagram: el usuario, sin la @ (por ejemplo: petaloeterno)
-    var INSTAGRAM = '';
+    var INSTAGRAM = 'petalo_eterno_26';
     var igBtn = document.getElementById('ig-btn');
     if (INSTAGRAM) {
         var igUrl = 'https://www.instagram.com/' + INSTAGRAM + '/';
         igBtn.href = igUrl; igBtn.target = '_blank'; igBtn.rel = 'noopener';
-        document.getElementById('ig-user').textContent = ' · @' + INSTAGRAM;
+        document.getElementById('ig-user').textContent = ': @' + INSTAGRAM;
         document.getElementById('pie-ig').innerHTML = ' · <a href="' + igUrl + '" target="_blank" rel="noopener">@' + esc(INSTAGRAM) + '</a>';
         document.getElementById('instagram').hidden = false;
     }
