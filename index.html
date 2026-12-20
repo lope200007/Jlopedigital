@@ -3,6 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <script>/* La web empieza siempre arriba del todo: sin saltar a una sección del enlace ni recordar la posición al recargar */
+    try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; if (location.hash) history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    window.addEventListener("load", function () { window.scrollTo(0, 0); });</script>
     <title>AutoWeb Studio · Webs y automatizaciones para negocios</title>
     <meta name="description" content="Páginas web, atención automática en Instagram, automatización de redes, cartas digitales y captación de clientes para todo tipo de negocios.">
     <meta name="theme-color" content="#0B0A09">
