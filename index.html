@@ -159,6 +159,17 @@
 
         /* Secciones */
         .section { padding: 110px 0; position: relative; }
+        .spot { padding: 100px 0 40px; }
+        .spot .wrap { display: grid; gap: 44px; align-items: center; }
+        .spot-txt { display: grid; gap: 18px; }
+        .spot-txt h2 { margin: 0; font-family: var(--head); font-weight: 600; font-size: clamp(38px, 6vw, 64px); letter-spacing: -0.04em; line-height: 1; }
+        .spot-txt h2 em { font-family: var(--serif); font-style: italic; font-weight: 400; color: var(--accent); letter-spacing: -0.015em; font-size: 1.1em; }
+        .spot-txt p { margin: 0; color: var(--muted); font-size: 17px; max-width: 460px; }
+        .spot-vid { position: relative; justify-self: center; width: min(100%, 340px); aspect-ratio: 9 / 16; border-radius: 28px; overflow: hidden; background: #07090D; box-shadow: 0 0 0 1px rgba(212,175,106,.28), 0 40px 90px rgba(0,0,0,.6); }
+        .spot-vid video { display: block; width: 100%; height: 100%; object-fit: cover; }
+        .spot-snd { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; padding: 11px 18px; border: 1px solid rgba(243,238,230,.22); border-radius: 99px; background: rgba(7,9,13,.78); color: var(--text); font: 500 14px/1 var(--body); cursor: pointer; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); white-space: nowrap; }
+        .spot-snd:hover { border-color: var(--accent); }
+        @media (min-width: 900px) { .spot .wrap { grid-template-columns: minmax(0, 1fr) auto; gap: 80px; } .spot-vid { width: 360px; } }
 
         /* Fondo vivo: luces que se mueven despacio, cuadrícula en la portada y grano */
         .aura { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
@@ -522,6 +533,22 @@
     <div class="row outline" id="mq2"><span>Cartas digitales<i></i></span><span>Redes sociales<i></i></span><span>Reservas por WhatsApp<i></i></span><span>Diseño a medida<i></i></span><span>Cartas digitales<i></i></span><span>Redes sociales<i></i></span><span>Reservas por WhatsApp<i></i></span><span>Diseño a medida<i></i></span></div>
 </div>
 
+<!-- Anuncio en vídeo -->
+<section class="spot" id="video">
+    <div class="wrap">
+        <div class="spot-txt">
+            <span class="tag rv">En 24 segundos</span>
+            <h2 class="rv">Mira lo que tu web puede hacer <em>por tu negocio.</em></h2>
+            <p class="rv">Precios a la vista, reservas por WhatsApp y abierta las 24 horas. Con dos trabajos reales y dos diseños de ejemplo.</p>
+            <div class="rv"><a class="btn btn-light magnet" href="https://wa.me/34644694667?text=Hola%2C%20he%20visto%20el%20v%C3%ADdeo%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero la mía</a></div>
+        </div>
+        <div class="spot-vid rv">
+            <video class="demo" id="spotv" poster="anuncio-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo de AutoWeb Studio: qué hacemos, en 24 segundos"><source src="anuncio-autoweb.webm" type="video/webm"><source src="anuncio-autoweb.mp4" type="video/mp4"></video>
+            <button class="spot-snd" id="spots" type="button" aria-pressed="false">🔊 Activar sonido</button>
+        </div>
+    </div>
+</section>
+
 <!-- Servicios -->
 <section class="section" id="servicios">
     <div class="wrap">
@@ -882,6 +909,18 @@
             es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
         }, { threshold: 0.25 }).observe(v);
     });
+
+    // Vídeo del anuncio: botón de sonido
+    (function () {
+        var v = document.getElementById('spotv'), b = document.getElementById('spots');
+        if (!v || !b) return;
+        b.addEventListener('click', function () {
+            v.muted = !v.muted;
+            if (!v.muted) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+            b.textContent = v.muted ? '🔊 Activar sonido' : '🔇 Quitar sonido';
+            b.setAttribute('aria-pressed', String(!v.muted));
+        });
+    })();
 
     // Conversación de la portada: se escribe sola y vuelve a empezar
     (function () {
