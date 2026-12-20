@@ -159,6 +159,28 @@
 
         /* Secciones */
         .section { padding: 110px 0; position: relative; }
+        .pide .wrap { max-width: 860px; }
+        .pf { display: grid; gap: 34px; margin-top: 10px; }
+        .pf fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 14px; }
+        .pf legend, .pf label.t { font-family: var(--head); font-weight: 600; font-size: 20px; letter-spacing: -0.02em; color: var(--text); padding: 0; margin-bottom: 2px; }
+        .pf legend small, .pf label.t small { font-family: var(--body); font-weight: 400; font-size: 14px; letter-spacing: 0; color: var(--muted); margin-left: 6px; }
+        .pf .two { display: grid; gap: 18px; }
+        .pf .f { display: grid; gap: 8px; }
+        .pf input[type=text], .pf input[type=tel], .pf textarea, .pf select { width: 100%; font: 400 16px/1.45 var(--body); color: var(--text); background: #12110F; border: 1px solid var(--line); border-radius: 14px; padding: 15px 16px; transition: border-color .2s ease; -webkit-appearance: none; appearance: none; }
+        .pf select { background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 22px) 52%, calc(100% - 16px) 52%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 44px; }
+        .pf textarea { min-height: 120px; resize: vertical; }
+        .pf input:focus, .pf textarea:focus, .pf select:focus { outline: none; border-color: var(--accent); }
+        .pf ::placeholder { color: #6E6B66; }
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+        .chips label { position: relative; cursor: pointer; }
+        .chips input { position: absolute; opacity: 0; pointer-events: none; }
+        .chips span { display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; font-size: 15px; color: var(--muted); transition: all .2s ease; user-select: none; }
+        .chips input:checked + span { border-color: var(--accent); color: var(--bg); background: var(--accent); font-weight: 600; }
+        .chips input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .pf .send { display: grid; gap: 14px; justify-items: start; }
+        .pf .send p { margin: 0; font-size: 14px; color: var(--muted); }
+        .pf .err { color: #E8A27A; font-size: 14px; margin: 0; min-height: 1em; }
+        @media (min-width: 720px) { .pf .two { grid-template-columns: 1fr 1fr; } }
         .spot { padding: 100px 0 40px; }
         .spot .wrap { display: grid; gap: 44px; align-items: center; }
         .spot-txt { display: grid; gap: 18px; }
@@ -836,6 +858,41 @@
 </section>
 
 <!-- Cierre -->
+<!-- Formulario: describe tu web -->
+<section class="section pide" id="pide">
+    <div class="wrap">
+        <div class="sec-head">
+            <span class="tag rv">Tu web</span>
+            <h2 class="rv">Cuéntanos cómo quieres <em>tu web.</em></h2>
+            <p class="rv">Rellénalo en dos minutos y te llega a nuestro WhatsApp tal cual. Con esto te decimos qué haríamos y cuánto cuesta.</p>
+        </div>
+        <form class="pf" id="pf" novalidate>
+            <div class="two">
+                <div class="f"><label class="t" for="pf-nombre">Tu nombre</label><input type="text" id="pf-nombre" name="nombre" autocomplete="name" maxlength="60" required></div>
+                <div class="f"><label class="t" for="pf-negocio">Nombre del negocio</label><input type="text" id="pf-negocio" name="negocio" autocomplete="organization" maxlength="80" required></div>
+            </div>
+            <fieldset><legend>¿A qué se dedica?</legend><div class="chips"><label><input type="radio" name="sector" value="Restaurante o bar"><span>Restaurante o bar</span></label><label><input type="radio" name="sector" value="Peluquería o estética"><span>Peluquería o estética</span></label><label><input type="radio" name="sector" value="Clínica o salud"><span>Clínica o salud</span></label><label><input type="radio" name="sector" value="Tienda"><span>Tienda</span></label><label><input type="radio" name="sector" value="Gimnasio"><span>Gimnasio</span></label><label><input type="radio" name="sector" value="Hotel o alojamiento"><span>Hotel o alojamiento</span></label><label><input type="radio" name="sector" value="Taller"><span>Taller</span></label><label><input type="radio" name="sector" value="Otro"><span>Otro</span></label></div></fieldset>
+            <div class="f"><label class="t" for="pf-trata">¿De qué trata tu negocio? <small>qué vendes, a quién, qué te diferencia</small></label><textarea id="pf-trata" name="trata" maxlength="600" required placeholder="Ej.: Somos una cafetería de barrio con desayunos caseros y tartas por encargo. Nuestros clientes son vecinos y gente que trabaja cerca."></textarea></div>
+            <fieldset><legend>¿Qué quieres que haga tu web? <small>marca todas las que quieras</small></legend><div class="chips"><label><input type="checkbox" name="hace" value="Enseñar precios o carta"><span>Enseñar precios o carta</span></label><label><input type="checkbox" name="hace" value="Reservas o citas por WhatsApp"><span>Reservas o citas por WhatsApp</span></label><label><input type="checkbox" name="hace" value="Vender online"><span>Vender online</span></label><label><input type="checkbox" name="hace" value="Galería de fotos"><span>Galería de fotos</span></label><label><input type="checkbox" name="hace" value="Opiniones de clientes"><span>Opiniones de clientes</span></label><label><input type="checkbox" name="hace" value="Pedir presupuesto"><span>Pedir presupuesto</span></label><label><input type="checkbox" name="hace" value="Horario y cómo llegar"><span>Horario y cómo llegar</span></label><label><input type="checkbox" name="hace" value="Respuestas automáticas en Instagram"><span>Respuestas automáticas en Instagram</span></label></div></fieldset>
+            <div class="f"><label class="t" for="pf-como">¿Cómo te la imaginas? <small>colores, estilo, webs que te gustan</small></label><textarea id="pf-como" name="como" maxlength="600" placeholder="Ej.: Colores cálidos, que se vea elegante pero cercana. Me gusta cómo se ve la web de…"></textarea></div>
+            <fieldset><legend>¿Qué tienes ya?</legend><div class="chips"><label><input type="checkbox" name="tiene" value="Logo"><span>Logo</span></label><label><input type="checkbox" name="tiene" value="Fotos de mi negocio"><span>Fotos de mi negocio</span></label><label><input type="checkbox" name="tiene" value="Instagram"><span>Instagram</span></label><label><input type="checkbox" name="tiene" value="Dominio propio (.com, .es)"><span>Dominio propio (.com, .es)</span></label><label><input type="checkbox" name="tiene" value="Nada todavía"><span>Nada todavía</span></label></div></fieldset>
+            <div class="two">
+                <div class="f"><label class="t" for="pf-tipo">Tipo de página</label><select id="pf-tipo" name="tipo"><option>Aún no lo sé</option><option>Página básica</option><option>Página media</option><option>Web profesional</option></select></div>
+                <div class="f"><label class="t" for="pf-cuando">¿Para cuándo la necesitas?</label><select id="pf-cuando" name="cuando"><option>Sin prisa</option><option>Este mes</option><option>Lo antes posible</option></select></div>
+            </div>
+            <div class="two">
+                <div class="f"><label class="t" for="pf-ig">Tu Instagram <small>si tienes</small></label><input type="text" id="pf-ig" name="ig" maxlength="40" placeholder="@tunegocio"></div>
+                <div class="f"><label class="t" for="pf-ciudad">Ciudad</label><input type="text" id="pf-ciudad" name="ciudad" autocomplete="address-level2" maxlength="50"></div>
+            </div>
+            <div class="send">
+                <p class="err" id="pf-err" role="alert"></p>
+                <button class="btn btn-light btn-big magnet" type="submit">Enviar por WhatsApp</button>
+                <p>Se abre tu WhatsApp con el mensaje ya escrito y tú decides si lo envías. Aquí no se guarda nada.</p>
+            </div>
+        </form>
+    </div>
+</section>
+
 <section class="cta">
     <div class="glow"></div>
     <div class="wrap">
@@ -844,6 +901,7 @@
         <div class="actions rv">
             <a class="btn btn-light btn-big magnet" href="https://wa.me/34644694667?text=Hola%2C%20vengo%20de%20vuestra%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">Escríbenos por WhatsApp</a>
             <a class="btn btn-line btn-big magnet" href="https://ig.me/m/auto_webstudio26" target="_blank" rel="noopener">Mensaje en Instagram</a>
+            <a class="btn btn-line btn-big magnet" href="#pide">Describe tu web</a>
         </div>
     </div>
 </section>
@@ -925,6 +983,35 @@
             es.forEach(function (e) { if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); });
         }, { threshold: 0.25 }).observe(v);
     });
+
+    // Formulario «Cuéntanos cómo quieres tu web»: arma el mensaje y abre WhatsApp
+    (function () {
+        var f = document.getElementById('pf'); if (!f) return;
+        var err = document.getElementById('pf-err');
+        function val(n) { var e = f.elements[n]; return e ? String(e.value || '').trim() : ''; }
+        function marcadas(n) { return [].slice.call(f.querySelectorAll('input[name="' + n + '"]:checked')).map(function (i) { return i.value; }); }
+        f.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var falta = [];
+            if (!val('nombre')) falta.push('tu nombre');
+            if (!val('negocio')) falta.push('el nombre del negocio');
+            if (!val('trata')) falta.push('de qué trata tu negocio');
+            if (falta.length) { err.textContent = 'Falta ' + falta.join(', ') + '.'; var p = f.querySelector(':invalid'); if (p) p.focus(); return; }
+            err.textContent = '';
+            var l = ['Hola, quiero una web para mi negocio. Os lo cuento:', '',
+                '👤 Nombre: ' + val('nombre'),
+                '🏪 Negocio: ' + val('negocio')];
+            var s = marcadas('sector'); if (s.length) l.push('📂 Sector: ' + s[0]);
+            if (val('ciudad')) l.push('📍 Ciudad: ' + val('ciudad'));
+            if (val('ig')) l.push('📸 Instagram: ' + val('ig'));
+            l.push('', '📝 De qué trata:', val('trata'));
+            var hc = marcadas('hace'); if (hc.length) l.push('', '✅ Quiero que la web:', '- ' + hc.join('\n- '));
+            if (val('como')) l.push('', '🎨 Cómo me la imagino:', val('como'));
+            var t = marcadas('tiene'); if (t.length) l.push('', '📦 Ya tengo: ' + t.join(', '));
+            l.push('', '💻 Tipo de página: ' + val('tipo'), '⏱️ Para cuándo: ' + val('cuando'));
+            window.open('https://wa.me/34644694667?text=' + encodeURIComponent(l.join('\n')), '_blank', 'noopener');
+        });
+    })();
 
     // Vídeo del anuncio: botón de sonido
     (function () {
