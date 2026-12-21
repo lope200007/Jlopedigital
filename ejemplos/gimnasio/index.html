@@ -289,7 +289,7 @@
         <h1>Entrena con plan.</h1>
         <div class="hero-pie">
             <div>
-                <p>Sala de fuerza, más de 40 clases a la semana y un entrenador que te dice qué hacer desde el primer día. Sin permanencia.</p>
+                <p>Sala de fuerza, más de 30 clases a la semana y un entrenador que te dice qué hacer desde el primer día. Sin permanencia.</p>
                 <div class="discos" aria-hidden="true"><span><i style="background:var(--red)"></i>25 kg</span><span><i style="background:var(--blue)"></i>20 kg</span><span><i style="background:var(--yellow)"></i>15 kg</span><span><i style="background:var(--green)"></i>10 kg</span></div>
             </div>
             <div class="cta"><a class="btn btn-y" href="#prueba">Prueba una clase gratis</a><a class="btn btn-line" href="#cuotas">Ver cuotas</a></div>
@@ -523,7 +523,7 @@
         0: [['10:00', 'Yoga', 'Sala 2, 60 min', 'Inés'], ['11:15', 'Ciclo indoor', 'Sala 1, 45 min', 'Rober']] };
     var cortos = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'], largos = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     var dias = document.getElementById('dias'), cols = document.getElementById('cols');
-    [1, 2, 3, 4, 5, 6, 0].forEach(function (i) {
+    [0, 1, 2, 3, 4, 5, 6].map(function (k) { return (d + k) % 7; }).forEach(function (i) {   // empieza por hoy
         var f = new Date(n); f.setDate(n.getDate() + ((i - d + 7) % 7));
         var b = document.createElement('button');
         b.className = 'dia'; b.setAttribute('role', 'tab'); b.dataset.d = i;
