@@ -156,7 +156,7 @@
         .reales button { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 5px 16px 5px 5px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14.5px; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
         .reales button img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
         .reales button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
-        .vista .desde { position: absolute; right: 18px; top: 18px; z-index: 2; width: 98px; background: #fff; padding: 5px 5px 34px; border-radius: 6px; transform: rotate(5deg); box-shadow: 0 16px 30px -16px rgba(58,34,41,.55); display: none; }
+        .vista .desde { position: absolute; right: 16px; top: 14px; pointer-events: none; z-index: 2; width: 98px; background: #fff; padding: 5px 5px 34px; border-radius: 6px; transform: rotate(5deg); box-shadow: 0 16px 30px -16px rgba(58,34,41,.55); display: none; }
         .vista .desde.on { display: block; animation: abre .4s var(--ease); }
         .vista .desde img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
         .vista .desde span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--hand); font-size: 15px; line-height: .95; color: var(--soft); }
@@ -210,6 +210,42 @@
         .lab { display: grid; gap: 26px; align-items: start; }
         .vista { position: relative; background: radial-gradient(70% 60% at 50% 45%, #fff, #F8DCE5); border-radius: 32px; border: 1px solid var(--line); padding: 30px 34px 16px; box-shadow: 0 30px 60px -44px rgba(58,34,41,.55); }
         .vista svg { width: 100%; max-width: 360px; margin: 0 auto; }
+        .vista { padding: 12px 12px 14px; }
+        .lab > * { min-width: 0; }
+        .barra { transition: transform .3s var(--ease); } .barra.fuera { transform: translateY(110%); }
+        .prueba { background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 9px 16px; text-align: center; }
+        @media (max-width: 759px) { .vista .desde { width: 74px; padding: 4px 4px 28px; right: 12px; top: 12px; } .vista .desde span { font-size: 12.5px; } }
+        .escenario { position: relative; border-radius: 22px; overflow: hidden; background: #EFE3DF url(img/r3-fondo.jpg) center top/cover; }
+        #preview { height: clamp(400px, 112vw, 560px); }
+        #preview canvas { display: block; width: 100%; height: 100%; outline: none; -webkit-user-select: none; user-select: none; }
+        #preview svg { height: 100%; }
+        .v-bot { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; }
+        .v-bot button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 6px 16px -8px rgba(58,34,41,.5); }
+        .v-bot svg { width: 20px; height: 20px; }
+        .v-bot button:disabled { opacity: .45; }
+        .v-bot button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+        .v-pista { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: rgba(58,34,41,.82); color: #fff; font-size: 13.5px; line-height: 1.35; padding: 8px 14px; border-radius: 999px; text-align: center; transition: opacity .4s ease; pointer-events: none; }
+        .v-pista.off { opacity: 0; }
+        .mesa-f { padding: 14px 4px 4px; }
+        .mf-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-height: 44px; margin-bottom: 8px; }
+        .mf-cab b { font-size: 15.5px; }
+        .mf-acc { display: flex; gap: 8px; } .mf-acc[hidden], .mf-col[hidden], .mf-sor[hidden], .bandeja[hidden] { display: none; }
+        .mf-acc button, .mf-sor { min-height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-weight: 600; font-size: 14px; }
+        .mf-acc .fuerte { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .bandeja { display: grid; grid-template-columns: repeat(7, minmax(68px, 1fr)); gap: 6px; overflow-x: auto; margin: 0 -4px 12px; padding: 4px; scrollbar-width: none; }
+        .bandeja::-webkit-scrollbar { display: none; }
+        .bandeja button { display: grid; justify-items: center; gap: 2px; padding: 4px 2px 8px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); font-size: 12.5px; font-weight: 600; transition: transform .18s var(--ease), border-color .2s ease; }
+        .bandeja button:active { transform: scale(.94); }
+        .bandeja canvas { width: 62px; height: 62px; }
+        .mf-col { display: grid; grid-template-columns: 50px 1fr; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; font-weight: 600; }
+        .chicas { gap: 6px; } .chicas .sw { width: 34px; height: 34px; position: relative; } .chicas .sw::after { content: ""; position: absolute; inset: -8px -6px; }
+        .lista-f { list-style: none; display: grid; gap: 8px; }
+        .lista-f li { display: flex; align-items: center; gap: 12px; padding: 5px 6px 5px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; }
+        .lista-f i { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line); border: 4px solid; }
+        .lista-f span { flex: 1; min-width: 0; line-height: 1.25; }
+        .lista-f button { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--blush); font-size: 20px; line-height: 1; }
+        .lista-f b { min-width: 16px; text-align: center; }
+        .lista-f .vacio { justify-content: center; padding: 14px; color: var(--soft); border-style: dashed; border-radius: 20px; text-align: center; }
         .vista .chip { position: absolute; left: 18px; top: 18px; z-index: 2; font-size: 13px; font-weight: 700; background: #fff; border-radius: 999px; padding: 6px 12px; box-shadow: 0 6px 16px -10px rgba(0,0,0,.25); }
         .vista .chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5FB27F; margin-right: 6px; vertical-align: 1px; animation: late 1.6s ease-in-out infinite; }
         @keyframes late { 50% { opacity: .3; } }
@@ -644,17 +680,28 @@
 
 <section class="disena" id="disena">
     <div class="wrap">
-        <div class="head rv"><span class="kicker">Diseña su ramo</span><h2>Tú lo diseñas. <em>Lo hacemos a mano.</em></h2><p>Parte de uno de nuestros ramos o empieza de cero: elige flores, colores y papel, y escribe su nombre. Nos llega tal cual lo ves y te contestamos con el precio y el plazo.</p></div>
+        <div class="head rv"><span class="kicker">Diseña su ramo</span><h2>Tú lo diseñas. <em>Lo hacemos a mano.</em></h2><p>Pon las flores que quieras, gíralo y toca cualquiera para cambiarle el color. Nos llega la lista exacta y te contestamos con el precio y el plazo.</p></div>
         <div class="lab">
-            <div class="vista rv"><span class="chip"><i></i>Vista previa en directo</span><div class="desde" id="desde"><img alt=""><span>basado en</span></div><div id="preview"></div><small>Dibujo orientativo: tu ramo lo hacemos a mano con limpiapipas.</small></div>
+            <div class="vista rv" id="vista">
+                <div class="escenario" id="escenario">
+                    <div id="preview"></div>
+                    <div class="desde" id="desde"><img alt=""><span>basado en</span></div>
+                    <div class="v-bot"><button type="button" id="v-atras" aria-label="Deshacer el último cambio" title="Deshacer" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -4)"/></svg></button><button type="button" id="v-cerca" aria-pressed="false" aria-label="Ver de cerca" title="Ver de cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></button><button type="button" id="v-foto" aria-label="Guardar una foto de tu ramo" title="Guardar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg></button></div>
+                    <p class="v-pista" id="v-pista">Arrastra para girarlo. Toca una flor para cambiarla.</p>
+                </div>
+                <div class="mesa-f" id="mesa-f">
+                    <div class="mf-cab"><b id="mf-t" aria-live="polite">Añade flores</b><div class="mf-acc" id="mf-acc" hidden><button type="button" id="mf-otra">Otra igual</button><button type="button" id="mf-quitar">Quitar</button><button type="button" id="mf-listo" class="fuerte">Listo</button></div><button type="button" class="mf-sor" id="mf-sor">Sorpréndeme</button></div>
+                    <div class="bandeja" id="bandeja"></div>
+                    <div class="mf-col"><span id="mf-c">Color</span><div class="opts chicas" id="mf-color"></div></div>
+                    <div class="mf-col" id="mf-b" hidden><span>Borde</span><div class="opts chicas" id="mf-borde"></div></div>
+                </div>
+                <small>Imagen orientativa: tu ramo lo hacemos a mano con limpiapipas.</small>
+            </div>
             <div class="panel rv">
                 <div class="grupo"><b>Empieza desde un ramo real <span>· o elige a tu gusto</span></b><div class="reales" id="reales"></div></div>
-                <div class="grupo"><b>Flores</b><div class="opts" data-k="flor"><button class="ch" data-v="lirios">Lirios</button><button class="ch" data-v="tulipanes">Tulipanes</button><button class="ch" data-v="mezcla">Lirios y tulipanes</button></div></div>
-                <div class="grupo"><b>Color principal <span id="t-color"></span></b><div class="opts" data-k="color"></div></div>
-                <div class="grupo"><b>Segundo color <span id="t-color2"></span></b><div class="opts" data-k="color2"></div></div>
+                <div class="grupo"><b>Tu ramo <span id="t-tam"></span></b><ul class="lista-f" id="lista-f"></ul></div>
                 <div class="grupo"><b>Papel <span id="t-papel"></span></b><div class="opts" data-k="papel"></div></div>
-                <div class="grupo"><b>Tamaño</b><div class="opts" data-k="tam"><button class="ch" data-v="pequeno">Pequeño</button><button class="ch" data-v="mediano">Mediano</button><button class="ch" data-v="grande">Grande</button></div></div>
-                <div class="grupo"><b>Añadir</b><div class="opts"><button class="ch" data-x="gerbera">Gerbera</button><button class="ch" data-x="lavanda">Lavanda</button><button class="ch" data-x="perlas">Perlas</button><button class="ch" data-x="tarjeta">Tarjeta con mensaje</button></div></div>
+                <div class="grupo"><b>Añadir</b><div class="opts"><button class="ch" data-x="verde">Hojas y rizos</button><button class="ch" data-x="perlas">Perlas</button><button class="ch" data-x="tarjeta">Tarjeta con mensaje</button></div></div>
                 <div class="grupo"><b>Para regalar <span>· extras opcionales</span></b><div class="opts"><button class="ch" data-e="bombones">Bombones</button><button class="ch" data-e="peluche">Peluche</button><button class="ch" data-e="luces">Luces</button><button class="ch" data-e="caja">Caja de regalo</button></div></div>
                 <div class="grupo"><b>¿Para quién es? <span>· saldrá en la tarjeta</span></b><input class="campo" id="para" type="text" maxlength="18" placeholder="Su nombre, por ejemplo: Lucía" autocomplete="off"><div class="opts" data-k="ocasion" style="margin-top:10px"><button class="ch" data-v="su cumpleaños">Cumpleaños</button><button class="ch" data-v="San Valentín">San Valentín</button><button class="ch" data-v="vuestro aniversario">Aniversario</button><button class="ch" data-v="el Día de la Madre">Día de la Madre</button><button class="ch" data-v="porque sí">Porque sí</button></div></div>
                 <p class="resumen" id="resumen"></p>
@@ -829,6 +876,7 @@
 <div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto en grande"><img alt=""><button type="button" aria-label="Cerrar">×</button></div>
 <div class="aviso" id="aviso" role="status"></div>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
 <script src="ramo.js"></script>
 <script>
 (function () {
@@ -859,8 +907,12 @@
     function contactoValido(c) { return /^\S+@\S+\.\S+$/.test(c) || c.replace(/\D/g, '').length >= 9; }
     function enCorreo(asunto, campos) { return 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(Object.keys(campos).map(function (k) { return k + ': ' + campos[k]; }).join('\n')); }
     function mostrar(id) { ['pd-datos', 'pd-ok', 'pd-fallo'].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); pd.hidden = false; document.documentElement.style.overflow = 'hidden'; pdForm.scrollTop = 0; }
+    // Fuera de la web publicada es una prueba: se puede rellenar todo, pero no se manda ningún correo
+    var PRUEBA = location.hostname !== 'petaloeterno.vercel.app';
+    if (PRUEBA) { var pr = document.createElement('div'); pr.className = 'prueba'; pr.textContent = 'Versión de prueba: los pedidos no se envían'; document.body.insertBefore(pr, document.body.firstChild); }
     // Envía por correo; si el servicio falla, ofrece mandarlo desde el correo del cliente con todo escrito
     function enviar(asunto, campos, contacto, boton, listo) {
+        if (PRUEBA) { listo(); return; }
         var datos = { _subject: asunto, _template: 'table', _captcha: 'false' };
         Object.keys(campos).forEach(function (k) { datos[k] = campos[k]; });
         if (/^\S+@\S+\.\S+$/.test(contacto)) datos._replyto = contacto;
@@ -954,9 +1006,24 @@
 
     // Diseñador
     var NOMBRES = { rosa: 'Rosa', rosaclaro: 'Rosa claro', lila: 'Lila', morado: 'Morado', blanco: 'Blanco', rojo: 'Rojo', amarillo: 'Amarillo', azul: 'Azul', melocoton: 'Melocotón', crema: 'Crema', negro: 'Negro', periodico: 'Periódico', panal: 'Panal rosa', ninguno: 'Ninguno' };
-    var HEX = { rosa: '#F5A3BB', rosaclaro: '#FBC4D3', blanco: '#FFFFFF', lila: '#C7A1EB', morado: '#9A69D2', rojo: '#EC5867', amarillo: '#FFD46C', azul: '#92C7F1', melocoton: '#FFBF9A' };
+    var HEX = { rosa: '#F07BA3', rosaclaro: '#F9B9C9', blanco: '#FFFFFF', lila: '#B595E8', morado: '#6A43BF', rojo: '#D41F2E', amarillo: '#FFC02E', azul: '#6FAAE8', melocoton: '#FF9F66' };
     var PAP = { blanco: '#FFFFFF', rosa: '#F8CAD7', crema: '#F3E6D4', lila: '#E6D5F5', negro: '#3A3233', panal: 'radial-gradient(circle at 3px 3px, #E7A3B7 1.4px, #F7C6D3 1.6px) 0 0/7px 7px', periodico: 'repeating-linear-gradient(0deg,#F4EFE6 0 5px,#B9B0A5 5px 6px)' };
-    var est = { flor: 'mezcla', color: 'rosa', color2: 'blanco', papel: 'blanco', tam: 'mediano', gerbera: true, lavanda: false, perlas: false, tarjeta: false, ocasion: null }, base = 'jardin', para = '';
+    // Las flores del ramo, una a una: tipo, color y color del borde
+    var TIPOS = { lirio: ['Lirio', 'lirio', 'lirios'], tulipan: ['Tulipán', 'tulipán', 'tulipanes'], rosa: ['Rosa', 'rosa', 'rosas'], gerbera: ['Gerbera', 'gerbera', 'gerberas'], girasol: ['Girasol', 'girasol', 'girasoles'], lavanda: ['Lavanda', 'lavanda', 'lavandas'], florecita: ['Margarita', 'margarita', 'margaritas'] };
+    var COMP = {
+        jardin: ['gerbera rosa', 'lirio rosaclaro', 'lirio rosa', 'lirio blanco rosa', 'florecita blanco', 'florecita rosaclaro', 'florecita blanco'],
+        cielo: ['lirio azul blanco', 'lirio azul', 'gerbera azul', 'tulipan azul', 'florecita blanco', 'lirio blanco azul', 'florecita azul'],
+        lavanda: ['lirio morado', 'lirio morado', 'lavanda lila', 'lavanda morado', 'lavanda lila', 'lavanda morado'],
+        rojo: ['lirio rojo', 'lirio rojo blanco', 'lirio rojo', 'tulipan rojo', 'lirio rojo blanco'],
+        lila: ['lirio blanco morado', 'lirio morado', 'gerbera lila', 'gerbera morado', 'lavanda lila', 'florecita lila', 'lirio lila', 'florecita morado'],
+        sol: ['girasol amarillo', 'lirio melocoton', 'tulipan melocoton'],
+        caja: ['rosa rosaclaro', 'gerbera rosaclaro', 'tulipan rosa', 'lirio rosaclaro', 'florecita rosa'],
+        encaje: ['lirio rosa', 'lirio rosaclaro rosa', 'lirio rosaclaro rosa', 'lirio rosaclaro', 'tulipan rosa', 'tulipan rosa']
+    };
+    var MAX = 16, num = 0, color = 'rosa', elegida = null, atras = [], v3 = null;
+    function nueva(t, c, b) { return { i: ++num, t: t, c: c, b: b || 'ninguno' }; }
+    function comp(id) { return COMP[id].map(function (x) { var p = x.split(' '); return nueva(p[0], p[1], p[2]); }); }
+    var est = { flores: comp('jardin'), papel: 'blanco', verde: true, perlas: false, tarjeta: false, ocasion: null }, base = 'jardin', para = '';
     var EXTRAS = { bombones: 'bombones', peluche: 'un peluche', luces: 'luces', caja: 'una caja de regalo' }, extras = {};
     function y(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
     function chips(k, mapa, extra) {
@@ -966,38 +1033,91 @@
             b.style.background = v === 'ninguno' ? 'linear-gradient(135deg,#fff 45%,#E0708F 46%,#E0708F 54%,#fff 55%)' : mapa[v]; c.appendChild(b);
         });
     }
-    chips('color', HEX); chips('color2', HEX, ['ninguno']); chips('papel', PAP);
+    function pon(el, mapa, extra) { el.dataset.k = 'tmp'; chips('tmp', mapa, extra); el.removeAttribute('data-k'); }
+    pon(document.getElementById('mf-color'), HEX); pon(document.getElementById('mf-borde'), HEX, ['ninguno']); chips('papel', PAP);
     var prev = document.getElementById('preview'), res = document.getElementById('resumen');
+    function tam() { var n = est.flores.length; return n < 6 ? 'pequeño' : n < 11 ? 'mediano' : 'grande'; }
+    function nombre(f) { return 'en ' + NOMBRES[f.c].toLowerCase() + (f.b !== 'ninguno' && f.b !== f.c ? ' con borde ' + NOMBRES[f.b].toLowerCase() : ''); }
+    function grupos() { var g = {}, o = []; est.flores.forEach(function (f) { var k = f.t + f.c + f.b; if (!g[k]) { g[k] = { f: f, n: 0 }; o.push(g[k]); } g[k].n++; }); return o; }
     function texto() {
-        var fl = { lirios: 'lirios', tulipanes: 'tulipanes', mezcla: 'lirios y tulipanes' }[est.flor];
-        var t = { pequeno: 'pequeño', mediano: 'mediano', grande: 'grande' }[est.tam];
-        var cl = NOMBRES[est.color].toLowerCase() + (est.color2 !== 'ninguno' && est.color2 !== est.color ? ' y ' + NOMBRES[est.color2].toLowerCase() : '');
         var rb = base ? RAMOS.filter(function (x) { return x.id === base; })[0] : null, ex = [];
-        if (est.gerbera) ex.push('gerbera'); if (est.lavanda) ex.push('lavanda'); if (est.perlas) ex.push('perlas'); if (est.tarjeta || para) ex.push('tarjeta con mensaje');
+        if (est.verde) ex.push('hojas y rizos'); if (est.perlas) ex.push('perlas'); if (est.tarjeta || para) ex.push('tarjeta con mensaje');
         var xt = Object.keys(EXTRAS).filter(function (k) { return extras[k]; }).map(function (k) { return EXTRAS[k]; });
         var dest = (xt.length ? '. Para regalar, con ' + y(xt) : '') + (para ? '. Es para ' + para : '') + (est.ocasion ? (para ? ', por ' : '. Es por ') + est.ocasion : '');
-        if (rb) return 'un ramo como vuestro «' + rb.n + '», en tamaño ' + t + dest;
-        return 'ramo ' + t + ' de ' + fl + ' en ' + cl + ', papel ' + NOMBRES[est.papel].toLowerCase() + (ex.length ? ', con ' + ex.join(', ') : '') + dest;
+        if (rb) return 'un ramo como vuestro «' + rb.n + '»' + dest;
+        var n = est.flores.length;
+        return 'ramo ' + tam() + ' de ' + n + (n === 1 ? ' flor' : ' flores') + ': ' + y(grupos().map(function (g) { return g.n + ' ' + TIPOS[g.f.t][g.n > 1 ? 2 : 1] + ' ' + nombre(g.f); })) + '. Papel ' + NOMBRES[est.papel].toLowerCase() + (ex.length ? ', con ' + y(ex) : '') + dest;
     }
+    function lazo() { var n = {}, m = 'rosa', k = 0; est.flores.forEach(function (f) { if (f.t === 'florecita') return; n[f.c] = (n[f.c] || 0) + 1; if (n[f.c] > k) { k = n[f.c]; m = f.c; } }); return m; }
+    function guarda() { if (v3) { var p = v3.sitios(); est.flores.forEach(function (f) { if (p[f.i]) { f.d = p[f.i].d; f.fijo = p[f.i].fijo; } }); } atras.push(JSON.stringify({ f: est.flores, b: base, p: est.papel, v: est.verde, l: est.perlas })); if (atras.length > 40) atras.shift(); }
+    function sel() { return est.flores.filter(function (f) { return f.i === elegida; })[0]; }
+    function marca(id, v) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
+    function $(id) { return document.getElementById(id); }
+    var natural = { girasol: 'amarillo', lavanda: 'lila', florecita: 'blanco' };
+    function colorDe(t) { return color === 'rosa' && natural[t] ? natural[t] : color; }
+    function minis() { if (!v3) return; document.querySelectorAll('#bandeja button').forEach(function (b) { v3.mini(b.dataset.t, colorDe(b.dataset.t), 'ninguno', b.querySelector('canvas')); }); v3.repinta(); }
     function pintar() {
-        prev.innerHTML = ramo({ id: 'pv', flor: est.flor, color: est.color, color2: est.color2, papel: est.papel, tam: est.tam, gerbera: est.gerbera, lavanda: est.lavanda, perlas: est.perlas, tarjeta: est.tarjeta || !!para, para: para, alt: 'Vista previa de tu ramo' });
+        if (elegida && !sel()) elegida = null;
+        if (v3) { v3.poner({ flores: est.flores, papel: est.papel, lazo: lazo(), verde: est.verde, perlas: est.perlas, tarjeta: est.tarjeta || !!para, para: para }); v3.elegir(elegida); }
+        else { var l = est.flores.some(function (f) { return f.t === 'lirio'; }), t = est.flores.some(function (f) { return f.t === 'tulipan'; }), c = est.flores.map(function (f) { return f.c; }); prev.innerHTML = window.WebGLRenderingContext && !sin3d ? '' : ramo({ id: 'pv', flor: l && t ? 'mezcla' : t ? 'tulipanes' : 'lirios', color: c[0] || 'rosa', color2: c[1] || 'ninguno', papel: est.papel, tam: { 'pequeño': 'pequeno', mediano: 'mediano', grande: 'grande' }[tam()], gerbera: est.flores.some(function (f) { return f.t === 'gerbera'; }), lavanda: est.flores.some(function (f) { return f.t === 'lavanda'; }), perlas: est.perlas, tarjeta: est.tarjeta || !!para, para: para, alt: 'Vista previa de tu ramo' }); }
         document.querySelectorAll('.opts[data-k]').forEach(function (g) { var k = g.dataset.k; g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === est[k] ? 'true' : 'false'); }); });
         document.querySelectorAll('[data-x]').forEach(function (b) { b.setAttribute('aria-pressed', est[b.dataset.x] ? 'true' : 'false'); });
         document.querySelectorAll('[data-e]').forEach(function (b) { b.setAttribute('aria-pressed', extras[b.dataset.e] ? 'true' : 'false'); });
-        ['color', 'color2', 'papel'].forEach(function (k) { document.getElementById('t-' + k).textContent = '· ' + NOMBRES[est[k]]; });
-        res.innerHTML = 'Tu ramo: <b>' + texto() + '</b>';
-        var r = RAMOS.filter(function (x) { return x.id === base; })[0], d = document.getElementById('desde');
+        $('t-papel').textContent = '· ' + NOMBRES[est.papel];
+        var f = sel(), n = est.flores.length;
+        $('mf-t').textContent = f ? TIPOS[f.t][0] + ' ' + nombre(f) : n >= MAX ? 'Tu ramo está completo' : 'Añade flores';
+        $('mf-acc').hidden = !f; $('mf-sor').hidden = !!f; $('bandeja').hidden = !!f; $('mf-b').hidden = !f || f.t === 'gerbera' || f.t === 'lavanda';
+        marca('mf-color', f ? f.c : color); marca('mf-borde', f ? f.b : '');
+        document.querySelectorAll('#bandeja button').forEach(function (b) { b.disabled = n >= MAX; }); $('mf-otra').disabled = n >= MAX; $('v-atras').disabled = !atras.length;
+        $('t-tam').textContent = n ? '· ' + tam() + ', ' + n + (n === 1 ? ' flor' : ' flores') : '';
+        $('lista-f').innerHTML = n ? grupos().map(function (g) { var q = TIPOS[g.f.t][0] + ' ' + nombre(g.f); return '<li><i style="background:' + HEX[g.f.c] + ';border-color:' + HEX[g.f.b === 'ninguno' ? g.f.c : g.f.b] + '"></i><span>' + q + '</span><button type="button" data-menos="' + g.f.i + '" aria-label="Quitar: ' + q + '">−</button><b>' + g.n + '</b><button type="button" data-mas="' + g.f.i + '" aria-label="Añadir: ' + q + '"' + (n >= MAX ? ' disabled' : '') + '>+</button></li>'; }).join('') : '<li class="vacio">Aún no hay flores. Toca una de la bandeja para empezar.</li>';
+        res.innerHTML = n ? 'Tu ramo: <b>' + texto() + '</b>' : '';
+        var r = RAMOS.filter(function (x) { return x.id === base; })[0], d = $('desde');
         document.querySelectorAll('#reales button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === base ? 'true' : 'false'); });
         if (r) { d.querySelector('img').src = ligera(r.fotos[0]); d.querySelector('span').innerHTML = 'basado en<br>' + r.n; d.classList.add('on'); } else d.classList.remove('on');
     }
+    function cambia(fn) { guarda(); fn(); base = null; pintar(); }
+    function anade(t, c, b) { if (est.flores.length >= MAX) return; cambia(function () { est.flores.push(nueva(t, c, b)); }); }
+    function quita(i) { cambia(function () { est.flores = est.flores.filter(function (f) { return f.i !== i; }); }); }
+    function porId(i) { return est.flores.filter(function (f) { return f.i === i; })[0]; }
+    Object.keys(TIPOS).forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.setAttribute('aria-label', 'Añadir ' + TIPOS[t][1]); b.innerHTML = '<canvas width="150" height="150" aria-hidden="true"></canvas>' + TIPOS[t][0]; b.addEventListener('click', function () { anade(t, colorDe(t)); }); $('bandeja').appendChild(b); });
+    $('mf-color').addEventListener('click', function (e) { var b = e.target.closest('button'), f = sel(); if (!b) return; if (f) cambia(function () { f.c = b.dataset.v; }); else { color = b.dataset.v; pintar(); minis(); } });
+    $('mf-borde').addEventListener('click', function (e) { var b = e.target.closest('button'), f = sel(); if (b && f) cambia(function () { f.b = b.dataset.v; }); });
+    $('mf-otra').addEventListener('click', function () { var f = sel(); if (f) anade(f.t, f.c, f.b); });
+    $('mf-quitar').addEventListener('click', function () { if (elegida) quita(elegida); });
+    $('mf-listo').addEventListener('click', function () { elegida = null; pintar(); });
+    $('lista-f').addEventListener('click', function (e) { var b = e.target.closest('button'), f; if (!b) return; if (b.dataset.menos) { f = porId(+b.dataset.menos); var u = est.flores.filter(function (x) { return x.t === f.t && x.c === f.c && x.b === f.b; }); quita(u[u.length - 1].i); } else { f = porId(+b.dataset.mas); anade(f.t, f.c, f.b); } });
+    $('v-atras').addEventListener('click', function () { var a = atras.pop(); if (!a) return; a = JSON.parse(a); est.flores = a.f; base = a.b; est.papel = a.p; est.verde = a.v; est.perlas = a.l; pintar(); });
+    $('v-cerca').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false'); if (v3) v3.cerca(on); });
+    $('v-foto').addEventListener('click', function () { if (!v3) return; var im = new Image(); im.onload = function () { v3.foto(im).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mi-ramo-petalo-eterno.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); avisar('Foto de tu ramo guardada.'); }, 'image/jpeg', .92); }; im.src = 'img/r3-fondo.jpg'; });
+    // Combinaciones de colores que quedan bien juntas
+    $('mf-sor').addEventListener('click', function () {
+        var P = [['rosa', 'rosaclaro', 'blanco'], ['morado', 'lila', 'blanco'], ['rojo', 'blanco', 'rosaclaro'], ['azul', 'blanco', 'lila'], ['amarillo', 'melocoton', 'blanco'], ['melocoton', 'rosaclaro', 'rosa']], p = P[Math.floor(Math.random() * P.length)], T = ['lirio', 'rosa', 'gerbera', 'lirio', 'tulipan', 'florecita', 'lavanda', 'florecita', 'tulipan'], n = 7 + Math.floor(Math.random() * 3), a = Math.floor(Math.random() * 3), pp = ['blanco', 'crema', p[0] === 'morado' ? 'lila' : 'rosa', 'blanco'];
+        cambia(function () { est.flores = []; for (var k = 0; k < n; k++) { var c = p[(k + a) % 3]; est.flores.push(nueva(p[0] === 'amarillo' && k === 1 ? 'girasol' : T[k], c, T[k] === 'lirio' && Math.random() > .5 ? p[(k + a + 1) % 3] : null)); } est.papel = pp[Math.floor(Math.random() * 4)]; est.verde = true; elegida = null; });
+    });
+    var sin3d = false;
+    function plano() { sin3d = true; $('vista').classList.add('sin3d'); $('v-cerca').hidden = $('v-foto').hidden = $('v-pista').hidden = true; pintar(); }
+    new IntersectionObserver(function (e) { document.querySelector('.barra').classList.toggle('fuera', e[0].isIntersecting); }, { rootMargin: '-45% 0px -45% 0px' }).observe($('disena'));
+    // El 3D se carga cuando la persona se acerca a esta parte, para no frenar el resto de la página
+    new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return; o.disconnect();
+        import('./ramo3d.js').then(function (m) {
+            var h = m.crear(prev, {
+                alTocar: function (i) { elegida = i; $('v-pista').classList.add('off'); pintar(); if (i) { $('v-pista').textContent = 'Arrastra esta flor para cambiarla de sitio.'; $('v-pista').classList.remove('off'); } },
+                alMover: function () { base = null; $('v-pista').classList.add('off'); pintar(); },
+                alCargar: function () { v3 = h; pintar(); setTimeout(minis, 60); setTimeout(function () { if (!elegida) $('v-pista').classList.add('off'); }, 9000); }
+            });
+            prev.querySelector('canvas').setAttribute('role', 'img'); prev.querySelector('canvas').setAttribute('aria-label', 'Tu ramo en 3D. Puedes cambiarlo también con la lista de flores.');
+        }).catch(function () { plano(); });
+    }, { rootMargin: '700px' }).observe(prev);
     document.getElementById('para').addEventListener('input', function (e) { para = e.target.value.trim(); pintar(); });
-    function desdeReal(id) { var r = RAMOS.filter(function (x) { return x.id === id; })[0]; if (!r) return; Object.keys(r.base).forEach(function (k) { est[k] = r.base[k]; }); base = id; pintar(); }
+    function desdeReal(id) { var r = RAMOS.filter(function (x) { return x.id === id; })[0]; if (!r) return; guarda(); est.flores = comp(id); est.papel = r.base.papel; est.perlas = r.base.perlas; est.tarjeta = r.base.tarjeta; elegida = null; base = id; pintar(); }
     var reales = document.getElementById('reales');
     RAMOS.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.id = r.id; b.innerHTML = '<img src="' + ligera(r.fotos[0]) + '" alt="" loading="lazy">' + r.n; b.addEventListener('click', function () { desdeReal(r.id); }); reales.appendChild(b); });
-    document.querySelectorAll('.opts[data-k]').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = g.dataset.k; if (k === 'ocasion') { est.ocasion = est.ocasion === b.dataset.v ? null : b.dataset.v; } else { est[k] = b.dataset.v; base = null; } pintar(); }); });
-    document.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', function () { est[b.dataset.x] = !est[b.dataset.x]; base = null; pintar(); }); });
+    document.querySelectorAll('.opts[data-k]').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = g.dataset.k; if (k === 'ocasion') { est.ocasion = est.ocasion === b.dataset.v ? null : b.dataset.v; } else { guarda(); est[k] = b.dataset.v; base = null; } pintar(); }); });
+    document.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', function () { guarda(); est[b.dataset.x] = !est[b.dataset.x]; if (b.dataset.x !== 'tarjeta') base = null; pintar(); }); });
     document.querySelectorAll('[data-e]').forEach(function (b) { b.addEventListener('click', function () { extras[b.dataset.e] = !extras[b.dataset.e]; pintar(); }); });
-    document.getElementById('pedir-diseno').addEventListener('click', function (e) { e.preventDefault(); abrirPedido('Lo he diseñado en la web: ' + texto() + '.'); });
+    document.getElementById('pedir-diseno').addEventListener('click', function (e) { e.preventDefault(); if (!est.flores.length) { avisar('Añade al menos una flor a tu ramo.'); return; } abrirPedido('Lo he diseñado en la web: ' + texto() + '.'); });
     pintar();
 
     // Opiniones: solo reales, de quien nos las mande desde el formulario. Formato de cada una:
