@@ -3,340 +3,389 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Talleres Arnal · Diseño de ejemplo de AutoWeb Studio</title>
+    <title>Talleres Arnal, diseño de ejemplo de AutoWeb Studio</title>
     <meta name="description" content="Diseño de ejemplo de una web para taller mecánico, hecho por AutoWeb Studio. El negocio es ficticio.">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#0E1B2C">
+    <meta name="theme-color" content="#E8E9E4">
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../demo.css">
     <style>
-        :root { --bg: #F3F4F6; --white: #fff; --ink: #0E1B2C; --soft: #586375; --line: #DCE0E6; --navy: #0E1B2C; --navy2: #16263B; --y: #F6B800; --y-d: #DDA400; --blue: #2148C0; --head: 'Archivo', system-ui, sans-serif; --sans: 'Inter', system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding-bottom: 76px; }
-        img { display: block; max-width: 100%; height: auto; }
-        a { color: inherit; text-decoration: none; }
+        :root {
+            --paper: #E8E9E4; --sheet: #F5F6F3; --ink: #1C2024; --steel: #5C646C; --rule: #C6CAC3; --faint: #D9DCD5;
+            --blue: #2D57C8; --signal: #F2C200; --signal-d: #D9AE00;
+            --f: 'Archivo', system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { background: var(--paper); color: var(--ink); font: 400 17px/1.6 var(--f); font-stretch: 100%; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding-bottom: 76px; }
+        img, svg, canvas { display: block; max-width: 100%; }
+        img { height: auto; }
+        a { color: inherit; }
         button, input, select, textarea { font: inherit; color: inherit; }
-        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-        h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; }
-        h2 { font-size: clamp(34px, 6.4vw, 56px); }
-        h2 em, h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--y) 62% 92%, transparent 92%); padding: 0 2px; }
-        .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
-        .kicker::before { content: ""; width: 10px; height: 10px; background: var(--y); transform: skewX(-18deg); }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 24px; border-radius: 8px; font-family: var(--head); font-weight: 700; font-size: 15.5px; border: 1.5px solid transparent; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .15s ease, border-color .25s ease; }
+        :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+        .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+        .x { font-stretch: 125%; font-weight: 800; letter-spacing: -0.035em; line-height: 0.98; }
+        h2.x { font-size: clamp(34px, 6vw, 64px); }
+        .lead { color: var(--steel); font-size: 18px; max-width: 34em; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 24px; border-radius: 6px; font-weight: 650; font-size: 16px; text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: background-color .2s, transform .2s var(--ease); }
         .btn:active { transform: scale(0.97); }
-        .btn-y { background: var(--y); color: var(--ink); }
-        .btn-navy { background: var(--navy); color: #fff; }
-        .btn-line { border-color: var(--ink); }
-        .btn-white { border-color: rgba(255,255,255,0.5); color: #fff; }
-        @media (hover: hover) { .btn-y:hover { background: #FFC62A; } .btn-navy:hover { background: var(--blue); } .btn-line:hover { background: var(--ink); color: #fff; } .btn-white:hover { background: #fff; color: var(--ink); } }
-        .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
-        .rv.in { opacity: 1; transform: none; }
-        section { padding: 80px 0; }
-        .head { max-width: 660px; margin-bottom: 38px; }
-        .head p { color: var(--soft); margin-top: 14px; font-size: 17px; }
+        .btn-signal { background: var(--signal); color: var(--ink); }
+        @media (hover: hover) { .btn-signal:hover { background: var(--signal-d); } .btn-ink:hover { background: #2C3238; } .btn-line:hover { background: var(--ink); color: var(--paper); } }
+        .btn-ink { background: var(--ink); color: var(--paper); }
+        .btn-line { border-color: var(--ink); background: transparent; }
 
         /* Cabecera */
-        .top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
-        .logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 800; font-size: 21px; letter-spacing: -0.02em; line-height: 1; }
-        .logo i { width: 34px; height: 34px; border-radius: 8px; background: var(--navy); position: relative; flex-shrink: 0; }
-        .logo i::before { content: ""; position: absolute; inset: 8px; border: 3px solid var(--y); border-radius: 50%; }
-        .logo i::after { content: ""; position: absolute; width: 4px; height: 10px; background: var(--y); left: 15px; top: 3px; }
-        .logo small { display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
-        .nav { display: none; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--soft); }
-        @media (hover: hover) { .nav a:hover { color: var(--ink); } }
-        .top .btn { min-height: 42px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
-        @media (max-width: 420px) { .logo small { display: none; } .logo { font-size: 19px; } }
+        .top { position: sticky; top: 0; z-index: 40; background: rgba(232,233,228,0.9); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--rule); }
+        .top .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .marca { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+        .marca svg { width: 30px; height: 30px; }
+        .marca b { font-stretch: 125%; font-weight: 900; font-size: 22px; letter-spacing: -0.03em; }
+        .nav { display: none; gap: 30px; font-size: 15px; font-weight: 550; }
+        .nav a { text-decoration: none; color: var(--steel); }
+        .nav a:hover { color: var(--ink); }
+        .top .btn { min-height: 42px; padding: 0 16px; font-size: 14.5px; }
 
-        /* Portada */
-        .hero { position: relative; color: #fff; background: var(--navy); min-height: min(88svh, 760px); display: flex; align-items: flex-end; overflow: hidden; padding: 0; }
-        .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; animation: acerca 18s ease-out forwards; }
-        @keyframes acerca { from { transform: scale(1.1); } to { transform: scale(1); } }
-        .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,27,44,0.2), rgba(14,27,44,0.35) 40%, rgba(14,27,44,0.96) 86%), linear-gradient(90deg, rgba(14,27,44,0.7), transparent 65%); }
-        .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 130px; padding-bottom: 38px; }
-        .estado { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; background: rgba(14,27,44,0.6); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 7px 14px; margin-bottom: 20px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-        .estado i { width: 8px; height: 8px; border-radius: 50%; background: #5BD08A; }
-        .estado.cerrado i { background: #E0A04A; }
-        .hero h1 { font-size: clamp(44px, 9.6vw, 92px); max-width: 12ch; }
-        .hero h1 em { background: none; color: var(--y); padding: 0; }
-        .hero p { font-size: clamp(17px, 2.4vw, 20px); color: rgba(255,255,255,0.86); max-width: 31em; margin: 18px 0 28px; }
-        .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
-        .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 38px; border-top: 1px solid rgba(255,255,255,0.2); }
-        .datos div { padding: 16px 0 0; font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.35; }
-        .datos div + div { padding-left: 16px; border-left: 1px solid rgba(255,255,255,0.2); }
-        .datos b { display: block; font-family: var(--head); font-weight: 800; font-size: 19px; color: #fff; line-height: 1.15; margin-bottom: 3px; }
+        /* Despiece en 3D */
+        .despiece { position: relative; height: 330vh; }
+        .stage { position: sticky; top: 64px; height: calc(100svh - 64px); overflow: hidden;
+            background-image: linear-gradient(rgba(45,87,200,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(45,87,200,0.07) 1px, transparent 1px);
+            background-size: 40px 40px; background-position: center; }
+        .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+        .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s; background: linear-gradient(90deg, rgba(232,233,228,0.94) 0%, rgba(232,233,228,0.82) 34%, rgba(232,233,228,0) 56%); }
+        .stage.sin-velo::before { opacity: 0; }
+        @media (max-width: 759px) { .stage::before { display: none; } .stage canvas { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent); } }
+        .stage .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+        .stage.nogl .foto { display: block; }
+        .intro { position: absolute; left: 20px; right: 20px; top: 22px; z-index: 3; transition: opacity .5s, transform .5s var(--ease); }
+        .intro.fuera { opacity: 0; transform: translateY(-16px); pointer-events: none; }
+        .estado { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; background: var(--sheet); border: 1px solid var(--rule); border-radius: 999px; padding: 6px 13px 6px 10px; }
+        .estado i { width: 8px; height: 8px; border-radius: 50%; background: #1F9D55; box-shadow: 0 0 0 4px rgba(31,157,85,0.18); }
+        .estado.cerrado i { background: #B4232C; box-shadow: 0 0 0 4px rgba(180,35,44,0.16); }
+        .intro h1 { font-size: clamp(38px, 10.5vw, 92px); margin: 16px 0 14px; max-width: 9.5em; }
+        .intro p { font-size: 17px; color: var(--steel); max-width: 27em; }
+        .intro .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+        .pista { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 600; color: var(--steel); transition: opacity .4s; white-space: nowrap; }
+        .pista i { width: 1px; height: 34px; background: var(--rule); position: relative; overflow: hidden; }
+        .pista i::after { content: ""; position: absolute; left: 0; top: -34px; width: 1px; height: 34px; background: var(--ink); animation: baja 1.8s var(--ease) infinite; }
+        @keyframes baja { to { top: 34px; } }
+        .pista.fuera { opacity: 0; }
 
-        .marcas { background: var(--y); color: var(--ink); padding: 18px 0; }
-        .marcas .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; justify-content: space-between; font-family: var(--head); font-weight: 700; font-size: 15.5px; }
-        .marcas span { display: inline-flex; align-items: center; gap: 8px; }
-        .marcas span::before { content: ""; width: 16px; height: 9px; border-left: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(-45deg) translateY(-2px); }
+        svg.lineas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+        svg.lineas line { stroke: var(--blue); stroke-width: 1.25; }
+        svg.lineas circle { fill: var(--sheet); stroke: var(--blue); stroke-width: 1.5; }
+        .pieza { position: absolute; z-index: 3; width: 230px; background: var(--sheet); border: 1px solid var(--rule); border-left: 3px solid var(--blue); padding: 12px 14px 13px; border-radius: 4px; opacity: 0; transform: translateY(8px); transition: opacity .35s, transform .45s var(--ease); pointer-events: none; }
+        .pieza.on { opacity: 1; transform: none; }
+        .pieza .ref { font-size: 12px; font-weight: 650; color: var(--blue); font-variant-numeric: tabular-nums; }
+        .pieza h3 { font-stretch: 112%; font-weight: 750; font-size: 18px; letter-spacing: -0.02em; line-height: 1.15; margin: 2px 0 5px; }
+        .pieza p { font-size: 14px; line-height: 1.45; color: var(--steel); }
+        .pieza b { color: var(--ink); white-space: nowrap; }
+        .cierre { position: absolute; z-index: 4; left: 20px; right: 20px; bottom: 26px; background: var(--ink); color: var(--paper); border-radius: 8px; padding: 20px; opacity: 0; transform: translateY(14px); transition: opacity .4s, transform .5s var(--ease); pointer-events: none; }
+        .cierre.on { opacity: 1; transform: none; pointer-events: auto; }
+        .cierre p { font-stretch: 112%; font-weight: 700; font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; margin-bottom: 14px; }
+        .cierre .btn { width: 100%; }
 
-        /* Servicios y precios */
-        .servs { display: grid; gap: 12px; }
-        .serv { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; align-content: start; transition: border-color .3s, box-shadow .3s; }
-        @media (hover: hover) { .serv:hover { border-color: #B9C1CD; box-shadow: 0 20px 40px -26px rgba(14,27,44,0.35); } }
-        .serv .t { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
-        .serv h3 { font-size: 21px; letter-spacing: -0.015em; }
-        .serv .precio { text-align: right; flex-shrink: 0; }
-        .serv .precio small { display: block; font-size: 11.5px; font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: 0.08em; }
-        .serv .precio b { font-family: var(--head); font-weight: 800; font-size: 26px; line-height: 1.1; }
-        .serv p { color: var(--soft); font-size: 15px; line-height: 1.5; }
-        .serv ul { list-style: none; display: grid; gap: 5px; font-size: 14px; color: var(--soft); }
-        .serv li::before { content: "— "; color: var(--blue); }
-        .serv button { justify-self: start; margin-top: 6px; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 1.5px solid var(--line); background: transparent; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
-        .serv button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
-        .serv.dest { background: var(--navy); color: #fff; border-color: var(--navy); }
-        .serv.dest p, .serv.dest ul, .serv.dest .precio small { color: rgba(255,255,255,0.72); }
-        .serv.dest .precio b { color: var(--y); }
-        .serv.dest button { border-color: rgba(255,255,255,0.3); }
-        .serv.dest button[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: var(--ink); }
-        .nota { font-size: 14px; color: var(--soft); margin-top: 20px; }
+        /* Hechos */
+        .hechos { border-block: 1px solid var(--rule); background: var(--sheet); }
+        .hechos .wrap { display: grid; grid-template-columns: 1fr; }
+        .hechos div { padding: 20px 0; border-bottom: 1px solid var(--faint); display: flex; gap: 14px; align-items: baseline; }
+        .hechos div:last-child { border-bottom: 0; }
+        .hechos b { font-stretch: 125%; font-weight: 800; font-size: 24px; letter-spacing: -0.03em; min-width: 4.4em; }
+        .hechos span { color: var(--steel); font-size: 15.5px; }
+
+        section { padding: 88px 0; }
+
+        /* Orden de trabajo */
+        .orden-head { display: grid; gap: 18px; margin-bottom: 36px; }
+        .hoja { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+        .hoja-cab { display: flex; justify-content: space-between; gap: 12px; padding: 16px 18px; border-bottom: 2px solid var(--ink); font-size: 13.5px; color: var(--steel); }
+        .hoja-cab b { color: var(--ink); font-stretch: 125%; font-weight: 800; font-size: 16px; letter-spacing: -0.01em; }
+        .fila { display: grid; grid-template-columns: 28px 1fr auto; gap: 4px 14px; align-items: start; padding: 18px; border-bottom: 1px solid var(--faint); cursor: pointer; transition: background-color .2s; }
+        .fila:last-of-type { border-bottom: 0; }
+        @media (hover: hover) { .fila:hover { background: #ECEEEA; } }
+        .fila input { appearance: none; -webkit-appearance: none; width: 24px; height: 24px; border: 2px solid var(--ink); border-radius: 4px; margin-top: 2px; display: grid; place-items: center; cursor: pointer; background: #fff; }
+        .fila input::after { content: ""; width: 11px; height: 6px; border-left: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(-45deg) translate(1px, -1px) scale(0); transition: transform .2s var(--ease); }
+        .fila input:checked { background: var(--signal); }
+        .fila input:checked::after { transform: rotate(-45deg) translate(1px, -1px) scale(1); }
+        .fila h3 { font-size: 17.5px; font-weight: 650; line-height: 1.3; }
+        .fila p { grid-column: 2; font-size: 14.5px; color: var(--steel); line-height: 1.5; }
+        .fila .pr { text-align: right; font-stretch: 112%; font-weight: 750; font-size: 19px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .fila .pr small { display: block; font-stretch: 100%; font-weight: 500; font-size: 12.5px; color: var(--steel); }
+        .total { position: sticky; bottom: 76px; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 14px 18px; background: var(--ink); color: var(--paper); border-radius: 0 0 6px 6px; }
+        .total span { font-size: 14px; color: #A9B0B6; line-height: 1.35; }
+        .total b { display: block; color: var(--paper); font-stretch: 112%; font-weight: 750; font-size: 20px; font-variant-numeric: tabular-nums; }
+        .total .btn { min-height: 46px; padding: 0 16px; font-size: 15px; flex-shrink: 0; }
+        .total .btn[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
+        .nota { font-size: 14px; color: var(--steel); margin-top: 14px; }
 
         /* Cómo trabajamos */
-        .como { background: var(--navy); color: #fff; overflow: hidden; }
-        .como .head p { color: rgba(255,255,255,0.72); }
-        .como .kicker { color: #9DB4FF; }
-        .como h2 em { background: none; color: var(--y); }
-        .como .wrap { display: grid; gap: 40px; }
-        .pasos { list-style: none; display: grid; gap: 12px; counter-reset: p; }
-        .pasos li { counter-increment: p; background: var(--navy2); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 22px; display: grid; gap: 8px; }
-        .pasos li::before { content: "0" counter(p); font-family: var(--head); font-weight: 800; font-size: 15px; color: var(--ink); background: var(--y); width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; margin-bottom: 6px; }
-        .pasos b { font-family: var(--head); font-size: 19px; }
-        .pasos span { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.5; }
-        .chat { background: #0B1522; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px; display: grid; gap: 10px; align-content: start; max-width: 420px; }
-        .chat .cab { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
-        .chat .cab i { width: 34px; height: 34px; border-radius: 50%; background: var(--y); }
-        .chat .cab b { display: block; font-size: 15px; }
-        .chat .cab span { color: rgba(255,255,255,0.55); font-size: 12.5px; }
-        .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px 14px 14px 4px; background: #1B2A40; font-size: 14.5px; line-height: 1.45; }
-        .msg.yo { justify-self: end; background: #0E3B2E; border-radius: 14px 14px 4px 14px; }
-        .msg .foto { margin-bottom: 8px; border-radius: 8px; height: 120px; background: url('../img/t-hero-s.jpg') 60% 30% / 260% no-repeat; }
-        .msg small { display: block; font-size: 11.5px; color: rgba(255,255,255,0.5); margin-top: 4px; text-align: right; }
-        .msg b.pr { color: var(--y); }
+        .como { background: var(--ink); color: var(--paper); }
+        .como .lead { color: #A9B0B6; }
+        .como-grid { display: grid; gap: 48px; margin-top: 44px; }
+        .pasos { list-style: none; display: grid; gap: 0; counter-reset: p; }
+        .pasos li { counter-increment: p; display: grid; grid-template-columns: 48px 1fr; gap: 4px 16px; padding: 22px 0; border-top: 1px solid #343A40; }
+        .pasos li::before { content: counter(p); grid-row: span 2; font-stretch: 125%; font-weight: 800; font-size: 34px; line-height: 1; color: var(--signal); }
+        .pasos b { font-size: 19px; font-weight: 650; }
+        .pasos span { color: #A9B0B6; font-size: 15.5px; }
+        .movil { width: min(330px, 100%); margin-inline: auto; background: #0B0E11; border: 1px solid #343A40; border-radius: 34px; padding: 12px; box-shadow: 0 40px 80px -40px rgba(0,0,0,0.9); }
+        .pantalla { background: #E5DDD3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M0 20h40M20 0v40' stroke='%23d8cfc3' stroke-width='1'/%3E%3C/svg%3E"); border-radius: 24px; overflow: hidden; color: #111; font-family: 'Inter', sans-serif; }
+        .wa-cab { background: #075E54; color: #fff; display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+        .wa-cab i { width: 34px; height: 34px; border-radius: 50%; background: var(--signal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9' fill='none' stroke='%231C2024' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%231C2024'/%3E%3C/svg%3E") center/70% no-repeat; }
+        .wa-cab b { display: block; font-size: 15px; } .wa-cab span { font-size: 12px; opacity: 0.8; }
+        .wa { padding: 14px 12px 18px; display: grid; gap: 8px; }
+        .msg { max-width: 88%; background: #fff; border-radius: 4px 12px 12px 12px; padding: 8px 10px 6px; font-size: 14px; line-height: 1.42; box-shadow: 0 1px 0 rgba(0,0,0,0.08); }
+        .msg small { display: block; text-align: right; font-size: 11px; color: #8A8F94; margin-top: 2px; }
+        .msg.yo { justify-self: end; background: #D9FDD3; border-radius: 12px 4px 12px 12px; }
+        .msg img { border-radius: 6px; margin-bottom: 6px; aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+        .msg .lin { display: flex; justify-content: space-between; gap: 10px; border-top: 1px dashed #D6D9DC; padding-top: 5px; margin-top: 5px; }
 
         /* ITV */
-        .itv .wrap { display: grid; gap: 34px; align-items: center; }
-        .calc { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 16px; box-shadow: 0 30px 60px -40px rgba(14,27,44,0.4); }
-        .calc label { display: grid; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
-        .calc input { min-height: 52px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 17px; font-weight: 600; background: var(--bg); width: 100%; text-transform: none; letter-spacing: 0; color: var(--ink); }
-        .calc input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
-        .resultado { border-radius: 12px; background: var(--bg); padding: 18px; display: grid; gap: 6px; }
-        .resultado small { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
-        .resultado b { font-family: var(--head); font-weight: 800; font-size: clamp(24px, 5vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
-        .resultado span { color: var(--soft); font-size: 15px; }
-        .resultado.pronto { background: #FFF4D1; }
-        .barra-itv { height: 8px; border-radius: 99px; background: #E4E7EC; overflow: hidden; margin-top: 6px; }
-        .barra-itv i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 99px; transition: width .8s var(--ease); }
-        .resultado.pronto .barra-itv i { background: var(--y-d); }
-        .calc .btn { width: 100%; }
-        .calc .letra { font-size: 13px; color: var(--soft); line-height: 1.5; }
-        .reglas { list-style: none; display: grid; gap: 0; margin-top: 22px; border-top: 1px solid var(--line); }
-        .reglas li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-        .reglas li b { font-family: var(--head); }
-        .reglas li span { color: var(--soft); text-align: right; }
+        .itv-grid { display: grid; gap: 40px; align-items: center; }
+        .calc { background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; padding: 22px; display: grid; gap: 18px; }
+        .calc label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+        .calc input { min-height: 50px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; padding: 0 14px; font-size: 16px; }
+        .pegatina { display: grid; grid-template-columns: 150px 1fr; gap: 20px; align-items: center; }
+        .pegatina svg { width: 150px; height: 150px; }
+        .pegatina b { display: block; font-stretch: 112%; font-weight: 750; font-size: 22px; letter-spacing: -0.02em; line-height: 1.2; }
+        .pegatina span { display: block; color: var(--steel); font-size: 15px; margin-top: 6px; }
+        .pegatina .pronto { color: #B4232C; font-weight: 600; }
+        .reglas { margin-top: 26px; border-top: 1px solid var(--rule); }
+        .reglas div { display: flex; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--rule); font-size: 15.5px; }
+        .reglas dd { color: var(--steel); }
+        .letra { font-size: 13px; color: var(--steel); line-height: 1.5; }
 
         /* Presupuesto */
-        .presu { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .presu .wrap { display: grid; gap: 34px; }
-        .form { display: grid; gap: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
-        .form label, .form .lbl { display: grid; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
-        .form input, .form select, .form textarea { min-height: 50px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; padding: 0 14px; font-size: 16px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ink); width: 100%; }
-        .form textarea { min-height: 96px; padding: 12px 14px; resize: vertical; line-height: 1.45; }
-        .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+        .presu { background: var(--sheet); border-top: 1px solid var(--rule); }
+        .presu-grid { display: grid; gap: 40px; }
+        .extras { list-style: none; margin-top: 30px; display: grid; gap: 18px; }
+        .extras li { display: grid; grid-template-columns: 26px 1fr; gap: 12px; font-size: 15.5px; color: var(--steel); }
+        .extras svg { width: 24px; height: 24px; color: var(--blue); }
+        .extras b { display: block; color: var(--ink); font-weight: 650; }
+        .form { display: grid; gap: 16px; }
+        .form label, .form .lbl { display: grid; gap: 7px; font-size: 14px; font-weight: 600; }
+        .form input:not([type=checkbox]), .form select, .form textarea { width: 100%; min-height: 50px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; padding: 0 14px; font-size: 16px; font-weight: 400; }
+        .form textarea { min-height: 96px; padding: 12px 14px; resize: vertical; }
+        .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--blue); outline-offset: 0; border-color: var(--blue); }
         .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
         .checks { display: flex; flex-wrap: wrap; gap: 8px; }
-        .checks label { display: block; text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 600; color: var(--ink); }
-        .checks input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
-        .checks span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
-        .checks input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
-        .checks input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
-        .sw { display: flex !important; align-items: center; gap: 12px; text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; color: var(--ink) !important; cursor: pointer; }
-        .sw input { width: 22px; height: 22px; min-height: 0; accent-color: var(--navy); flex-shrink: 0; }
-        .form .btn { width: 100%; }
-        .form small { font-size: 13.5px; color: var(--soft); text-align: center; }
-        .err { color: #B3261E; font-size: 14px; font-weight: 600; display: none; }
+        .checks label { display: block; cursor: pointer; }
+        .checks input { position: absolute; opacity: 0; pointer-events: none; }
+        .checks span { display: inline-block; padding: 9px 13px; border: 1px solid var(--rule); border-radius: 4px; background: #fff; font-weight: 500; font-size: 14.5px; }
+        .checks input:checked + span { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+        .checks input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+        .sw { display: flex !important; grid-template-columns: none; align-items: center; gap: 10px !important; font-weight: 500 !important; font-size: 15px !important; cursor: pointer; }
+        .sw input { width: 20px; height: 20px; accent-color: var(--ink); }
+        .err { display: none; color: #B4232C; font-size: 14.5px; font-weight: 600; }
         .err.on { display: block; }
-        .extras { list-style: none; display: grid; gap: 14px; margin-top: 24px; }
-        .extras li { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; }
-        .extras .ico { width: 42px; height: 42px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; color: var(--blue); }
-        .extras svg { width: 20px; height: 20px; }
-        .extras b { display: block; font-family: var(--head); font-size: 16.5px; }
-        .extras span { color: var(--soft); font-size: 14.5px; }
+        .form .btn { width: 100%; }
+        .form small { color: var(--steel); font-size: 13.5px; text-align: center; }
 
         /* Opiniones */
-        .opis { display: grid; gap: 14px; }
-        .opi { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
-        .opi .st { color: var(--y-d); letter-spacing: 3px; }
-        .opi p { font-size: 17px; line-height: 1.5; margin: 12px 0 16px; }
-        .opi span { font-size: 13.5px; color: var(--soft); }
-        .aviso { font-size: 13.5px; color: var(--soft); margin-top: 18px; }
+        .opis { display: grid; gap: 0; margin-top: 36px; border-top: 1px solid var(--rule); }
+        .opi { padding: 26px 0; border-bottom: 1px solid var(--rule); }
+        .opi p { font-stretch: 106%; font-size: 21px; line-height: 1.4; letter-spacing: -0.01em; max-width: 30em; }
+        .opi span { display: block; margin-top: 12px; font-size: 13.5px; color: var(--steel); }
+        .aviso { margin-top: 18px; font-size: 14px; color: var(--steel); }
 
-        .faq { border-top: 1px solid var(--line); }
-        .faq details { border-bottom: 1px solid var(--line); }
-        .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-family: var(--head); font-weight: 700; font-size: 17px; }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--blue); transition: transform .3s var(--ease); flex-shrink: 0; }
-        .faq details[open] summary::after { transform: rotate(45deg); }
-        .faq details p { color: var(--soft); padding: 0 0 20px; max-width: 46em; }
+        /* Preguntas */
+        .faq-grid { display: grid; gap: 30px; }
+        details { border-bottom: 1px solid var(--rule); }
+        details:first-child { border-top: 1px solid var(--rule); }
+        summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative; font-weight: 600; font-size: 17px; }
+        summary::-webkit-details-marker { display: none; }
+        summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 12px; height: 12px; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateY(-70%) rotate(45deg); transition: transform .3s var(--ease); }
+        details[open] summary::after { transform: translateY(-30%) rotate(225deg); }
+        details p { color: var(--steel); padding: 0 0 20px; max-width: 40em; font-size: 16px; }
 
-        .donde { background: var(--white); border-top: 1px solid var(--line); }
-        .donde .wrap { display: grid; gap: 30px; }
-        .horas { width: 100%; border-collapse: collapse; margin-top: 8px; }
-        .horas td { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
-        .horas td:last-child { text-align: right; font-weight: 600; }
-        .horas tr.hoy td { color: var(--blue); font-weight: 700; }
-        .mapa { border-radius: 14px; min-height: 300px; background: repeating-linear-gradient(0deg, transparent 0 46px, #E1E5EB 46px 47px), repeating-linear-gradient(90deg, transparent 0 62px, #E1E5EB 62px 63px), #F2F4F7; position: relative; display: flex; align-items: flex-end; padding: 16px; overflow: hidden; border: 1px solid var(--line); }
-        .mapa::before { content: ""; position: absolute; left: -10%; right: -10%; top: 48%; height: 26px; background: #fff; transform: rotate(-6deg); box-shadow: 0 0 0 1px #E1E5EB; }
-        .mapa::after { content: "Polígono Industrial Norte"; position: absolute; left: 18px; top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9AA3B2; }
-        .pin { position: absolute; left: 52%; top: 46%; z-index: 2; width: 34px; height: 34px; margin: -34px 0 0 -17px; background: var(--navy); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 10px 20px -6px rgba(0,0,0,0.35); }
-        .pin::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--y); }
-        .mapa .tarjeta { position: relative; z-index: 3; background: #fff; border-radius: 10px; padding: 14px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.3); }
-        .mapa .tarjeta b { display: block; font-size: 15.5px; }
-        .mapa .tarjeta span { font-size: 13.5px; color: var(--soft); }
-        .mapa .tarjeta .btn { min-height: 42px; padding: 0 16px; font-size: 14px; flex-shrink: 0; }
+        /* Dónde */
+        .donde-grid { display: grid; gap: 36px; }
+        .horas { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 16px; }
+        .horas td { padding: 12px 0; border-bottom: 1px solid var(--rule); }
+        .horas td:last-child { text-align: right; color: var(--steel); font-variant-numeric: tabular-nums; }
+        .horas tr.hoy td { font-weight: 700; color: var(--ink); }
+        .horas tr.hoy td:first-child::after { content: "hoy"; margin-left: 8px; font-size: 12px; font-weight: 700; background: var(--signal); padding: 2px 7px; border-radius: 3px; }
+        .plano { position: relative; background: var(--sheet); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+        .plano svg { width: 100%; height: auto; }
+        .plano .tarjeta { position: absolute; left: 14px; right: 14px; bottom: 14px; background: #fff; border: 1px solid var(--rule); border-radius: 6px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+        .plano .tarjeta b { display: block; } .plano .tarjeta span { font-size: 14px; color: var(--steel); }
+        .plano .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
 
-        footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 44px 0 36px; font-size: 14.5px; }
+        footer { background: var(--ink); color: #A9B0B6; padding: 48px 0 56px; font-size: 14.5px; }
         footer .wrap { display: grid; gap: 14px; }
-        footer .logo { color: #fff; }
-        footer .logo small { color: rgba(255,255,255,0.55); }
-        footer a.aw { color: var(--y); font-weight: 700; }
+        footer .marca b { color: var(--paper); }
+        footer a.aw { color: var(--signal); }
 
-        .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+        .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(232,233,228,0.95); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--rule); }
         .barra .btn { min-height: 50px; padding: 0 12px; }
 
+        @media (max-width: 759px) {
+            .stage canvas { top: 30%; height: 50% !important; }
+            .pieza { left: 20px !important; right: 20px; top: auto !important; bottom: 92px; width: auto; }
+            .cierre { bottom: 92px; }
+            .pista { bottom: 96px; }
+            .intro .cta .btn-line { display: none; }
+            svg.lineas { display: none; }
+            .intro h1 { font-size: clamp(36px, 10.4vw, 48px); }
+            .intro p { font-size: 16px; }
+        }
         @media (min-width: 760px) {
             body { padding-bottom: 0; }
             .barra { display: none; }
             .nav { display: flex; }
-            section { padding: 112px 0; }
-            .hero .wrap { padding-bottom: 60px; }
-            .datos { max-width: 680px; }
-            .servs { grid-template-columns: repeat(3, 1fr); }
-            .como .wrap { grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; }
-            .pasos { grid-template-columns: 1fr 1fr; }
-            .itv .wrap { grid-template-columns: 1fr 1fr; gap: 64px; }
-            .presu .wrap { grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
-            .opis { grid-template-columns: repeat(3, 1fr); }
-            .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; }
-            .donde .wrap { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+            .total { bottom: 0; }
+            section { padding: 128px 0; }
+            .intro { left: max(20px, calc((100% - 1180px) / 2)); right: auto; top: 12vh; width: min(560px, 46%); }
+            .intro h1 { font-size: clamp(44px, 4.9vw, 74px); font-stretch: 116%; }
+            .pista { left: auto; right: max(20px, calc((100% - 1180px) / 2)); transform: none; }
+            .cierre { left: auto; right: max(20px, calc((100% - 1180px) / 2)); bottom: 12vh; width: 380px; }
+            .hechos .wrap { grid-template-columns: repeat(3, 1fr); }
+            .hechos div { border-bottom: 0; border-right: 1px solid var(--faint); padding: 26px 24px 26px 0; }
+            .hechos div + div { padding-left: 24px; }
+            .hechos div:last-child { border-right: 0; }
+            .orden-head { grid-template-columns: 1.1fr 1fr; align-items: end; }
+            .fila { grid-template-columns: 28px minmax(0, 1.1fr) minmax(0, 1.4fr) 130px; padding: 18px 22px; }
+            .fila p { grid-column: 3; grid-row: 1; }
+            .fila .pr { grid-column: 4; grid-row: 1; }
+            .como-grid { grid-template-columns: 1.2fr 1fr; align-items: center; gap: 80px; }
+            .itv-grid { grid-template-columns: 1fr 1fr; gap: 80px; }
+            .pegatina { grid-template-columns: 190px 1fr; }
+            .pegatina svg { width: 190px; height: 190px; }
+            .presu-grid { grid-template-columns: 0.85fr 1.15fr; gap: 80px; }
+            .opis { grid-template-columns: repeat(3, 1fr); gap: 0 40px; border-top: 0; }
+            .opi { border-top: 2px solid var(--ink); border-bottom: 0; }
+            .faq-grid { grid-template-columns: 0.8fr 1.2fr; gap: 80px; }
+            .donde-grid { grid-template-columns: 0.9fr 1.1fr; gap: 80px; align-items: start; }
         }
-        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
 </head>
 <body data-demo="taller mecánico">
 
 <div class="demo-bar">
-    <a class="back" href="../../#trabajos"><img src="../../logo-aw.png" alt=""><span><b>Diseño de ejemplo</b><i> · negocio ficticio · AutoWeb Studio</i></span></a>
+    <a class="back" href="../../#trabajos"><img src="../../logo-aw.png" alt=""><span><b>Diseño de ejemplo</b><i>, negocio ficticio de AutoWeb Studio</i></span></a>
     <a class="want" data-pedir target="_blank" rel="noopener">Quiero una así</a>
 </div>
 
 <header class="top">
     <div class="wrap">
-        <a href="#" class="logo"><i></i><span>Talleres Arnal<small>Mecánica · Electricidad · Neumáticos</small></span></a>
-        <nav class="nav" aria-label="Secciones"><a href="#servicios">Servicios y precios</a><a href="#como">Cómo trabajamos</a><a href="#itv">ITV</a><a href="#donde">Horario</a></nav>
-        <a class="btn btn-y" href="#presupuesto">Pedir cita</a>
+        <a href="#" class="marca" aria-label="Talleres Arnal, inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="#1C2024"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#F2C200" stroke-width="3"/><circle cx="16" cy="16" r="2.6" fill="#F2C200"/></svg><b>Arnal</b></a>
+        <nav class="nav" aria-label="Secciones"><a href="#precios">Precios</a><a href="#como">Cómo trabajamos</a><a href="#itv">ITV</a><a href="#donde">Horario</a></nav>
+        <a class="btn btn-signal" href="#presupuesto">Pedir cita</a>
     </div>
 </header>
 
 <main>
-<section class="hero">
-    <img class="bg" src="../img/t-hero.jpg" srcset="../img/t-hero-s.jpg 800w, ../img/t-hero.jpg 1600w" sizes="100vw" alt="Mecánico revisando los bajos de un coche subido al elevador" width="1600" height="900" fetchpriority="high">
-    <div class="wrap">
-        <span class="estado" id="estado"><i></i><span>Hoy: 8:30–13:30 y 15:30–19:30</span></span>
-        <h1>Precio cerrado <em>antes de tocar</em> tu coche.</h1>
-        <p>Te mandamos el presupuesto por WhatsApp, con fotos de lo que hay que cambiar. Solo reparamos lo que tú apruebas.</p>
-        <div class="cta">
-            <a class="btn btn-y" href="#presupuesto">Pedir presupuesto</a>
-            <a class="btn btn-white" href="#" data-tel>Llamar al taller</a>
+<section class="despiece" id="despiece" style="padding:0">
+    <div class="stage" id="stage">
+        <img class="foto" src="../img/t-hero.jpg" alt="Mecánico revisando los bajos de un coche en el elevador" width="1600" height="900">
+        <div class="intro" id="intro">
+            <span class="estado" id="estado"><i></i><span>Hoy de 8:30 a 13:30 y de 15:30 a 19:30</span></span>
+            <h1 class="x">Te decimos el precio antes de tocar tu coche.</h1>
+            <p>Cada pieza que haya que cambiar te llega por WhatsApp con su foto y su precio. Solo reparamos lo que tú apruebas.</p>
+            <div class="cta"><a class="btn btn-signal" href="#presupuesto">Pedir presupuesto</a><a class="btn btn-line" href="#" data-tel>Llamar al taller</a></div>
         </div>
-        <div class="datos">
-            <div><b>24 h</b>para tu presupuesto</div>
-            <div><b>Por escrito</b>garantía en cada reparación</div>
-            <div><b>Gratis</b>coche de sustitución</div>
-        </div>
+        <svg class="lineas" id="lineas" aria-hidden="true"></svg>
+        <div class="pieza" data-i="0"><span class="ref">Pieza 1 de 5</span><h3>Neumático</h3><p>Montaje con equilibrado y válvula nueva: <b>12 € por rueda</b>. Te damos opciones de marca para tu presupuesto.</p></div>
+        <div class="pieza" data-i="1"><span class="ref">Pieza 2 de 5</span><h3>Llanta</h3><p>Si el volante vibra a partir de 100, suele estar aquí. El equilibrado va incluido en el montaje.</p></div>
+        <div class="pieza" data-i="2"><span class="ref">Pieza 3 de 5</span><h3>Disco de freno</h3><p>Si tiene escalón, se cambia junto a las pastillas. Discos y pastillas delanteros: <b>186 €</b>.</p></div>
+        <div class="pieza" data-i="3"><span class="ref">Pieza 4 de 5</span><h3>Pinza y pastillas</h3><p>Pastillas desde <b>79 € por eje</b>, con revisión del líquido de frenos.</p></div>
+        <div class="pieza" data-i="4"><span class="ref">Pieza 5 de 5</span><h3>Buje y rodamiento</h3><p>¿Un zumbido que sube con la velocidad? Lo miramos y te damos precio cerrado con tu matrícula.</p></div>
+        <div class="cierre" id="cierre"><p>Así de claro te llega el presupuesto: pieza a pieza, con foto y precio.</p><a class="btn btn-signal" href="#presupuesto">Pedir el mío</a></div>
+        <div class="pista" id="pista"><i></i>Baja y desmontamos la rueda</div>
     </div>
 </section>
 
-<div class="marcas">
-    <div class="wrap"><span>Todas las marcas</span><span>Gasolina, diésel, híbridos y eléctricos</span><span>Recambio original o equivalente</span><span>Mantienes la garantía del fabricante</span></div>
+<div class="hechos">
+    <div class="wrap">
+        <div><b>24 h</b><span>para tener tu presupuesto</span></div>
+        <div><b>3 meses</b><span>de garantía mínima por escrito</span></div>
+        <div><b>Gratis</b><span>coche de sustitución si tarda más de un día</span></div>
+    </div>
 </div>
 
-<section id="servicios">
+<section id="precios">
     <div class="wrap">
-        <div class="head rv"><span class="kicker">Servicios y precios</span><h2>Lo que cuesta, <em>dicho antes.</em></h2><p>Precios con mano de obra e IVA incluidos. Marca los que necesites y los añadimos a tu presupuesto.</p></div>
-        <div class="servs">
-            <article class="serv dest rv"><div class="t"><h3>Revisión completa con aceite</h3><div class="precio"><small>Desde</small><b>89 €</b></div></div><p>Según el plan de tu fabricante, con sello en el libro de mantenimiento.</p><ul><li>Aceite y filtro de aceite</li><li>Filtros de aire y habitáculo</li><li>Revisión de 30 puntos</li></ul><button type="button" aria-pressed="false" data-s="Revisión con cambio de aceite">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Pastillas de freno</h3><div class="precio"><small>Desde</small><b>79 €</b></div></div><p>Por eje, con revisión de discos y líquido de frenos.</p><button type="button" aria-pressed="false" data-s="Pastillas de freno">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Neumáticos</h3><div class="precio"><small>Montaje</small><b>12 €</b></div></div><p>Por rueda, con equilibrado y válvula. Te buscamos la marca que encaje con tu presupuesto.</p><button type="button" aria-pressed="false" data-s="Neumáticos">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Diagnosis electrónica</h3><div class="precio"><small>Precio</small><b>39 €</b></div></div><p>¿Testigo encendido en el cuadro? Leemos la avería y te explicamos qué es.</p><button type="button" aria-pressed="false" data-s="Diagnosis electrónica">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Aire acondicionado</h3><div class="precio"><small>Carga desde</small><b>59 €</b></div></div><p>Control de fugas, carga de gas y limpieza del circuito.</p><button type="button" aria-pressed="false" data-s="Carga de aire acondicionado">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Pre-ITV</h3><div class="precio"><small>Precio</small><b>25 €</b></div></div><p>Revisamos lo que mira la ITV para que no te la tiren. Gratis si reparas con nosotros.</p><button type="button" aria-pressed="false" data-s="Pre-ITV">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Batería</h3><div class="precio"><small>Desde</small><b>95 €</b></div></div><p>Prueba de carga gratis. Si hay que cambiarla, montaje y reciclaje incluidos.</p><button type="button" aria-pressed="false" data-s="Batería">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Kit de distribución</h3><div class="precio"><small>Precio</small><b>Cerrado</b></div></div><p>Depende mucho del motor: te damos el precio exacto con tu matrícula.</p><button type="button" aria-pressed="false" data-s="Kit de distribución">Añadir a mi presupuesto</button></article>
-            <article class="serv rv"><div class="t"><h3>Embrague</h3><div class="precio"><small>Precio</small><b>Cerrado</b></div></div><p>Kit completo con volante si hace falta. Precio por escrito antes de empezar.</p><button type="button" aria-pressed="false" data-s="Embrague">Añadir a mi presupuesto</button></article>
+        <div class="orden-head">
+            <h2 class="x">Lo que cuesta, dicho antes.</h2>
+            <p class="lead">Marca lo que necesitas y verás el total al momento. Precios con mano de obra e IVA incluidos.</p>
         </div>
-        <p class="nota">Precios de ejemplo para un turismo de gama media. El precio final depende del modelo y te lo damos cerrado antes de empezar.</p>
+        <div class="hoja" id="hoja">
+            <div class="hoja-cab"><b>Orden de trabajo</b><span>Turismo de gama media</span></div>
+            <label class="fila"><input type="checkbox" data-s="Revisión con cambio de aceite" data-p="89"><h3>Revisión con cambio de aceite</h3><p>Aceite, filtros de aceite, aire y habitáculo, y revisión de 30 puntos. Te sellamos el libro.</p><span class="pr"><small>desde</small>89 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Pastillas de freno" data-p="79"><h3>Pastillas de freno</h3><p>Un eje, con revisión de discos y líquido de frenos.</p><span class="pr"><small>desde</small>79 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Montaje de 4 neumáticos" data-p="48"><h3>Montaje de neumáticos</h3><p>Las cuatro ruedas, con equilibrado y válvulas. El neumático va aparte.</p><span class="pr"><small>4 ruedas</small>48 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Diagnosis electrónica" data-p="39"><h3>Diagnosis electrónica</h3><p>¿Un testigo encendido? Leemos la avería y te explicamos qué es.</p><span class="pr"><small>precio</small>39 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Carga de aire acondicionado" data-p="59"><h3>Aire acondicionado</h3><p>Control de fugas, carga de gas y limpieza del circuito.</p><span class="pr"><small>desde</small>59 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Pre-ITV" data-p="25"><h3>Pre-ITV</h3><p>Miramos lo mismo que la ITV. Gratis si reparas con nosotros.</p><span class="pr"><small>precio</small>25 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Batería" data-p="95"><h3>Batería</h3><p>Prueba de carga gratis. Si hay que cambiarla, montaje y reciclaje incluidos.</p><span class="pr"><small>desde</small>95 €</span></label>
+            <label class="fila"><input type="checkbox" data-s="Kit de distribución" data-p="0"><h3>Kit de distribución</h3><p>Depende mucho del motor: el precio exacto, con tu matrícula.</p><span class="pr"><small>con tu matrícula</small>Cerrado</span></label>
+            <label class="fila"><input type="checkbox" data-s="Embrague" data-p="0"><h3>Embrague</h3><p>Kit completo, con volante si hace falta. Precio por escrito antes de empezar.</p><span class="pr"><small>con tu matrícula</small>Cerrado</span></label>
+            <div class="total"><span id="t-txt">Marca algún trabajo<b id="t-num">0 €</b></span><a class="btn btn-signal" href="#presupuesto" id="t-btn" aria-disabled="true">Pedir con esto</a></div>
+        </div>
+        <p class="nota">Precios de ejemplo. El precio final depende del modelo y te lo damos cerrado antes de empezar.</p>
     </div>
 </section>
 
 <section class="como" id="como">
     <div class="wrap">
-        <div>
-            <div class="head rv"><span class="kicker">Cómo trabajamos</span><h2>Sin sustos <em>en la factura.</em></h2><p>Lo que más miedo da del taller es no saber qué te van a cobrar. Por eso lo hacemos así:</p></div>
+        <h2 class="x">Sin sustos en la factura.</h2>
+        <p class="lead" style="margin-top:16px">Lo que más miedo da de un taller es no saber qué te van a cobrar. Así lo evitamos.</p>
+        <div class="como-grid">
             <ol class="pasos">
-                <li class="rv"><b>Diagnóstico</b><span>Revisamos el coche y te decimos qué tiene, con palabras normales.</span></li>
-                <li class="rv"><b>Presupuesto con fotos</b><span>Te llega por WhatsApp: cada pieza, su foto y su precio.</span></li>
-                <li class="rv"><b>Tú decides</b><span>Apruebas lo que quieras. Lo que no apruebas, no se toca.</span></li>
-                <li class="rv"><b>Entrega y garantía</b><span>Factura detallada, garantía por escrito y las piezas viejas, si las quieres.</span></li>
+                <li><b>Diagnóstico</b><span>Revisamos el coche y te decimos qué tiene, con palabras normales.</span></li>
+                <li><b>Presupuesto con fotos</b><span>Te llega por WhatsApp: cada pieza, su foto y su precio.</span></li>
+                <li><b>Tú decides</b><span>Apruebas lo que quieras. Lo que no apruebas, no se toca.</span></li>
+                <li><b>Entrega y garantía</b><span>Factura detallada, garantía por escrito y las piezas viejas, si las quieres.</span></li>
             </ol>
-        </div>
-        <div class="chat rv" aria-label="Ejemplo de presupuesto por WhatsApp">
-            <div class="cab"><i></i><div><b>Talleres Arnal</b><span>en línea</span></div></div>
-            <div class="msg"><div class="foto" role="img" aria-label="Foto de los bajos del coche"></div>Hola Marta, las pastillas delanteras están al 15 % y el disco tiene escalón. Te paso precio:<small>10:42</small></div>
-            <div class="msg">Pastillas + discos delanteros: <b class="pr">186 €</b> con todo incluido. Lo tendrías hoy a las 18:00.<small>10:43</small></div>
-            <div class="msg yo">Perfecto, adelante 👍<small>10:51</small></div>
+            <div class="movil" aria-label="Ejemplo de presupuesto por WhatsApp">
+                <div class="pantalla">
+                    <div class="wa-cab"><i></i><div><b>Talleres Arnal</b><span>en línea</span></div></div>
+                    <div class="wa">
+                        <div class="msg"><img src="../img/t-hero-s.jpg" alt="Foto del coche en el elevador" width="800" height="450" loading="lazy">Hola Marta, las pastillas delanteras están al 15 % y el disco tiene escalón.<small>10:42</small></div>
+                        <div class="msg">Te paso precio, todo incluido:<div class="lin"><span>Discos delanteros</span><b>107 €</b></div><div class="lin"><span>Pastillas delanteras</span><b>79 €</b></div><div class="lin"><span><b>Total</b></span><b>186 €</b></div>Lo tendrías hoy a las 18:00.<small>10:43</small></div>
+                        <div class="msg yo">Perfecto, adelante<small>10:51</small></div>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<section class="itv" id="itv">
-    <div class="wrap">
-        <div class="rv">
-            <span class="kicker">Calculadora de ITV</span>
-            <h2>¿Cuándo te toca <em>la ITV?</em></h2>
-            <p style="color:var(--soft);margin-top:14px">Pon la fecha de primera matriculación (viene en el permiso de circulación) y te decimos cuándo vence.</p>
-            <ul class="reglas">
-                <li><b>Menos de 4 años</b><span>No pasa ITV</span></li>
-                <li><b>De 4 a 10 años</b><span>Cada 2 años</span></li>
-                <li><b>Más de 10 años</b><span>Cada año</span></li>
-            </ul>
+<section id="itv">
+    <div class="wrap itv-grid">
+        <div>
+            <h2 class="x">¿Cuándo te toca la ITV?</h2>
+            <p class="lead" style="margin-top:16px">Pon la fecha de primera matriculación, que viene en el permiso de circulación, y te decimos cuándo vence.</p>
+            <dl class="reglas">
+                <div><dt>Menos de 4 años</dt><dd>No pasa ITV</dd></div>
+                <div><dt>De 4 a 10 años</dt><dd>Cada 2 años</dd></div>
+                <div><dt>Más de 10 años</dt><dd>Cada año</dd></div>
+            </dl>
         </div>
-        <div class="calc rv">
+        <div class="calc">
             <label>Fecha de primera matriculación<input type="date" id="i-fecha"></label>
-            <div class="resultado" id="i-res"><small>Tu próxima ITV</small><b id="i-cuando">Elige una fecha</b><span id="i-falta">Turismo de uso particular.</span><div class="barra-itv"><i id="i-bar"></i></div></div>
-            <a class="btn btn-navy" href="#" id="i-aviso">Avisadme un mes antes</a>
-            <p class="letra">Cálculo orientativo para turismos de uso particular, contando desde la fecha de matriculación. Si pasaste la última inspección fuera de plazo, la fecha puede cambiar.</p>
+            <div class="pegatina"><svg id="i-peg" viewBox="0 0 200 200" role="img" aria-label="Pegatina de la próxima ITV"></svg><div><b id="i-cuando">Elige una fecha</b><span id="i-falta">Turismo de uso particular.</span></div></div>
+            <a class="btn btn-ink" href="#" id="i-aviso">Avisadme un mes antes</a>
+            <p class="letra">Cálculo orientativo para turismos de uso particular, contando desde la matriculación. Si pasaste la última inspección fuera de plazo, la fecha puede cambiar.</p>
         </div>
     </div>
 </section>
 
 <section class="presu" id="presupuesto">
-    <div class="wrap">
-        <div class="rv">
-            <span class="kicker">Presupuesto y cita</span>
-            <h2>Cuéntanos qué le pasa <em>a tu coche.</em></h2>
-            <p style="color:var(--soft);margin-top:14px">Rellénalo en un minuto. Te contestamos con el precio y el primer hueco libre.</p>
+    <div class="wrap presu-grid">
+        <div>
+            <h2 class="x">Cuéntanos qué le pasa a tu coche.</h2>
+            <p class="lead" style="margin-top:16px">Un minuto. Te contestamos con el precio y el primer hueco libre.</p>
             <ul class="extras">
-                <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17V9l3-4h6l3 4v8M8 13h2M14 13h2M6 17v2M18 17v2"/></svg></span><div><b>Coche de sustitución</b><span>Gratis en reparaciones de más de un día.</span></div></li>
-                <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></span><div><b>Recogida a domicilio</b><span>Vamos a por tu coche y te lo devolvemos en un radio de 10 km.</span></div></li>
-                <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><div><b>Pago como prefieras</b><span>Tarjeta, Bizum o efectivo, al recoger el coche.</span></div></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M6 17V11l2-5h8l2 5v6M8 13h1M15 13h1"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/></svg><div><b>Coche de sustitución</b>Gratis en reparaciones de más de un día.</div></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><div><b>Recogida en casa</b>Vamos a por tu coche y te lo devolvemos, a 10 km o menos.</div></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h3"/></svg><div><b>Pagas al recogerlo</b>Con tarjeta, Bizum o en efectivo.</div></li>
             </ul>
         </div>
-        <form class="form rv" id="form" novalidate>
+        <form class="form" id="form" novalidate>
             <div class="dos">
                 <label>Nombre<input type="text" id="f-nombre" placeholder="Tu nombre" autocomplete="given-name" required></label>
                 <label>Coche<input type="text" id="f-coche" placeholder="Marca y modelo" required></label>
@@ -349,7 +398,7 @@
                 <div class="checks" id="checks">
                     <label><input type="checkbox" value="Revisión con cambio de aceite"><span>Revisión</span></label>
                     <label><input type="checkbox" value="Pastillas de freno"><span>Frenos</span></label>
-                    <label><input type="checkbox" value="Neumáticos"><span>Neumáticos</span></label>
+                    <label><input type="checkbox" value="Montaje de 4 neumáticos"><span>Neumáticos</span></label>
                     <label><input type="checkbox" value="Diagnosis electrónica"><span>Testigo encendido</span></label>
                     <label><input type="checkbox" value="Carga de aire acondicionado"><span>Aire acondicionado</span></label>
                     <label><input type="checkbox" value="Pre-ITV"><span>Pre-ITV</span></label>
@@ -360,12 +409,12 @@
             </div>
             <label>Cuéntanos más (opcional)<textarea id="f-txt" placeholder="Por ejemplo: hace un ruido al frenar desde hace una semana"></textarea></label>
             <div class="dos">
-                <label>Día preferido<input type="date" id="f-dia"></label>
+                <label>Día que te viene bien<input type="date" id="f-dia"></label>
                 <label>Franja<select id="f-franja"><option>Por la mañana</option><option>Por la tarde</option><option>Me da igual</option></select></label>
             </div>
             <label class="sw"><input type="checkbox" id="f-recogida"> Quiero que recojáis el coche en casa</label>
             <p class="err" id="f-err">Pon tu nombre y el modelo del coche para poder darte precio.</p>
-            <button class="btn btn-y" type="submit">Enviar y recibir presupuesto</button>
+            <button class="btn btn-signal" type="submit">Pedir presupuesto por WhatsApp</button>
             <small>Sin compromiso. No tocamos nada sin tu aprobación.</small>
         </form>
     </div>
@@ -373,47 +422,54 @@
 
 <section>
     <div class="wrap">
-        <div class="head rv"><span class="kicker">Opiniones</span><h2>Lo que dicen <em>los clientes.</em></h2></div>
+        <h2 class="x">Lo que dicen los clientes.</h2>
         <div class="opis">
-            <div class="opi rv"><div class="st">★★★★★</div><p>«Me mandaron la foto de la pieza rota y el precio antes de tocar nada. Pagué exactamente eso.»</p><span>Opinión de ejemplo</span></div>
-            <div class="opi rv"><div class="st">★★★★★</div><p>«Calculé la ITV en la web, me avisaron un mes antes e hice la pre-ITV con ellos. A la primera.»</p><span>Opinión de ejemplo</span></div>
-            <div class="opi rv"><div class="st">★★★★★</div><p>«Me recogieron el coche en casa y me dejaron uno de sustitución. Ni me enteré.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi"><p>«Me mandaron la foto de la pieza rota y el precio antes de tocar nada. Pagué exactamente eso.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi"><p>«Calculé la ITV en la web, me avisaron un mes antes e hice la pre-ITV con ellos. Pasó a la primera.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi"><p>«Me recogieron el coche en casa y me dejaron uno de sustitución. Ni me enteré.»</p><span>Opinión de ejemplo</span></div>
         </div>
         <p class="aviso">En tu web irían las opiniones reales de tus clientes, enlazadas con tu ficha de Google.</p>
     </div>
 </section>
 
 <section style="padding-top:0">
-    <div class="wrap faq-wrap">
-        <div class="head rv"><span class="kicker">Preguntas frecuentes</span><h2>Dudas <em>de siempre.</em></h2></div>
-        <div class="faq rv">
+    <div class="wrap faq-grid">
+        <h2 class="x">Dudas de siempre.</h2>
+        <div>
             <details><summary>¿Pierdo la garantía del fabricante si reviso aquí?</summary><p>No. La normativa europea permite hacer las revisiones en un taller independiente sin perder la garantía, siempre que se sigan las indicaciones del fabricante y se usen piezas de calidad equivalente. Te sellamos el libro de mantenimiento.</p></details>
             <details><summary>¿Me dais el presupuesto por escrito?</summary><p>Sí, siempre. Tienes derecho a un presupuesto por escrito antes de la reparación, y no hacemos nada que no hayas aprobado.</p></details>
             <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>Cada reparación lleva garantía por escrito, como mínimo de 3 meses o 2.000 kilómetros, como marca la ley.</p></details>
             <details><summary>¿Cuánto tarda una revisión?</summary><p>Una revisión normal, unas dos horas. Si nos dejas el coche a primera hora, lo tienes a mediodía.</p></details>
-            <details><summary>¿Trabajáis con híbridos y eléctricos?</summary><p>Sí. Tenemos personal formado y el equipo de diagnosis necesario para mantenimiento de híbridos y eléctricos.</p></details>
+            <details><summary>¿Trabajáis con híbridos y eléctricos?</summary><p>Sí. Tenemos personal formado y el equipo de diagnosis necesario para su mantenimiento.</p></details>
         </div>
     </div>
 </section>
 
-<section class="donde" id="donde">
-    <div class="wrap">
-        <div class="rv">
-            <span class="kicker">Horario</span>
-            <h2>Cuándo <em>estamos.</em></h2>
+<section class="presu" id="donde">
+    <div class="wrap donde-grid">
+        <div>
+            <h2 class="x">Cuándo estamos.</h2>
             <table class="horas" id="horas">
-                <tr data-d="1"><td>Lunes</td><td>8:30–13:30 · 15:30–19:30</td></tr>
-                <tr data-d="2"><td>Martes</td><td>8:30–13:30 · 15:30–19:30</td></tr>
-                <tr data-d="3"><td>Miércoles</td><td>8:30–13:30 · 15:30–19:30</td></tr>
-                <tr data-d="4"><td>Jueves</td><td>8:30–13:30 · 15:30–19:30</td></tr>
-                <tr data-d="5"><td>Viernes</td><td>8:30–13:30 · 15:30–19:30</td></tr>
-                <tr data-d="6"><td>Sábado</td><td>9:00–13:00</td></tr>
+                <tr data-d="1"><td>Lunes</td><td>8:30 a 13:30 y 15:30 a 19:30</td></tr>
+                <tr data-d="2"><td>Martes</td><td>8:30 a 13:30 y 15:30 a 19:30</td></tr>
+                <tr data-d="3"><td>Miércoles</td><td>8:30 a 13:30 y 15:30 a 19:30</td></tr>
+                <tr data-d="4"><td>Jueves</td><td>8:30 a 13:30 y 15:30 a 19:30</td></tr>
+                <tr data-d="5"><td>Viernes</td><td>8:30 a 13:30 y 15:30 a 19:30</td></tr>
+                <tr data-d="6"><td>Sábado</td><td>9:00 a 13:00</td></tr>
                 <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
             </table>
         </div>
-        <div class="mapa rv">
-            <div class="pin"></div>
-            <div class="tarjeta"><div><b>Calle del Motor, 15</b><span>Aparcamiento para clientes</span></div><a class="btn btn-navy" href="#" data-mapa>Cómo llegar</a></div>
+        <div class="plano">
+            <svg viewBox="0 0 600 420" aria-hidden="true">
+                <rect width="600" height="420" fill="#F5F6F3"/>
+                <g fill="#E4E6E1"><rect x="20" y="20" width="170" height="120" rx="4"/><rect x="230" y="20" width="160" height="120" rx="4"/><rect x="430" y="20" width="150" height="120" rx="4"/><rect x="20" y="180" width="170" height="220" rx="4"/><rect x="430" y="180" width="150" height="100" rx="4"/></g>
+                <g stroke="#FFFFFF" stroke-width="26" fill="none"><path d="M0 160H600M210 0V420M410 0V420"/></g>
+                <rect x="230" y="180" width="160" height="220" rx="4" fill="#DCE3F5" stroke="#2D57C8" stroke-width="2" stroke-dasharray="6 5"/>
+                <g fill="#2D57C8" font-family="Archivo, sans-serif" font-size="14" font-weight="600"><text x="240" y="204">Talleres Arnal</text><text x="20" y="153" fill="#5C646C" font-weight="500">Calle del Motor</text><text x="424" y="300" fill="#5C646C" font-weight="500" transform="rotate(90 424 300)">Av. Industria</text></g>
+                <g fill="#C6CAC3"><rect x="250" y="226" width="36" height="22" rx="2"/><rect x="294" y="226" width="36" height="22" rx="2"/><rect x="338" y="226" width="36" height="22" rx="2"/></g>
+                <circle cx="310" cy="300" r="14" fill="#1C2024"/><circle cx="310" cy="300" r="5" fill="#F2C200"/>
+            </svg>
+            <div class="tarjeta"><div><b>Calle del Motor, 15</b><span>Aparcamiento para clientes</span></div><a class="btn btn-ink" href="#" data-mapa>Cómo llegar</a></div>
         </div>
     </div>
 </section>
@@ -421,15 +477,15 @@
 
 <footer>
     <div class="wrap">
-        <span class="logo"><i></i><span>Talleres Arnal<small>Mecánica · Electricidad · Neumáticos</small></span></span>
-        <span>Calle del Motor, 15 · 900 000 000 · taller@talleresarnal.es</span>
-        <span>Talleres Arnal no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. Foto creada con IA para este ejemplo.</span>
+        <span class="marca"><svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><circle cx="16" cy="16" r="14" fill="#F5F6F3"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#F2C200" stroke-width="3"/><circle cx="16" cy="16" r="2.6" fill="#1C2024"/></svg><b>Arnal</b></span>
+        <span>Calle del Motor, 15. Teléfono 900 000 000.</span>
+        <span>Talleres Arnal no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. La rueda en 3D está hecha con código y la foto del taller, con IA.</span>
     </div>
 </footer>
 
 <div class="barra">
     <a class="btn btn-line" href="#" data-tel>Llamar</a>
-    <a class="btn btn-y" href="#presupuesto">Pedir presupuesto</a>
+    <a class="btn btn-signal" href="#presupuesto">Pedir presupuesto</a>
 </div>
 
 <script src="../demo.js"></script>
@@ -437,59 +493,70 @@
 (function () {
     var n = new Date(), d = n.getDay(), ahora = n.getHours() + n.getMinutes() / 60;
     var iso = function (x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
+    var largo = function (x) { return x.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }); };
 
     // Abierto o cerrado ahora
     var L = [[8.5, 13.5], [15.5, 19.5]], H = { 0: [], 1: L, 2: L, 3: L, 4: L, 5: L, 6: [[9, 13]] };
     var hh = function (x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; };
     var el = document.getElementById('estado'), txt = el.querySelector('span'), tr = H[d];
     var ab = tr.filter(function (t) { return ahora >= t[0] && ahora < t[1]; })[0], luego = tr.filter(function (t) { return ahora < t[0]; })[0];
-    if (ab) txt.textContent = 'Abierto ahora · hasta las ' + hh(ab[1]);
-    else { el.classList.add('cerrado'); txt.textContent = luego ? 'Cerrado ahora · abrimos a las ' + hh(luego[0]) : (tr.length ? 'Cerrado por hoy' : 'Hoy cerrado · el lunes abrimos a las 8:30'); }
+    if (ab) txt.textContent = 'Abierto ahora, hasta las ' + hh(ab[1]);
+    else { el.classList.add('cerrado'); txt.textContent = luego ? 'Cerrado, abrimos a las ' + hh(luego[0]) : (tr.length ? 'Cerrado por hoy' : 'Hoy cerrado, el lunes a las 8:30'); }
     var fila = document.querySelector('#horas tr[data-d="' + d + '"]');
     if (fila) fila.classList.add('hoy');
 
-    // Botones de servicio: añadir al presupuesto
-    document.querySelectorAll('.serv button').forEach(function (b) {
-        b.addEventListener('click', function () {
-            var on = b.getAttribute('aria-pressed') !== 'true';
-            b.setAttribute('aria-pressed', on ? 'true' : 'false');
-            b.textContent = on ? 'Añadido ✓' : 'Añadir a mi presupuesto';
-            var c = document.querySelector('#checks input[value="' + b.dataset.s + '"]');
-            if (c) c.checked = on;
+    // Orden de trabajo con total
+    var filas = document.querySelectorAll('#hoja input'), tNum = document.getElementById('t-num'), tTxt = document.getElementById('t-txt'), tBtn = document.getElementById('t-btn');
+    function total() {
+        var sel = [].filter.call(filas, function (c) { return c.checked; });
+        var suma = sel.reduce(function (a, c) { return a + (+c.dataset.p); }, 0), cerr = sel.some(function (c) { return c.dataset.p === '0'; });
+        tTxt.firstChild.textContent = sel.length ? (sel.length === 1 ? '1 trabajo marcado' : sel.length + ' trabajos marcados') : 'Marca algún trabajo';
+        tNum.textContent = sel.length ? (suma ? 'desde ' + suma + ' €' : '') + (cerr ? (suma ? ' + ' : '') + 'precio cerrado' : '') : '0 €';
+        tBtn.setAttribute('aria-disabled', sel.length ? 'false' : 'true');
+        document.querySelectorAll('#checks input').forEach(function (c) {
+            var f = document.querySelector('#hoja input[data-s="' + c.value + '"]'); if (f) c.checked = f.checked;
         });
-    });
+    }
+    filas.forEach(function (c) { c.addEventListener('change', total); });
     document.querySelectorAll('#checks input').forEach(function (c) {
-        c.addEventListener('change', function () {
-            var b = document.querySelector('.serv button[data-s="' + c.value + '"]');
-            if (b) { b.setAttribute('aria-pressed', c.checked ? 'true' : 'false'); b.textContent = c.checked ? 'Añadido ✓' : 'Añadir a mi presupuesto'; }
-        });
+        c.addEventListener('change', function () { var f = document.querySelector('#hoja input[data-s="' + c.value + '"]'); if (f) { f.checked = c.checked; total(); } });
     });
+    total();
 
-    // Calculadora de ITV (turismo de uso particular)
-    var fi = document.getElementById('i-fecha'), cuando = document.getElementById('i-cuando'), falta = document.getElementById('i-falta'), bar = document.getElementById('i-bar'), res = document.getElementById('i-res'), aviso = document.getElementById('i-aviso');
+    // Calculadora de ITV con su pegatina
+    var fi = document.getElementById('i-fecha'), cuando = document.getElementById('i-cuando'), falta = document.getElementById('i-falta'), peg = document.getElementById('i-peg'), aviso = document.getElementById('i-aviso');
     var hoy = new Date(n); hoy.setHours(12, 0, 0, 0);
     var m7 = new Date(hoy); m7.setFullYear(m7.getFullYear() - 7);
     fi.max = iso(hoy); fi.value = iso(m7);
     var proxima = null;
     function suma(base, a) { var x = new Date(base); x.setFullYear(x.getFullYear() + a); return x; }
+    function pegatina(fecha) {
+        var mes = fecha ? fecha.getMonth() : -1, s = '<circle cx="100" cy="100" r="96" fill="#F2C200"/><circle cx="100" cy="100" r="58" fill="#1C2024"/>';
+        for (var i = 0; i < 12; i++) {
+            var a = (i / 12) * Math.PI * 2 - Math.PI / 2, x = 100 + Math.cos(a) * 77, y = 100 + Math.sin(a) * 77;
+            if (i === mes) s += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="15" fill="#1C2024"/>';
+            s += '<text x="' + x.toFixed(1) + '" y="' + (y + 5.5).toFixed(1) + '" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="800" font-size="16" fill="' + (i === mes ? '#F2C200' : '#1C2024') + '">' + (i + 1) + '</text>';
+        }
+        s += '<text x="100" y="117" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="48" font-stretch="125%" fill="#F2C200">' + (fecha ? String(fecha.getFullYear()).slice(2) : '--') + '</text>';
+        peg.innerHTML = s;
+    }
     function itv() {
-        if (!fi.value) { proxima = null; cuando.textContent = 'Elige una fecha'; return; }
-        var m = new Date(fi.value + 'T12:00:00'), anterior = m, a = 4, x = suma(m, 4);
-        while (x < hoy) { anterior = x; a += a < 10 ? 2 : 1; x = suma(m, a); }
+        if (!fi.value) { proxima = null; cuando.textContent = 'Elige una fecha'; pegatina(null); return; }
+        var m = new Date(fi.value + 'T12:00:00'), a = 4, x = suma(m, 4);
+        while (x < hoy) { a += a < 10 ? 2 : 1; x = suma(m, a); }
         proxima = x;
         var dias = Math.round((x - hoy) / 86400000), meses = Math.floor(dias / 30.44);
-        cuando.textContent = 'Antes del ' + x.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-        falta.textContent = dias === 0 ? 'Vence hoy.' : dias < 31 ? 'Te quedan ' + dias + (dias === 1 ? ' día.' : ' días.') : 'Te quedan unos ' + meses + (meses === 1 ? ' mes.' : ' meses.') + (a === 4 && anterior === m ? ' Será su primera ITV.' : '');
-        res.classList.toggle('pronto', dias <= 60);
-        var total = (x - anterior) || 1;
-        bar.style.width = Math.min(100, Math.max(4, ((hoy - anterior) / total) * 100)) + '%';
+        cuando.textContent = 'Antes del ' + largo(x);
+        falta.innerHTML = '';
+        var t = dias === 0 ? 'Vence hoy.' : dias < 31 ? 'Te quedan ' + dias + (dias === 1 ? ' día.' : ' días.') : 'Te quedan unos ' + meses + (meses === 1 ? ' mes.' : ' meses.') + (a === 4 ? ' Será su primera ITV.' : '');
+        var sp = document.createElement('span'); sp.textContent = t; if (dias <= 60) sp.className = 'pronto'; falta.appendChild(sp);
+        pegatina(x);
     }
     fi.addEventListener('change', itv); fi.addEventListener('input', itv);
     itv();
     aviso.addEventListener('click', function (e) {
         e.preventDefault();
-        var f = proxima ? proxima.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'pronto';
-        window.demoAbrir('En tu web, el aviso de ITV te trae al cliente de vuelta', 'Te llega este mensaje y lo apuntas para avisarle un mes antes. Un cliente que vuelve solo:', 'Hola, mi ITV vence el ' + f + '. ¿Me avisáis un mes antes para hacer la pre-ITV con vosotros?');
+        window.demoAbrir('En tu web, el aviso de ITV te trae al cliente de vuelta', 'Te llega este mensaje y lo apuntas para avisarle un mes antes:', 'Hola, mi ITV vence el ' + (proxima ? largo(proxima) : 'pronto') + '. ¿Me avisáis un mes antes para hacer la pre-ITV con vosotros?');
     });
 
     // Presupuesto por WhatsApp
@@ -502,17 +569,248 @@
         err.classList.remove('on');
         var anio = document.getElementById('f-anio').value, km = document.getElementById('f-km').value;
         var serv = [].map.call(document.querySelectorAll('#checks input:checked'), function (c) { return c.value.toLowerCase(); });
-        var txt = document.getElementById('f-txt').value.trim();
-        var cuandoTxt = fd.value ? new Date(fd.value + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : 'cuando tengáis hueco';
+        var t = document.getElementById('f-txt').value.trim();
+        var dia = fd.value ? new Date(fd.value + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : 'cuando tengáis hueco';
         var msg = 'Hola, soy ' + nom + '. Tengo un ' + coche + (anio ? ' de ' + anio : '') + (km ? ' con ' + (+km).toLocaleString('es-ES') + ' km' : '') + '.'
             + (serv.length ? ' Necesito: ' + serv.join(', ') + '.' : '')
-            + (txt ? ' ' + txt + (/[.!?]$/.test(txt) ? '' : '.') : '')
-            + ' Me vendría bien el ' + cuandoTxt + ', ' + document.getElementById('f-franja').value.toLowerCase() + '.'
+            + (t ? ' ' + t + (/[.!?]$/.test(t) ? '' : '.') : '')
+            + ' Me vendría bien el ' + dia + ', ' + document.getElementById('f-franja').value.toLowerCase() + '.'
             + (document.getElementById('f-recogida').checked ? ' Me gustaría que recogierais el coche en casa.' : '')
             + ' ¿Me pasáis presupuesto?';
-        window.demoAbrir('En tu web, el presupuesto te llega por WhatsApp', 'El cliente rellena el formulario y a ti te llega este mensaje con todo lo que necesitas para darle precio:', msg);
+        window.demoAbrir('En tu web, el presupuesto te llega por WhatsApp', 'El cliente rellena el formulario y a ti te llega este mensaje con todo lo necesario para darle precio:', msg);
     });
 })();
+</script>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const stage = document.getElementById('stage'), sec = document.getElementById('despiece');
+const intro = document.getElementById('intro'), pista = document.getElementById('pista'), cierre = document.getElementById('cierre');
+const piezas = [...document.querySelectorAll('.pieza')], svg = document.getElementById('lineas');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let renderer;
+try {
+    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+} catch (e) { stage.classList.add('nogl'); throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+stage.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-hidden', 'true');
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
+const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-3, 4, 5); scene.add(key);
+const rim = new THREE.DirectionalLight(0xbcd0ff, 0.9); rim.position.set(4, 1, -3); scene.add(rim);
+
+// Materiales
+const goma = new THREE.MeshStandardMaterial({ color: 0x17191b, roughness: 0.88, metalness: 0 });
+const aluminio = new THREE.MeshStandardMaterial({ color: 0xe4e8ec, roughness: 0.28, metalness: 1, envMapIntensity: 1.8 });
+const grafito = new THREE.MeshStandardMaterial({ color: 0x3a3f44, roughness: 0.4, metalness: 1 });
+const acero = new THREE.MeshStandardMaterial({ color: 0xb4bac0, roughness: 0.3, metalness: 1, envMapIntensity: 1.5 });
+const pintura = new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.35, metalness: 0.1 });
+
+// Dibujo del taco del neumático (relieve)
+const tc = document.createElement('canvas'); tc.width = 1024; tc.height = 64;
+const tx = tc.getContext('2d'); tx.fillStyle = '#fff'; tx.fillRect(0, 0, 1024, 64); tx.fillStyle = '#000';
+for (let i = 0; i < 64; i++) { const x = i * 16; tx.beginPath(); tx.moveTo(x, 0); tx.lineTo(x + 5, 0); tx.lineTo(x + 11, 64); tx.lineTo(x + 6, 64); tx.fill(); }
+const taco = new THREE.CanvasTexture(tc); taco.wrapS = THREE.RepeatWrapping; taco.repeat.set(2, 1);
+goma.bumpMap = taco; goma.bumpScale = 3;
+
+const Z = (g) => { g.rotateX(Math.PI / 2); return g; };   // eje de la rueda en Z
+
+// Neumático: perfil con tres surcos
+const R = 0.62, r = 0.44, W = 0.21;
+const perfil = [[r, -W], [0.53, -W - 0.012], [0.6, -W + 0.01], [R, -W + 0.06], [R, -0.12], [R - 0.016, -0.11], [R - 0.016, -0.08], [R, -0.07], [R, 0.07], [R - 0.016, 0.08], [R - 0.016, 0.11], [R, 0.12], [R, W - 0.06], [0.6, W - 0.01], [0.53, W + 0.012], [r, W]].map(p => new THREE.Vector2(p[0], p[1]));
+const neumatico = new THREE.Mesh(Z(new THREE.LatheGeometry(perfil, 160)), goma);
+
+// Llanta: aro + cara de 5 radios + tuercas
+const llanta = new THREE.Group();
+const aro = new THREE.LatheGeometry([[0.44, -0.2], [0.415, -0.19], [0.4, -0.16], [0.4, 0.16], [0.415, 0.19], [0.44, 0.2]].map(p => new THREE.Vector2(p[0], p[1])), 120);
+llanta.add(new THREE.Mesh(Z(aro), aluminio));
+const cara = new THREE.Shape(); cara.absarc(0, 0, 0.415, 0, Math.PI * 2, false);
+for (let i = 0; i < 5; i++) {
+    const a0 = i * Math.PI * 2 / 5 + 0.2, a1 = a0 + Math.PI * 2 / 5 - 0.4, h = new THREE.Path();
+    h.absarc(0, 0, 0.37, a0, a1, false); h.absarc(0, 0, 0.13, a1 - 0.08, a0 + 0.08, true); h.closePath(); cara.holes.push(h);
+}
+const centro = new THREE.Path(); centro.absarc(0, 0, 0.045, 0, Math.PI * 2, true); cara.holes.push(centro);
+const caraG = new THREE.ExtrudeGeometry(cara, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3, curveSegments: 48 });
+const caraM = new THREE.Mesh(caraG, aluminio); caraM.position.z = 0.1; llanta.add(caraM);
+const tapa = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.06, 0.07, 0.05, 40)), grafito); tapa.position.z = 0.16; llanta.add(tapa);
+const tuercas = new THREE.Group();
+for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + Math.PI / 5, t = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.019, 0.019, 0.05, 6)), acero); t.position.set(Math.cos(a) * 0.095, Math.sin(a) * 0.095, 0); tuercas.add(t); }
+
+// Disco ventilado y perforado
+const disco = new THREE.Group();
+const dS = new THREE.Shape(); dS.absarc(0, 0, 0.33, 0, Math.PI * 2, false);
+const dH = new THREE.Path(); dH.absarc(0, 0, 0.14, 0, Math.PI * 2, true); dS.holes.push(dH);
+for (let i = 0; i < 30; i++) { const a = i * Math.PI * 2 / 30, rr = i % 2 ? 0.215 : 0.26, p = new THREE.Path(); p.absarc(Math.cos(a) * rr, Math.sin(a) * rr, 0.011, 0, Math.PI * 2, true); dS.holes.push(p); }
+const discoM = new THREE.Mesh(new THREE.ExtrudeGeometry(dS, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1, curveSegments: 64 }), acero);
+discoM.position.z = -0.025; disco.add(discoM);
+const campana = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.15, 0.15, 0.09, 48, 1, true)), grafito); campana.position.z = 0.04; disco.add(campana);
+
+// Pinza
+const pS = new THREE.Shape(), a0 = Math.PI * 0.18, a1 = Math.PI * 0.55;
+pS.absarc(0, 0, 0.375, a0, a1, false); pS.absarc(0, 0, 0.245, a1, a0, true); pS.closePath();
+const pinza = new THREE.Mesh(new THREE.ExtrudeGeometry(pS, { depth: 0.13, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.022, bevelSegments: 4, curveSegments: 32 }), pintura);
+pinza.geometry.translate(0, 0, -0.065);
+
+// Buje
+const buje = new THREE.Group();
+const bj = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.085, 0.11, 0.2, 40)), grafito); buje.add(bj);
+const brida = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.15, 0.15, 0.025, 48)), acero); brida.position.z = 0.1; buje.add(brida);
+
+const rueda = new THREE.Group();
+[neumatico, llanta, tuercas, disco, pinza, buje].forEach(o => rueda.add(o));
+const conjunto = new THREE.Group(); conjunto.add(rueda); scene.add(conjunto);
+
+// Sombra suave en el suelo
+const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+const sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 0, 64, 64, 64);
+gr.addColorStop(0, 'rgba(28,32,36,0.45)'); gr.addColorStop(1, 'rgba(28,32,36,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
+sombra.rotation.x = -Math.PI / 2; sombra.position.y = -0.66; scene.add(sombra);
+
+// El box del taller detrás de la rueda: suelo de resina, pared, panel de herramientas, elevador y carro
+const PAPEL = 0xE8E9E4;
+scene.fog = new THREE.Fog(PAPEL, 4.2, 11);
+const sala = new THREE.Group(); scene.add(sala);
+function lienzo(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
+const az = (a, b) => a + Math.random() * (b - a);
+const resina = lienzo(512, 512, (x, w, h) => {
+    x.fillStyle = '#CDD0CC'; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 7000; i++) { x.fillStyle = ['#BFC3BF', '#D9DBD7', '#A9AEAB', '#E3E4E0'][i % 4]; x.fillRect(az(0, w), az(0, h), az(1, 2.5), az(1, 2.5)); }
+    for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(60,64,60,0.035)'; x.beginPath(); x.ellipse(az(0, w), az(0, h), az(20, 90), az(8, 30), az(0, 3), 0, 6.3); x.fill(); }
+});
+resina.repeat.set(6, 6);
+const suelo = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: resina, roughness: 0.42, metalness: 0, envMapIntensity: 0.6 }));
+suelo.rotation.x = -Math.PI / 2; sala.add(suelo);
+const raya = (w, d, x, z, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.002, z); sala.add(m); };
+raya(14, 0.09, 0, -2.2, 0xF2C200); raya(0.09, 6, -2.15, 1.4, 0xF2C200); raya(0.09, 6, 3.4, 1.4, 0xF2C200);
+const pared = new THREE.Mesh(new THREE.PlaneGeometry(22, 7), new THREE.MeshStandardMaterial({ map: lienzo(2048, 640, (x, w, h) => {
+    x.fillStyle = '#E4E5E1'; x.fillRect(0, 0, w, h);
+    const zocalo = h * (1 - 1.25 / 7); x.fillStyle = '#B9BEC2'; x.fillRect(0, zocalo, w, h - zocalo);
+    x.fillStyle = '#2D57C8'; x.fillRect(0, zocalo - 7, w, 7);
+    for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(0,0,0,${az(0.01, 0.035)})`; x.fillRect(az(0, w), az(0, h), az(1, 3), az(1, 3)); }
+    x.fillStyle = 'rgba(28,32,36,0.8)'; x.font = '800 70px "Archivo", Arial, sans-serif'; x.font = '800 54px "Archivo", Arial, sans-serif'; x.fillText('BOX 2', w * 0.6, zocalo - 40);
+}), roughness: 0.9 }));
+pared.position.set(0, 3.5, -4.4); sala.add(pared);
+const gris = new THREE.MeshStandardMaterial({ color: 0x8E959B, roughness: 0.5, metalness: 0.6 });
+const pieza = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); sala.add(o); return o; };
+// panel perforado con herramientas
+const panel = pieza(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshStandardMaterial({ roughness: 0.8, map: lienzo(1024, 512, (x, w, h) => {
+    x.fillStyle = '#3C4349'; x.fillRect(0, 0, w, h); x.fillStyle = '#2A2F34';
+    for (let i = 14; i < w; i += 24) for (let j = 14; j < h; j += 24) { x.beginPath(); x.arc(i, j, 3.2, 0, 6.3); x.fill(); }
+    x.fillStyle = '#C7CCD1';
+    for (let k = 0; k < 9; k++) { const cx = 70 + k * 62, l = 150 + (k % 3) * 40; x.fillRect(cx - 7, 90, 14, l); x.beginPath(); x.arc(cx, 90, 20, 0, 6.3); x.fill(); x.fillStyle = '#3C4349'; x.beginPath(); x.arc(cx, 78, 9, 0, 6.3); x.fill(); x.fillStyle = '#C7CCD1'; }
+    x.fillStyle = '#F2C200'; for (let k = 0; k < 4; k++) x.fillRect(660 + k * 80, 110, 46, 170);
+    x.fillStyle = '#1C2024'; for (let k = 0; k < 4; k++) x.fillRect(660 + k * 80, 280, 46, 120);
+}) }), 1.9, 1.75, -4.38);
+// carro de herramientas
+const carro = pieza(new THREE.BoxGeometry(1.1, 1.0, 0.55), new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.3, map: lienzo(256, 256, (x, w, h) => {
+    x.fillStyle = '#2D57C8'; x.fillRect(0, 0, w, h); x.fillStyle = '#1F3F96'; for (let i = 1; i < 6; i++) x.fillRect(0, i * h / 6, w, 4); x.fillStyle = '#D8DCE0'; for (let i = 0; i < 6; i++) x.fillRect(w * 0.3, i * h / 6 + 16, w * 0.4, 6);
+}) }), 3.6, 0.52, -3.9);
+// elevador de dos columnas
+[[-3.4, -3.2], [-3.4, -0.2]].forEach(([x, z]) => { pieza(new THREE.BoxGeometry(0.26, 3.2, 0.3), gris, x, 1.6, z); pieza(new THREE.BoxGeometry(0.34, 0.08, 0.4), gris, x, 0.04, z); });
+pieza(new THREE.BoxGeometry(0.16, 0.12, 3.3), gris, -3.4, 3.25, -1.7);
+pieza(new THREE.BoxGeometry(1.1, 0.08, 0.12), new THREE.MeshStandardMaterial({ color: 0xF2C200, roughness: 0.5 }), -2.9, 0.42, -3.2);
+// luz cenital del box
+const cenital = new THREE.PointLight(0xffffff, 6, 9, 2); cenital.position.set(0.3, 3.4, 0.4); scene.add(cenital);
+
+// Posición de cada pieza al desmontar (eje Z) y punto donde se ancla su etiqueta
+const partes = [
+    { o: neumatico, z: 0.25, y: 0, lado: 'i', hueco: 0, ancla: new THREE.Vector3(0, R * 0.98, 0) },
+    { o: llanta, z: 0.95, y: 0, lado: 'i', hueco: 1.4, ancla: new THREE.Vector3(-0.3, -0.28, 0.12) },
+    { o: disco, z: -0.15, y: 0, lado: 'd', hueco: 1, ancla: new THREE.Vector3(0.3, -0.15, 0.03) },
+    { o: pinza, z: -0.4, y: 0.06, lado: 'd', hueco: 0, ancla: new THREE.Vector3(0.05, 0.37, 0.07) },
+    { o: buje, z: -1.05, y: 0, lado: 'd', hueco: 2, ancla: new THREE.Vector3(0, -0.11, 0) }
+];
+const tuercaZ = 1.35;
+
+let W0 = 1, H0 = 1, movil = false;
+function medir() {
+    W0 = stage.clientWidth; H0 = stage.clientHeight; movil = W0 < 760;
+    const ch = movil ? H0 * 0.5 : H0;
+    renderer.setSize(W0, ch, false); camera.aspect = W0 / ch; camera.updateProjectionMatrix();
+    svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0);
+    necesita = true;
+}
+addEventListener('resize', medir);
+
+let p = 0, raton = 0, ratonV = 0, giro = 0, necesita = true, visible = true;
+function progreso() {
+    const rr = sec.getBoundingClientRect(), total = sec.offsetHeight - stage.offsetHeight;
+    p = Math.min(1, Math.max(0, -rr.top / Math.max(1, total)));
+}
+addEventListener('scroll', () => { progreso(); necesita = true; }, { passive: true });
+addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse') { raton = (e.clientX / innerWidth - 0.5); necesita = true; } }, { passive: true });
+new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(stage);
+
+const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const v = new THREE.Vector3();
+let ultimo = performance.now();
+
+function frame(t) {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    const dt = Math.min(0.05, (t - ultimo) / 1000); ultimo = t;
+    const e = movil ? sm(0.05, 0.4, p) : sm(0.06, 0.62, p);
+    if (!quieto) giro += dt * 0.35 * (1 - e);
+    ratonV += (raton - ratonV) * 0.06;
+    if (quieto && !necesita) return;
+    necesita = false;
+
+    // Cámara: de frente a tres cuartos al desmontar
+    const base = movil ? 4.4 : 3.6;
+    camera.position.set(0.15 + e * 0.5, 0.32 + e * 0.12, base + e * (movil ? 1.9 : 1.5));
+    camera.lookAt(0, 0, 0);
+    conjunto.position.x = movil ? 0 : 0.62 * (1 - e);
+    conjunto.position.y = movil ? -0.62 * (1 - e) : 0;
+    conjunto.scale.setScalar(movil ? 0.62 + 0.38 * e : 1);
+    sombra.position.y = movil ? -0.66 * (0.62 + 0.38 * e) - 0.62 * (1 - e) : -0.66;
+    conjunto.rotation.y = -0.5 - e * 0.55 + ratonV * 0.25;
+    conjunto.rotation.x = 0.05;
+    neumatico.rotation.z = llanta.rotation.z = tuercas.rotation.z = disco.rotation.z = giro;
+    const k = movil ? 0.62 : 1;
+    partes.forEach(q => { q.o.position.z = q.z * e * k; q.o.position.y = q.y * e; });
+    tuercas.position.z = tuercaZ * e * k + 0.16 * (1 - e) + 0.02;
+    sombra.position.x = conjunto.position.x;
+    sala.position.y = sombra.position.y - 0.003; panel.visible = !movil;
+
+    renderer.render(scene, camera);
+
+    // Etiquetas
+    intro.classList.toggle('fuera', p > 0.07); stage.classList.toggle('sin-velo', p > 0.07);
+    pista.classList.toggle('fuera', p > 0.03);
+    cierre.classList.toggle('on', p > 0.9);
+    const paso = movil ? Math.min(4, Math.floor(Math.min(0.9999, Math.max(0, (p - 0.4) / 0.5)) * 5)) : -1;
+    let lineas = '';
+    const chH = H0, top = 0;
+    const hueco = Math.max(124, Math.min(150, (H0 - 120) / 3)), y0 = Math.max(40, H0 * 0.08);
+    piezas.forEach((el, i) => {
+        const on = movil ? (p > 0.4 && p < 0.9 && i === paso) : (e > 0.25 + i * 0.12 && p < 0.9);
+        el.classList.toggle('on', on);
+        if (movil || !on) return;
+        const q = partes[i];
+        v.copy(q.ancla); q.o.localToWorld(v); v.project(camera);
+        const x = (v.x * 0.5 + 0.5) * W0, y = (-v.y * 0.5 + 0.5) * chH + top;
+        const izq = q.lado === 'i', margen = Math.max(24, (W0 - 1180) / 2);
+        const lx = izq ? margen : W0 - margen - 230, ly = y0 + q.hueco * hueco + (izq ? hueco * 0.5 : 0);
+        el.style.left = lx + 'px'; el.style.top = ly + 'px';
+        const ex = izq ? lx + 230 : lx, ey = ly + 36;
+        lineas += '<line x1="' + x.toFixed(1) + '" y1="' + y.toFixed(1) + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '"/><circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4"/>';
+    });
+    svg.innerHTML = lineas;
+}
+medir(); progreso();
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>

@@ -3,225 +3,232 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>Hotel Albada · Diseño de ejemplo de AutoWeb Studio</title>
+    <title>Hotel Albada, diseño de ejemplo de AutoWeb Studio</title>
     <meta name="description" content="Diseño de ejemplo de una web para hotel, hecho por AutoWeb Studio. El negocio es ficticio.">
     <meta name="robots" content="noindex">
-    <meta name="theme-color" content="#1E5566">
+    <meta name="theme-color" content="#0F3B4C">
     <link rel="icon" type="image/png" href="../../favicon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&family=Inter:wght@500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Albert+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../demo.css">
     <style>
-        :root { --sand: #F5F0E8; --paper: #FBF8F3; --ink: #1C2426; --soft: #5E6A6C; --line: #E3DACB; --sea: #1E5566; --sea-d: #153F4B; --terra: #C0673F; --night: #11272E; --serif: 'Cormorant Garamond', Georgia, serif; --sans: 'Manrope', system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-        body { background: var(--sand); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.65; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding-bottom: 76px; }
-        img { display: block; max-width: 100%; height: auto; }
-        a { color: inherit; text-decoration: none; }
+        :root {
+            --cal: #F6F7F5; --piedra: #E6E0D4; --mar: #0F3B4C; --mar2: #164E63; --tinta: #14232A; --gris: #5A6A70; --linea: #D5D8D2;
+            --buga: #B0306A; --olivo: #6E7448;
+            --s: 'Gilda Display', Georgia, serif; --f: 'Albert Sans', system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { background: var(--cal); color: var(--tinta); font: 400 17px/1.65 var(--f); -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding-bottom: 76px; }
+        img, svg, canvas { display: block; max-width: 100%; }
+        img { height: auto; }
+        a { color: inherit; }
         button, input, select { font: inherit; color: inherit; }
-        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
-        h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.02; letter-spacing: -0.01em; }
-        h2 { font-size: clamp(38px, 7vw, 62px); }
-        h2 em, h1 em { font-style: italic; color: var(--terra); }
-        .kicker { display: block; font-size: 12px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--sea); margin-bottom: 14px; }
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 700; font-size: 15.5px; border: 1.5px solid transparent; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .15s ease, border-color .25s ease; }
+        :focus-visible { outline: 3px solid var(--buga); outline-offset: 3px; }
+        .wrap { width: min(1180px, 100% - 40px); margin-inline: auto; }
+        h1, h2, h3 { font-family: var(--s); font-weight: 400; line-height: 1.05; letter-spacing: -0.01em; }
+        h2 { font-size: clamp(36px, 5.6vw, 64px); }
+        .lead { color: var(--gris); font-size: 18px; max-width: 34em; }
+        section { padding: 88px 0; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 26px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: background-color .2s, color .2s, transform .2s var(--ease); }
         .btn:active { transform: scale(0.97); }
-        .btn-sea { background: var(--sea); color: #fff; }
-        .btn-line { border-color: var(--ink); }
-        .btn-white { border-color: rgba(255,255,255,0.6); color: #fff; }
-        @media (hover: hover) { .btn-sea:hover { background: var(--sea-d); } .btn-line:hover { background: var(--ink); color: var(--sand); } .btn-white:hover { background: #fff; color: var(--ink); } }
-        .rv { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease), transform .9s var(--ease); }
-        .rv.in { opacity: 1; transform: none; }
-        section { padding: 84px 0; }
-        .head { max-width: 640px; margin-bottom: 40px; }
-        .head p { color: var(--soft); margin-top: 16px; font-size: 17px; }
+        .btn-mar { background: var(--mar); color: #fff; }
+        .btn-line { border-color: currentColor; background: transparent; }
+        @media (hover: hover) { .btn-mar:hover { background: var(--mar2); } }
 
-        /* Cabecera */
-        .top { position: sticky; top: 0; z-index: 40; background: rgba(251,248,243,0.9); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
-        .logo { font-family: var(--serif); font-size: 29px; font-weight: 600; letter-spacing: 0.04em; line-height: 1; }
-        .logo small { display: block; font-family: var(--sans); font-size: 9.5px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--terra); margin-top: 4px; }
-        .nav { display: none; gap: 28px; font-size: 14.5px; font-weight: 600; color: var(--soft); }
-        @media (hover: hover) { .nav a:hover { color: var(--ink); } }
-        .top .btn { min-height: 42px; padding: 0 18px; font-size: 14px; }
+        /* Cabecera sobre el cielo */
+        .top { position: absolute; left: 0; right: 0; z-index: 30; color: #fff; }
+        .top .wrap { height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+        .logo { font-family: var(--s); font-size: 30px; text-decoration: none; line-height: 1; }
+        .nav { display: none; gap: 30px; font-size: 15px; font-weight: 500; }
+        .nav a { text-decoration: none; opacity: 0.85; }
+        .nav a:hover { opacity: 1; }
+        .top .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.5); color: #fff; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
 
-        /* Portada */
-        .hero { position: relative; color: #fff; min-height: min(88svh, 780px); display: flex; align-items: flex-end; overflow: hidden; padding: 0; background: var(--night); }
-        .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; animation: acerca 20s ease-out forwards; }
-        @keyframes acerca { from { transform: scale(1.1); } to { transform: scale(1); } }
-        .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,39,46,0.2) 0%, rgba(17,39,46,0.1) 35%, rgba(17,39,46,0.85) 85%); }
-        .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 140px; padding-bottom: 36px; }
-        .hero h1 { font-size: clamp(56px, 13vw, 124px); line-height: 0.92; }
-        .hero h1 em { color: #F1C9A5; }
-        .hero p { font-size: clamp(17px, 2.4vw, 20px); color: rgba(255,255,255,0.88); max-width: 30em; margin: 18px 0 0; }
-        .sello { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; font-weight: 600; background: rgba(17,39,46,0.5); border: 1px solid rgba(255,255,255,0.25); border-radius: 999px; padding: 7px 14px; margin-bottom: 22px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-        .sello b { color: #F1C9A5; }
+        /* Portada: el mar a la hora que es */
+        .hero { position: relative; padding: 0; min-height: min(100svh, 880px); color: #fff; background: linear-gradient(#2F7FC4, #BFDDEB 58%, #0B4A63 58%); overflow: hidden; display: grid; }
+        .hero canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+        .hero .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
+        .hero.nogl .foto { display: block; }
+        .hero .wrap { position: relative; z-index: 2; padding: 128px 0 190px; display: grid; align-content: start; gap: 22px; }
+        .hero h1 { font-size: clamp(44px, 8.4vw, 104px); max-width: 11em; text-shadow: 0 2px 30px rgba(10,30,40,0.25); }
+        .hero p { font-size: 18px; max-width: 30em; opacity: 0.92; text-shadow: 0 1px 14px rgba(10,30,40,0.35); }
+        .reloj { position: absolute; z-index: 3; right: 20px; left: 20px; bottom: 168px; display: grid; gap: 8px; font-size: 14px; }
+        .reloj .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-shadow: 0 1px 10px rgba(10,30,40,0.4); }
+        .reloj b { font-family: var(--s); font-weight: 400; font-size: 24px; font-variant-numeric: tabular-nums; }
+        .reloj button { border: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; opacity: 0.9; }
+        .reloj button[hidden] { display: none; }
+        .reloj input { -webkit-appearance: none; appearance: none; width: 100%; height: 28px; background: transparent; cursor: pointer; }
+        .reloj input::-webkit-slider-runnable-track { height: 2px; background: rgba(255,255,255,0.55); }
+        .reloj input::-moz-range-track { height: 2px; background: rgba(255,255,255,0.55); }
+        .reloj input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; margin-top: -10px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,0.25); }
+        .reloj input::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; }
+        .reloj .marcas { display: flex; justify-content: space-between; font-size: 12px; opacity: 0.75; }
 
-        /* Buscador de disponibilidad */
-        .buscador { position: relative; z-index: 5; margin-top: -1px; background: var(--paper); border-bottom: 1px solid var(--line); padding: 22px 0; }
-        .bform { display: grid; gap: 12px; }
-        .bform label { display: grid; gap: 6px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); }
-        .bform input, .bform select { min-height: 50px; border: 1.5px solid var(--line); border-radius: 10px; background: #fff; padding: 0 14px; font-size: 16px; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--ink); width: 100%; }
-        .bform input:focus, .bform select:focus { outline: 2px solid var(--sea); outline-offset: 1px; }
+        /* Buscador */
+        .busca { position: relative; z-index: 5; margin-top: -130px; padding: 0; }
+        .bform { background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 24px 60px -30px rgba(15,59,76,0.45); display: grid; gap: 14px; }
+        .bform > *, .bform .dos > *, .bform input, .bform select { min-width: 0; }
+        .bform input[type=date] { -webkit-appearance: none; appearance: none; }
+        .bform label { display: grid; gap: 6px; font-size: 13.5px; font-weight: 600; color: var(--gris); }
+        .bform input, .bform select { width: 100%; min-height: 50px; border: 1px solid var(--linea); border-radius: 10px; background: var(--cal); padding: 0 12px; font-size: 16px; color: var(--tinta); }
+        .bform input:focus, .bform select:focus { outline: 2px solid var(--mar); outline-offset: 0; }
         .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-        .resumen { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 14.5px; color: var(--soft); }
-        .resumen b { color: var(--ink); }
         .bform .btn { width: 100%; }
-        .err { color: #B3261E; font-size: 14px; font-weight: 600; display: none; }
+        .resumen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font-size: 15px; }
+        .resumen span:last-child { color: var(--gris); font-size: 13.5px; }
+        .err { display: none; color: var(--buga); font-weight: 600; font-size: 14.5px; }
         .err.on { display: block; }
+        .directo { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-size: 14.5px; color: var(--gris); }
+        .directo b { color: var(--tinta); font-weight: 600; }
 
-        /* Ventajas */
-        .ventajas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 18px; padding: 34px 0 0; }
-        .ventajas div { display: grid; grid-template-columns: 34px 1fr; gap: 12px; font-size: 14.5px; color: var(--soft); line-height: 1.4; align-items: start; }
-        .ventajas b { display: block; color: var(--ink); font-size: 15px; }
-        .ico { width: 34px; height: 34px; border-radius: 50%; background: #E7EFEF; display: grid; place-items: center; color: var(--sea); }
-        .ico svg { width: 18px; height: 18px; }
+        /* Habitaciones en carril */
+        .hab-head { display: grid; gap: 16px; margin-bottom: 34px; }
+        .flechas { display: none; gap: 10px; }
+        .flechas button { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--tinta); background: transparent; cursor: pointer; display: grid; place-items: center; }
+        .flechas button:disabled { opacity: 0.25; cursor: default; }
+        .carril { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 20px 8px; scroll-padding: 0 20px; scrollbar-width: none; }
+        .carril::-webkit-scrollbar { display: none; }
+        .hab { flex: 0 0 86%; scroll-snap-align: start; background: #fff; border-radius: 18px; overflow: hidden; display: grid; }
+        .hab .img { position: relative; overflow: hidden; aspect-ratio: 4 / 3; }
+        .hab .img img { width: 100%; height: 100%; object-fit: cover; }
+        .hab .txt { padding: 24px; display: grid; gap: 14px; align-content: start; }
+        .hab h3 { font-size: 34px; }
+        .hab p { color: var(--gris); }
+        .hab dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; font-size: 15px; border-top: 1px solid var(--linea); padding-top: 14px; }
+        .hab dt { color: var(--gris); }
+        .hab .pie { display: flex; align-items: end; justify-content: space-between; gap: 12px; margin-top: 6px; }
+        .hab .pie small { display: block; color: var(--gris); font-size: 13.5px; }
+        .hab .pie b { font-family: var(--s); font-weight: 400; font-size: 38px; line-height: 1; }
+        .hab .pie .btn { min-height: 46px; padding: 0 20px; font-size: 15px; }
+        .hab .sello { position: absolute; top: 14px; left: 14px; background: var(--buga); color: #fff; font-size: 13px; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
 
-        /* Habitaciones */
-        .habs { display: grid; gap: 22px; }
-        .hab { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; display: grid; }
-        .hab .img { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
-        .hab img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
-        @media (hover: hover) { .hab:hover img { transform: scale(1.05); } }
-        .hab .img span { position: absolute; left: 14px; top: 14px; background: rgba(251,248,243,0.92); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 700; color: var(--sea); }
-        .hab .txt { padding: 22px 22px 24px; display: grid; gap: 14px; }
-        .hab h3 { font-size: 32px; }
-        .hab .specs { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13.5px; color: var(--soft); font-weight: 600; }
-        .hab .specs span { display: inline-flex; align-items: center; gap: 6px; }
-        .hab .specs span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--terra); }
-        .hab p { color: var(--soft); font-size: 15.5px; line-height: 1.55; }
-        .hab .pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; }
-        .hab .pie small { display: block; font-size: 12.5px; color: var(--soft); }
-        .hab .pie b { font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1; }
-        .hab .pie .btn { min-height: 46px; padding: 0 18px; font-size: 14.5px; }
-
-        /* Servicios */
-        .servicios { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-        .serv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-        .serv div { background: var(--sand); border: 1px solid var(--line); border-radius: 14px; padding: 20px 16px; display: grid; gap: 10px; align-content: start; }
-        .serv b { font-size: 15.5px; line-height: 1.3; }
-        .serv span { font-size: 13.5px; color: var(--soft); line-height: 1.45; }
+        /* Incluido */
+        .incl { background: var(--mar); color: #fff; }
+        .incl .lead { color: #B7CDD4; }
+        .incl-g { display: grid; gap: 40px; margin-top: 44px; }
+        .incl h3 { font-size: 26px; margin-bottom: 8px; }
+        .incl ul { list-style: none; }
+        .incl li { display: flex; justify-content: space-between; gap: 18px; padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.16); font-size: 16px; }
+        .incl li span { color: #B7CDD4; text-align: right; }
 
         /* Desayuno */
-        .desayuno .wrap { display: grid; gap: 34px; align-items: center; }
-        .desayuno img { border-radius: 16px; width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; object-position: 50% 60%; }
-        .desayuno p { color: var(--soft); margin-top: 16px; }
-        .menu-d { list-style: none; display: grid; gap: 0; margin-top: 24px; border-top: 1px solid var(--line); }
-        .menu-d li { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
-        .menu-d li span { color: var(--soft); text-align: right; }
-
-        /* Alrededores */
-        .cerca { background: var(--night); color: #fff; }
-        .cerca .head p { color: rgba(255,255,255,0.72); }
-        .cerca h2 em { color: #F1C9A5; }
-        .cerca .kicker { color: #8FC1CC; }
-        .dist { display: grid; gap: 0; border-top: 1px solid rgba(255,255,255,0.16); }
-        .dist div { display: grid; grid-template-columns: 1fr auto; gap: 4px 20px; padding: 18px 0; border-bottom: 1px solid rgba(255,255,255,0.16); }
-        .dist b { font-size: 17px; }
-        .dist span { color: rgba(255,255,255,0.65); font-size: 14.5px; grid-column: 1; }
-        .dist em { font-family: var(--serif); font-style: normal; font-size: 30px; color: #F1C9A5; grid-row: 1 / span 2; grid-column: 2; align-self: center; }
+        .desa { display: grid; gap: 34px; align-items: center; }
+        .desa img { border-radius: 18px; width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; }
+        .menu-d { list-style: none; margin-top: 24px; }
+        .menu-d li { display: flex; align-items: baseline; gap: 10px; padding: 11px 0; font-size: 16.5px; }
+        .menu-d li::after { content: ""; flex: 1; order: 1; border-bottom: 1px dotted #A9B0AC; transform: translateY(-4px); }
+        .menu-d li span { order: 2; color: var(--gris); font-size: 14.5px; }
 
         /* Opiniones */
-        .nota-media { display: flex; align-items: center; gap: 16px; margin-bottom: 28px; }
-        .nota-media b { font-family: var(--serif); font-size: 64px; line-height: 1; color: var(--sea); }
-        .nota-media span { font-size: 14.5px; color: var(--soft); line-height: 1.4; }
-        .opis { display: grid; gap: 16px; }
-        .opi { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-        .opi .st { color: var(--terra); letter-spacing: 3px; }
-        .opi p { font-family: var(--serif); font-style: italic; font-size: 22px; line-height: 1.35; margin: 12px 0 16px; }
-        .opi span { font-size: 13.5px; color: var(--soft); }
-        .aviso { font-size: 13.5px; color: var(--soft); margin-top: 18px; }
+        .opis-g { display: grid; gap: 34px; }
+        .media { display: flex; align-items: baseline; gap: 14px; }
+        .media b { font-family: var(--s); font-weight: 400; font-size: 92px; line-height: 0.9; color: var(--mar); }
+        .media span { color: var(--gris); font-size: 14.5px; }
+        .opi { border-top: 1px solid var(--linea); padding: 22px 0; }
+        .opi p { font-family: var(--s); font-size: 24px; line-height: 1.3; }
+        .opi span { display: block; margin-top: 10px; font-size: 13.5px; color: var(--gris); }
 
-        /* Información útil */
-        .info { background: var(--paper); border-top: 1px solid var(--line); }
-        .info-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin-bottom: 44px; }
-        .info-g div { background: var(--paper); padding: 20px 18px; font-size: 14px; color: var(--soft); line-height: 1.45; }
-        .info-g b { display: block; font-family: var(--serif); font-size: 30px; font-weight: 600; color: var(--ink); line-height: 1.05; margin-bottom: 4px; }
-        .faq { border-top: 1px solid var(--line); }
-        .faq details { border-bottom: 1px solid var(--line); }
-        .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-weight: 700; font-size: 16.5px; }
-        .faq summary::-webkit-details-marker { display: none; }
-        .faq summary::after { content: "+"; font-size: 26px; font-weight: 400; line-height: 1; color: var(--terra); transition: transform .3s var(--ease); flex-shrink: 0; }
-        .faq details[open] summary::after { transform: rotate(45deg); }
-        .faq details p { color: var(--soft); padding: 0 0 20px; max-width: 46em; }
+        /* Datos y preguntas */
+        .datos { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--linea); border: 1px solid var(--linea); border-radius: 18px; overflow: hidden; margin-bottom: 70px; }
+        .datos div { background: var(--cal); padding: 22px 18px; font-size: 14.5px; color: var(--gris); }
+        .datos b { display: block; font-family: var(--s); font-weight: 400; font-size: 40px; line-height: 1; color: var(--tinta); margin-bottom: 8px; }
+        .faq-g { display: grid; gap: 30px; }
+        details { border-bottom: 1px solid var(--linea); }
+        details:first-child { border-top: 1px solid var(--linea); }
+        summary { list-style: none; cursor: pointer; padding: 20px 40px 20px 0; position: relative; font-weight: 600; font-size: 17px; }
+        summary::-webkit-details-marker { display: none; }
+        summary::before, summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 1.5px; background: var(--tinta); transition: transform .3s var(--ease); }
+        summary::after { transform: rotate(90deg); }
+        details[open] summary::after { transform: rotate(0deg); }
+        details p { color: var(--gris); padding: 0 0 20px; max-width: 40em; }
 
-        /* Ubicación */
-        .donde .wrap { display: grid; gap: 30px; }
-        .contacto { list-style: none; display: grid; gap: 0; margin-top: 22px; border-top: 1px solid var(--line); }
-        .contacto li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
-        .contacto li span { color: var(--soft); }
-        .contacto li a { font-weight: 700; color: var(--sea); }
-        .mapa { border-radius: 16px; min-height: 320px; position: relative; overflow: hidden; display: flex; align-items: flex-end; padding: 16px; background: linear-gradient(115deg, #EDE5D6 0 52%, #BFD9DE 52% 100%); border: 1px solid var(--line); }
-        .mapa::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, transparent 0 44px, rgba(255,255,255,0.55) 44px 45px), repeating-linear-gradient(90deg, transparent 0 58px, rgba(255,255,255,0.55) 58px 59px); -webkit-mask: linear-gradient(115deg, #000 0 52%, transparent 52%); mask: linear-gradient(115deg, #000 0 52%, transparent 52%); }
-        .mapa::after { content: "Mar Mediterráneo"; position: absolute; right: 22px; top: 30px; font-family: var(--serif); font-style: italic; font-size: 20px; color: #4E8592; }
-        .pin { position: absolute; left: 44%; top: 46%; z-index: 2; width: 34px; height: 34px; margin: -34px 0 0 -17px; background: var(--terra); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 10px 20px -6px rgba(0,0,0,0.35); }
-        .pin::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: #fff; }
-        .mapa .tarjeta { position: relative; z-index: 3; background: #fff; border-radius: 12px; padding: 14px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.3); }
-        .mapa .tarjeta b { display: block; font-size: 15.5px; }
-        .mapa .tarjeta span { font-size: 13.5px; color: var(--soft); }
-        .mapa .tarjeta .btn { min-height: 42px; padding: 0 16px; font-size: 14px; flex-shrink: 0; }
+        /* Alrededores y mapa */
+        .cerca { background: var(--piedra); }
+        .cerca-g { display: grid; gap: 36px; align-items: start; }
+        .pasos { list-style: none; margin-top: 26px; }
+        .pasos li { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 14px 0; border-bottom: 1px solid #CBC3B3; }
+        .pasos b { font-weight: 600; }
+        .pasos span { grid-column: 1; color: var(--gris); font-size: 14.5px; }
+        .pasos em { grid-row: 1 / 3; grid-column: 2; align-self: center; font-style: normal; font-family: var(--s); font-size: 26px; }
+        .mapa { position: relative; border-radius: 18px; overflow: hidden; background: #CFE0E3; }
+        .mapa svg { width: 100%; height: auto; }
+        .mapa .tarjeta { background: #fff; padding: 16px 18px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+        .mapa .tarjeta b { display: block; font-weight: 600; } .mapa .tarjeta span { font-size: 14px; color: var(--gris); }
+        .mapa .btn { min-height: 44px; padding: 0 16px; font-size: 15px; flex: none; }
+        .contacto { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 24px; font-size: 15.5px; }
+        .contacto a { font-weight: 600; text-underline-offset: 3px; }
 
-        footer { background: var(--night); color: rgba(255,255,255,0.72); padding: 44px 0 36px; font-size: 14.5px; }
-        footer .wrap { display: grid; gap: 14px; }
+        footer { background: var(--tinta); color: #A6B4B8; padding: 48px 0 56px; font-size: 14.5px; }
+        footer .wrap { display: grid; gap: 12px; }
         footer .logo { color: #fff; }
-        footer a.aw { color: #F1C9A5; font-weight: 700; }
+        footer a.aw { color: #fff; }
 
-        .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,248,243,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+        .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(246,247,245,0.95); border-top: 1px solid var(--linea); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
         .barra .btn { min-height: 50px; padding: 0 12px; }
 
         @media (min-width: 760px) {
             body { padding-bottom: 0; }
             .barra { display: none; }
             .nav { display: flex; }
-            section { padding: 120px 0; }
-            .hero .wrap { padding-bottom: 130px; }
-            .buscador { padding: 0; background: transparent; border: 0; }
-            .buscador .wrap { margin-top: -64px; }
-            .bform { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: 0 30px 60px -30px rgba(17,39,46,0.35); grid-template-columns: 1fr 1fr 0.8fr 1.1fr auto; align-items: end; }
-            .bform .dos { display: contents; }
-            .bform .btn { width: auto; }
-            .resumen { grid-column: 1 / -1; }
-            .err { grid-column: 1 / -1; }
-            .ventajas { grid-template-columns: repeat(4, 1fr); padding: 34px 0 10px; }
-            .habs { grid-template-columns: repeat(3, 1fr); }
-            .serv { grid-template-columns: repeat(4, 1fr); }
-            .desayuno .wrap { grid-template-columns: 1.1fr 1fr; gap: 70px; }
-            .cerca .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: start; }
-            .opis { grid-template-columns: repeat(3, 1fr); }
-            .info-g { grid-template-columns: repeat(4, 1fr); }
-            .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 70px; }
-            .donde .wrap { grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+            section { padding: 128px 0; }
+            .hero .wrap { padding: 146px 0 220px; }
+            .reloj { left: auto; right: max(20px, calc((100% - 1180px) / 2)); width: 380px; bottom: 190px; }
+            .busca { margin-top: -150px; }
+            .bform { grid-template-columns: 1fr 1fr 1.25fr auto; align-items: end; padding: 22px; }
+            .bform .dos { grid-column: span 1; }
+            .bform .dos:nth-child(2) { grid-column: 2 / 4; }
+            .bform .btn { width: auto; padding: 0 30px; }
+            .bform .err, .bform .resumen { grid-column: 1 / -1; }
+            .hab-head { grid-template-columns: 1fr auto; align-items: end; }
+            .flechas { display: flex; }
+            .carril { padding: 0 max(20px, calc((100% - 1180px) / 2)) 8px; scroll-padding: 0 max(20px, calc((100% - 1180px) / 2)); gap: 24px; }
+            .hab { flex-basis: min(980px, 82vw); grid-template-columns: 1.25fr 1fr; }
+            .hab .img { aspect-ratio: auto; min-height: 480px; }
+            .hab .txt { padding: 36px; align-content: center; }
+            .hab h3 { font-size: 44px; }
+            .incl-g { grid-template-columns: 1fr 1fr; gap: 80px; }
+            .desa { grid-template-columns: 1.1fr 1fr; gap: 80px; }
+            .opis-g { grid-template-columns: 0.8fr 1.6fr; gap: 80px; }
+            .datos { grid-template-columns: repeat(4, 1fr); }
+            .faq-g { grid-template-columns: 0.8fr 1.2fr; gap: 80px; }
+            .cerca-g { grid-template-columns: 0.9fr 1.1fr; gap: 80px; }
         }
-        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .carril { scroll-behavior: auto; } }
     </style>
 </head>
 <body data-demo="hotel">
 
 <div class="demo-bar">
-    <a class="back" href="../../#trabajos"><img src="../../logo-aw.png" alt=""><span><b>Diseño de ejemplo</b><i> · negocio ficticio · AutoWeb Studio</i></span></a>
+    <a class="back" href="../../#trabajos"><img src="../../logo-aw.png" alt=""><span><b>Diseño de ejemplo</b><i>, negocio ficticio de AutoWeb Studio</i></span></a>
     <a class="want" data-pedir target="_blank" rel="noopener">Quiero una así</a>
 </div>
 
 <header class="top">
     <div class="wrap">
-        <a href="#" class="logo">Albada<small>Hotel · Mediterráneo</small></a>
-        <nav class="nav" aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#servicios">Servicios</a><a href="#desayuno">Desayuno</a><a href="#info">Información</a><a href="#donde">Ubicación</a></nav>
-        <a class="btn btn-sea" href="#reservar">Reservar</a>
+        <a href="#" class="logo" aria-label="Hotel Albada, inicio">Albada</a>
+        <nav class="nav" aria-label="Secciones"><a href="#habitaciones">Habitaciones</a><a href="#incluido">Qué incluye</a><a href="#alrededores">Alrededores</a><a href="#preguntas">Preguntas</a></nav>
+        <a class="btn" href="#reservar">Reservar</a>
     </div>
 </header>
 
 <main>
-<section class="hero">
-    <img class="bg" src="../img/h-exterior.jpg" srcset="../img/h-exterior-s.jpg 800w, ../img/h-exterior.jpg 1600w" sizes="100vw" alt="Terraza del hotel con piscina y tumbonas frente al mar al atardecer" width="1600" height="900" fetchpriority="high">
+<section class="hero" id="hero">
+    <img class="foto" src="../img/h-exterior.jpg" alt="" width="1600" height="900">
     <div class="wrap">
-        <span class="sello"><b>Reserva directa</b> · sin comisiones y con desayuno incluido</span>
-        <h1>Despertar<br><em>mirando al mar.</em></h1>
-        <p>Nueve habitaciones en una casa blanca sobre el acantilado, a cinco minutos andando de la cala.</p>
+        <h1>Nueve habitaciones encima de la cala.</h1>
+        <p>Un hotel pequeño en el acantilado, a cinco minutos andando del agua. El desayuno se sirve en la terraza, mirando al mar.</p>
+    </div>
+    <div class="reloj" id="reloj">
+        <div class="fila"><span>Así se ve la terraza a las <b id="r-hora">12:00</b></span><button type="button" id="r-ahora" hidden>Volver a ahora</button></div>
+        <input type="range" id="r-rango" min="0" max="23.75" step="0.25" value="12" aria-label="Hora del día que muestra la escena">
+        <div class="marcas" aria-hidden="true"><span>Noche</span><span>Amanecer</span><span>Mediodía</span><span>Atardecer</span></div>
     </div>
 </section>
 
-<div class="buscador" id="reservar">
+<section class="busca" id="reservar">
     <div class="wrap">
         <form class="bform" id="bform" novalidate aria-label="Consultar disponibilidad">
             <div class="dos">
@@ -232,126 +239,159 @@
                 <label>Huéspedes<select id="b-hu"><option value="1">1 adulto</option><option value="2" selected>2 adultos</option><option value="3">2 adultos y 1 niño</option><option value="4">2 adultos y 2 niños</option></select></label>
                 <label>Habitación<select id="b-hab"><option value="Doble Jardín" data-p="120">Doble Jardín</option><option value="Doble Vista Mar" data-p="165" selected>Doble Vista Mar</option><option value="Suite Terraza" data-p="290">Suite Terraza</option></select></label>
             </div>
-            <button class="btn btn-sea" type="submit">Consultar disponibilidad</button>
+            <button class="btn btn-mar" type="submit">Consultar disponibilidad</button>
             <p class="err" id="b-err">La salida tiene que ser después de la llegada.</p>
-            <div class="resumen"><span id="b-res"><b>3 noches</b> · desde 495 € con desayuno</span><span>Precio orientativo · IVA incluido</span></div>
+            <div class="resumen"><span id="b-res"></span><span>Precio orientativo, IVA incluido</span></div>
         </form>
-        <div class="ventajas">
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12l5 5L20 6"/></svg></span><span><b>Mejor precio aquí</b>Sin intermediarios</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10h18M7 3v4M17 3v4M5 6h14v14H5z"/></svg></span><span><b>Cancelación gratis</b>Hasta 48 h antes</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 11h14v2a7 7 0 01-14 0zM9 4c0 2 2 2 2 4M14 4c0 2 2 2 2 4"/></svg></span><span><b>Desayuno incluido</b>En la terraza, de 8 a 11</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17V9l3-4h6l3 4v8M8 13h2M14 13h2"/></svg></span><span><b>Parking privado</b>Gratis para huéspedes</span></div>
-        </div>
+        <div class="directo"><span><b>Reservando aquí</b> no pagas comisiones de intermediarios</span><span><b>Cancelación gratis</b> hasta 48 h antes</span><span><b>Desayuno incluido</b> en todas las tarifas</span></div>
     </div>
-</div>
+</section>
 
 <section id="habitaciones">
-    <div class="wrap">
-        <div class="head rv"><span class="kicker">Habitaciones</span><h2>Tres formas de <em>quedarse.</em></h2><p>Todas con baño propio, cama de 180, aire acondicionado y ropa de cama de lino.</p></div>
-        <div class="habs">
-            <article class="hab rv">
-                <div class="img"><img src="../img/h-habitacion.jpg" alt="Habitación doble con cama de madera y suelo de barro" loading="lazy" width="1600" height="900" style="transform:scale(1.8);transform-origin:18% 65%"><span>2 personas</span></div>
-                <div class="txt">
-                    <h3>Doble Jardín</h3>
-                    <div class="specs"><span>22 m²</span><span>Planta baja</span><span>Salida al jardín</span></div>
-                    <p>Tranquila y fresca, con acceso directo al jardín de buganvillas. Ideal para escapadas cortas.</p>
-                    <div class="pie"><div><small>Desde, por noche</small><b>120 €</b></div><a class="btn btn-line" href="#reservar" data-hab="Doble Jardín">Ver fechas</a></div>
-                </div>
-            </article>
-            <article class="hab rv">
-                <div class="img"><img src="../img/h-habitacion.jpg" srcset="../img/h-habitacion-s.jpg 800w, ../img/h-habitacion.jpg 1600w" sizes="(min-width: 760px) 33vw, 100vw" alt="Habitación con ventana abierta al mar" loading="lazy" width="1600" height="900" style="object-position:70% 50%"><span>La más pedida</span></div>
-                <div class="txt">
-                    <h3>Doble Vista Mar</h3>
-                    <div class="specs"><span>26 m²</span><span>2 personas</span><span>Ventanal al mar</span></div>
-                    <p>Abres la ventana y tienes el Mediterráneo delante. Con zona de lectura y cafetera.</p>
-                    <div class="pie"><div><small>Desde, por noche</small><b>165 €</b></div><a class="btn btn-sea" href="#reservar" data-hab="Doble Vista Mar">Ver fechas</a></div>
-                </div>
-            </article>
-            <article class="hab rv">
-                <div class="img"><img src="../img/h-exterior-s.jpg" alt="Terraza privada con piscina y tumbonas" loading="lazy" width="800" height="450" style="object-position:70% 80%"><span>Hasta 4 personas</span></div>
-                <div class="txt">
-                    <h3>Suite Terraza</h3>
-                    <div class="specs"><span>45 m²</span><span>Terraza de 30 m²</span><span>Piscina privada</span></div>
-                    <p>Salón, dormitorio y una terraza con piscina solo para vosotros, frente a la puesta de sol.</p>
-                    <div class="pie"><div><small>Desde, por noche</small><b>290 €</b></div><a class="btn btn-line" href="#reservar" data-hab="Suite Terraza">Ver fechas</a></div>
-                </div>
-            </article>
+    <div class="wrap hab-head">
+        <div>
+            <h2>Tres habitaciones, tres maneras de mirar el mar.</h2>
+            <p class="lead" style="margin-top:14px">Todas con baño propio, cama de 180, aire acondicionado y ropa de cama de lino.</p>
         </div>
+        <div class="flechas"><button type="button" id="prev" aria-label="Habitación anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button type="button" id="next" aria-label="Habitación siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
+    </div>
+    <div class="carril" id="carril">
+        <article class="hab">
+            <div class="img"><img src="../img/h-habitacion.jpg" alt="Rincón de la habitación doble con cama de madera y suelo de barro" loading="lazy" width="1600" height="900" style="transform:scale(1.8);transform-origin:18% 65%"></div>
+            <div class="txt">
+                <h3>Doble Jardín</h3>
+                <p>Tranquila y fresca, con salida directa al jardín de buganvillas. La elegida para escapadas cortas, y la única que admite mascotas pequeñas.</p>
+                <dl><dt>Tamaño</dt><dd>22 m²</dd><dt>Planta</dt><dd>Baja, con salida al jardín</dd><dt>Personas</dt><dd>2</dd></dl>
+                <div class="pie"><div><small>Desde, por noche</small><b>120 €</b></div><a class="btn btn-line" href="#reservar" data-hab="Doble Jardín">Elegir fechas</a></div>
+            </div>
+        </article>
+        <article class="hab">
+            <div class="img"><img src="../img/h-habitacion.jpg" srcset="../img/h-habitacion-s.jpg 800w, ../img/h-habitacion.jpg 1600w" sizes="(min-width: 760px) 55vw, 86vw" alt="Habitación con ventanal abierto al mar" loading="lazy" width="1600" height="900" style="object-position:70% 50%"><span class="sello">La más pedida</span></div>
+            <div class="txt">
+                <h3>Doble Vista Mar</h3>
+                <p>Abres el ventanal y tienes el Mediterráneo delante. Con rincón de lectura y cafetera para el primer café en la cama.</p>
+                <dl><dt>Tamaño</dt><dd>26 m²</dd><dt>Vistas</dt><dd>Ventanal al mar</dd><dt>Personas</dt><dd>2</dd></dl>
+                <div class="pie"><div><small>Desde, por noche</small><b>165 €</b></div><a class="btn btn-mar" href="#reservar" data-hab="Doble Vista Mar">Elegir fechas</a></div>
+            </div>
+        </article>
+        <article class="hab">
+            <div class="img"><img src="../img/h-exterior.jpg" srcset="../img/h-exterior-s.jpg 800w, ../img/h-exterior.jpg 1600w" sizes="(min-width: 760px) 55vw, 86vw" alt="Terraza privada con piscina y tumbonas frente al mar" loading="lazy" width="1600" height="900" style="object-position:70% 80%"></div>
+            <div class="txt">
+                <h3>Suite Terraza</h3>
+                <p>Salón, dormitorio y una terraza con piscina solo para vosotros, frente a la puesta de sol. Con sofá cama para dos niños.</p>
+                <dl><dt>Tamaño</dt><dd>45 m² y terraza de 30 m²</dd><dt>Extra</dt><dd>Piscina privada</dd><dt>Personas</dt><dd>Hasta 4</dd></dl>
+                <div class="pie"><div><small>Desde, por noche</small><b>290 €</b></div><a class="btn btn-line" href="#reservar" data-hab="Suite Terraza">Elegir fechas</a></div>
+            </div>
+        </article>
     </div>
 </section>
 
-<section class="servicios" id="servicios">
+<section class="incl" id="incluido">
     <div class="wrap">
-        <div class="head rv"><span class="kicker">Servicios</span><h2>Todo lo que necesitas, <em>nada que sobre.</em></h2></div>
-        <div class="serv rv">
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 16c2 0 2-1.5 4-1.5S8 16 10 16s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M2 20c2 0 2-1.5 4-1.5S8 20 10 20s2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5M8 12V5a2 2 0 014 0M16 12V5a2 2 0 00-4 0"/></svg></span><b>Piscina exterior</b><span>Con tumbonas y toallas, de 9 a 20 h.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M2 9a15 15 0 0120 0"/><circle cx="12" cy="19" r="1"/></svg></span><b>Wifi rápido</b><span>Gratis en habitaciones y terraza.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17V9l3-4h6l3 4v8M8 13h2M14 13h2"/></svg></span><b>Parking privado</b><span>Ocho plazas, sin reserva previa.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v18M5 7l14 10M19 7L5 17"/></svg></span><b>Aire acondicionado</b><span>Y calefacción, en cada habitación.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span><b>Traslado al aeropuerto</b><span>Bajo petición, 45 € por trayecto.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><b>Recepción</b><span>De 8 a 23 h, y teléfono 24 h.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg></span><b>Consigna</b><span>Deja tus maletas antes o después.</span></div>
-            <div><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7" cy="9" r="2"/><circle cx="17" cy="9" r="2"/><circle cx="10" cy="5" r="2"/><circle cx="14" cy="5" r="2"/><path d="M8 17c0-3 2-5 4-5s4 2 4 5-2 3-4 3-4 0-4-3z"/></svg></span><b>Mascotas pequeñas</b><span>Bienvenidas en la Doble Jardín.</span></div>
-        </div>
-    </div>
-</section>
-
-<section class="desayuno" id="desayuno">
-    <div class="wrap">
-        <img class="rv" src="../img/h-desayuno.jpg" srcset="../img/h-desayuno-s.jpg 800w, ../img/h-desayuno.jpg 1600w" sizes="(min-width: 760px) 55vw, 100vw" alt="Desayuno con pan con tomate, fruta, zumo y café en la terraza frente al mar" loading="lazy" width="1600" height="900">
-        <div class="rv">
-            <span class="kicker">Desayuno</span>
-            <h2>El mejor momento <em>del día.</em></h2>
-            <p>Incluido en todas las tarifas. Se sirve en la terraza de 8 a 11, y si un día prefieres quedarte en la cama, te lo subimos.</p>
-            <ul class="menu-d">
-                <li>Pan de horno con tomate y aceite<span>de la zona</span></li>
-                <li>Fruta de temporada<span>higos, melón, uva</span></li>
-                <li>Zumo de naranja<span>exprimido al momento</span></li>
-                <li>Café, té e infusiones<span>sin límite</span></li>
-                <li>Opción sin gluten y vegana<span>avísanos al reservar</span></li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-<section class="cerca">
-    <div class="wrap">
-        <div class="head rv"><span class="kicker">Alrededores</span><h2>Todo cerca, <em>sin coche.</em></h2><p>Desde la puerta salen el camino de la cala y la ruta de miradores. Te dejamos un mapa en la habitación con nuestras recomendaciones.</p></div>
-        <div class="dist rv">
-            <div><b>Cala de arena</b><span>Por el camino de ronda</span><em>5 min</em></div>
-            <div><b>Casco antiguo y restaurantes</b><span>Paseo junto al puerto</span><em>15 min</em></div>
-            <div><b>Ruta de miradores</b><span>Sendero señalizado de 6 km</span><em>A pie</em></div>
-            <div><b>Aeropuerto</b><span>En coche o con nuestro traslado</span><em>25 min</em></div>
+        <h2>Lo que va en el precio, y lo que se pide aparte.</h2>
+        <div class="incl-g">
+            <div>
+                <h3>Incluido</h3>
+                <ul>
+                    <li>Desayuno en la terraza<span>de 8 a 11</span></li>
+                    <li>Piscina con tumbonas y toallas<span>de 9 a 20</span></li>
+                    <li>Aparcamiento propio<span>8 plazas, sin reservar</span></li>
+                    <li>Wifi<span>habitaciones y terraza</span></li>
+                    <li>Aire acondicionado y calefacción<span>en cada habitación</span></li>
+                    <li>Consigna de maletas<span>antes y después</span></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Bajo petición</h3>
+                <ul>
+                    <li>Traslado al aeropuerto<span>45 € por trayecto</span></li>
+                    <li>Salida tardía<span>hasta las 13 h, si está libre</span></li>
+                    <li>Cuna<span>gratis</span></li>
+                    <li>Mascota pequeña<span>en la Doble Jardín</span></li>
+                    <li>Desayuno en la habitación<span>sin coste</span></li>
+                </ul>
+            </div>
         </div>
     </div>
 </section>
 
 <section>
-    <div class="wrap">
-        <div class="head rv"><span class="kicker">Opiniones</span><h2>Lo que se llevan <em>de vuelta.</em></h2></div>
-        <div class="nota-media rv"><b>9,4</b><span>Nota media de ejemplo<br>En tu web, la real de Google o Booking.</span></div>
-        <div class="opis">
-            <div class="opi rv"><div class="st">★★★★★</div><p>«Reservamos aquí directamente y nos regalaron la salida tardía. La vista desde la cama, increíble.»</p><span>Opinión de ejemplo</span></div>
-            <div class="opi rv"><div class="st">★★★★★</div><p>«El desayuno en la terraza ya justifica el viaje. Y la cala, a cinco minutos.»</p><span>Opinión de ejemplo</span></div>
-            <div class="opi rv"><div class="st">★★★★★</div><p>«Pequeño, tranquilo y con gente que te recuerda por tu nombre al segundo día.»</p><span>Opinión de ejemplo</span></div>
+    <div class="wrap desa">
+        <img src="../img/h-desayuno.jpg" srcset="../img/h-desayuno-s.jpg 800w, ../img/h-desayuno.jpg 1600w" sizes="(min-width: 760px) 52vw, 100vw" alt="Desayuno con pan con tomate, fruta, zumo y café en la terraza frente al mar" loading="lazy" width="1600" height="900">
+        <div>
+            <h2>El desayuno, sin prisa y al sol.</h2>
+            <p class="lead" style="margin-top:16px">Se sirve en la terraza de 8 a 11. Si un día prefieres quedarte en la cama, te lo subimos.</p>
+            <ul class="menu-d">
+                <li>Pan de horno con tomate y aceite<span>de la zona</span></li>
+                <li>Fruta de temporada<span>higos, melón, uva</span></li>
+                <li>Zumo de naranja<span>exprimido al momento</span></li>
+                <li>Café, té e infusiones<span>sin límite</span></li>
+                <li>Sin gluten o vegano<span>avísanos al reservar</span></li>
+            </ul>
         </div>
-        <p class="aviso">En tu web irían las opiniones reales de tus huéspedes.</p>
     </div>
 </section>
 
-<section class="info" id="info">
+<section class="cerca" id="alrededores">
+    <div class="wrap cerca-g">
+        <div>
+            <h2>Todo se hace andando.</h2>
+            <p class="lead" style="margin-top:14px">Desde la puerta salen el camino de la cala y la ruta de miradores. En la habitación te dejamos un mapa con lo que nos gusta.</p>
+            <ul class="pasos">
+                <li><b>Cala de arena</b><span>Por el camino de ronda</span><em>5 min</em></li>
+                <li><b>Puerto y casco antiguo</b><span>Paseo junto al agua, con restaurantes</span><em>15 min</em></li>
+                <li><b>Ruta de miradores</b><span>Sendero señalizado de 6 km</span><em>2 h</em></li>
+                <li><b>Aeropuerto</b><span>En coche o con nuestro traslado</span><em>25 min</em></li>
+            </ul>
+            <div class="contacto"><a href="#" data-tel>Llamar al 900 000 000</a><a href="#" data-wa="Hola, os escribo desde la web del Hotel Albada.">Escribir por WhatsApp</a></div>
+        </div>
+        <div class="mapa">
+            <svg viewBox="0 0 600 440" aria-hidden="true">
+                <rect width="600" height="440" fill="#BFD7DC"/>
+                <path d="M0 0H600V150C560 170 540 210 500 205C455 200 450 150 400 160C350 170 360 240 300 250C250 258 235 215 190 230C150 243 160 300 110 310C70 318 40 290 0 300Z" fill="#E6E0D4"/>
+                <path d="M300 250C330 262 345 285 330 300C310 318 270 300 270 280" fill="#F1E6C9"/>
+                <path d="M120 60C180 90 230 120 300 120S420 90 520 70" stroke="#CBC3B3" stroke-width="10" fill="none" stroke-linecap="round"/>
+                <path d="M402 168C390 200 350 215 318 262" stroke="#6E7448" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+                <path d="M402 168C330 140 230 180 150 268" stroke="#6E7448" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/>
+                <g fill="#B0306A"><circle cx="404" cy="166" r="11"/></g><circle cx="404" cy="166" r="4" fill="#fff"/>
+                <g fill="#14232A"><rect x="135" y="268" width="26" height="14" rx="3"/></g>
+                <g font-family="Albert Sans, sans-serif" font-size="15" font-weight="600" fill="#14232A">
+                    <text x="420" y="160">Hotel Albada</text><text x="250" y="330" fill="#0F3B4C">Cala</text><text x="96" y="304" fill="#0F3B4C">Puerto</text>
+                    <text x="380" y="380" fill="#0F3B4C" font-family="Gilda Display, serif" font-size="22" font-weight="400" font-style="italic">Mar Mediterráneo</text>
+                </g>
+            </svg>
+            <div class="tarjeta"><div><b>Camí del Far, 7</b><span>Aparcamiento propio en la entrada</span></div><a class="btn btn-mar" href="#" data-mapa>Cómo llegar</a></div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="wrap opis-g">
+        <div>
+            <h2>Lo que se llevan de vuelta.</h2>
+            <div class="media" style="margin-top:28px"><b>9,4</b><span>Nota media de ejemplo.<br>En tu web, la real de Google o Booking.</span></div>
+        </div>
+        <div>
+            <div class="opi"><p>«Reservamos directamente y nos regalaron la salida tardía. La vista desde la cama no se olvida.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi"><p>«El desayuno en la terraza ya justifica el viaje. Y la cala, a cinco minutos.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi"><p>«Pequeño, tranquilo y con gente que te llama por tu nombre al segundo día.»</p><span>Opinión de ejemplo</span></div>
+        </div>
+    </div>
+</section>
+
+<section style="padding-top:0" id="preguntas">
     <div class="wrap">
-        <div class="info-g rv">
+        <div class="datos">
             <div><b>15:00</b>Entrada a partir de esta hora</div>
             <div><b>11:00</b>Salida, o hasta las 13 h si está libre</div>
-            <div><b>48 h</b>Cancelación gratuita antes de la llegada</div>
-            <div><b>9</b>Habitaciones en total: trato cercano</div>
+            <div><b>48 h</b>Cancelación gratuita antes de llegar</div>
+            <div><b>9</b>Habitaciones en total</div>
         </div>
-        <div class="faq-wrap">
-            <div class="head rv"><span class="kicker">Preguntas frecuentes</span><h2>Antes de <em>llegar.</em></h2><p>¿Otra duda? Escríbenos por WhatsApp y te contestamos en el día.</p></div>
-            <div class="faq rv">
+        <div class="faq-g">
+            <div><h2>Antes de llegar.</h2><p class="lead" style="margin-top:14px">¿Otra duda? Escríbenos por WhatsApp y te contestamos en el día.</p></div>
+            <div>
                 <details><summary>¿Por qué reservar aquí y no en una web de reservas?</summary><p>Porque no pagas comisiones de intermediarios: el precio es igual o mejor, el desayuno va incluido y puedes pedirnos lo que necesites antes de llegar.</p></details>
-                <details><summary>¿Cómo se paga?</summary><p>Con tarjeta al confirmar la reserva se bloquea la primera noche. El resto se paga en el hotel, con tarjeta o en efectivo.</p></details>
+                <details><summary>¿Cómo se paga?</summary><p>Al confirmar la reserva se bloquea la primera noche con tarjeta. El resto se paga en el hotel, con tarjeta o en efectivo.</p></details>
                 <details><summary>¿Se puede cancelar?</summary><p>Sí, gratis hasta 48 horas antes de la llegada. Después se cobra la primera noche.</p></details>
                 <details><summary>¿Admitís niños?</summary><p>Sí. Hay cuna gratuita bajo petición y la Suite Terraza tiene sofá cama para dos niños.</p></details>
                 <details><summary>¿Hay tasa turística?</summary><p>Si el municipio la aplica, se paga en el hotel al llegar y no está incluida en el precio de la reserva.</p></details>
@@ -359,38 +399,19 @@
         </div>
     </div>
 </section>
-
-<section class="donde" id="donde">
-    <div class="wrap">
-        <div class="rv">
-            <span class="kicker">Ubicación y contacto</span>
-            <h2>Te esperamos <em>en lo alto.</em></h2>
-            <ul class="contacto">
-                <li><span>Dirección</span><a href="#" data-mapa>Camí del Far, 7</a></li>
-                <li><span>Teléfono</span><a href="#" data-tel>900 000 000</a></li>
-                <li><span>WhatsApp</span><a href="#" data-wa="Hola, os escribo desde la web del Hotel Albada.">Escribir</a></li>
-                <li><span>Recepción</span><b>De 8 a 23 h</b></li>
-            </ul>
-        </div>
-        <div class="mapa rv">
-            <div class="pin"></div>
-            <div class="tarjeta"><div><b>Hotel Albada</b><span>Aparcamiento propio en la entrada</span></div><a class="btn btn-sea" href="#" data-mapa>Cómo llegar</a></div>
-        </div>
-    </div>
-</section>
 </main>
 
 <footer>
     <div class="wrap">
-        <span class="logo">Albada<small>Hotel · Mediterráneo</small></span>
-        <span>Camí del Far, 7 · 900 000 000 · reservas@hotelalbada.es</span>
-        <span>El Hotel Albada no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. Fotos creadas con IA para este ejemplo.</span>
+        <span class="logo">Albada</span>
+        <span>Camí del Far, 7. Teléfono 900 000 000.</span>
+        <span>El Hotel Albada no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. El mar de la portada está hecho con código y las fotos, con IA.</span>
     </div>
 </footer>
 
 <div class="barra">
     <a class="btn btn-line" href="#" data-tel>Llamar</a>
-    <a class="btn btn-sea" href="#reservar">Ver disponibilidad</a>
+    <a class="btn btn-mar" href="#reservar">Ver disponibilidad</a>
 </div>
 
 <script src="../demo.js"></script>
@@ -409,18 +430,15 @@
     function calcula() {
         bout.min = bin.value ? iso(new Date(dia(bin.value).getTime() + 86400000)) : iso(hoy);
         var n = noches(), p = +hab.selectedOptions[0].dataset.p;
-        if (n < 1) { res.innerHTML = 'Elige una salida posterior a la llegada'; return; }
-        res.innerHTML = '<b>' + n + (n === 1 ? ' noche' : ' noches') + '</b> · desde ' + euros(n * p) + ' con desayuno';
+        if (n < 1) { res.textContent = 'Elige una salida posterior a la llegada'; return; }
+        res.innerHTML = '<b>' + n + (n === 1 ? ' noche' : ' noches') + '</b>, desde ' + euros(n * p) + ' con desayuno';
     }
     [bin, bout, hab, hu].forEach(function (x) { x.addEventListener('change', function () { err.classList.remove('on'); calcula(); }); });
     bin.addEventListener('change', function () { if (noches() < 1) { var s = new Date(dia(bin.value)); s.setDate(s.getDate() + 2); bout.value = iso(s); calcula(); } });
     calcula();
-
-    // Botones de cada habitación: preseleccionan y suben al buscador
     document.querySelectorAll('[data-hab]').forEach(function (x) {
         x.addEventListener('click', function () { hab.value = x.dataset.hab; calcula(); });
     });
-
     document.getElementById('bform').addEventListener('submit', function (e) {
         e.preventDefault();
         var n = noches();
@@ -429,7 +447,169 @@
         var msg = 'Hola, quiero reservar la ' + hab.value + ' del ' + f(bin.value) + ' al ' + f(bout.value) + ' (' + n + (n === 1 ? ' noche' : ' noches') + '), para ' + hu.selectedOptions[0].text + '. ¿Tenéis disponibilidad?';
         window.demoAbrir('En tu web, la petición de reserva te llega por WhatsApp', 'El huésped elige fechas y habitación, y a ti te llega este mensaje. También se puede conectar con tu motor de reservas:', msg);
     });
+
+    // Carril de habitaciones
+    var carril = document.getElementById('carril'), prev = document.getElementById('prev'), next = document.getElementById('next');
+    var paso = function () { var h = carril.querySelector('.hab'); return h.offsetWidth + 24; };
+    prev.addEventListener('click', function () { carril.scrollBy({ left: -paso(), behavior: 'smooth' }); });
+    next.addEventListener('click', function () { carril.scrollBy({ left: paso(), behavior: 'smooth' }); });
+    function flechas() { prev.disabled = carril.scrollLeft < 8; next.disabled = carril.scrollLeft + carril.clientWidth > carril.scrollWidth - 8; }
+    carril.addEventListener('scroll', flechas, { passive: true }); flechas();
 })();
+</script>
+
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="module">
+import * as THREE from 'three';
+
+const hero = document.getElementById('hero');
+const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rango = document.getElementById('r-rango'), rHora = document.getElementById('r-hora'), rAhora = document.getElementById('r-ahora');
+const ahora = () => { const d = new Date(); return d.getHours() + d.getMinutes() / 60; };
+const fmt = h => { const x = Math.floor(h), m = Math.round((h - x) * 60); return x + ':' + (m < 10 ? '0' : '') + m; };
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false }); }
+catch (e) { hero.classList.add('nogl'); document.getElementById('reloj').hidden = true; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+hero.prepend(renderer.domElement);
+renderer.domElement.setAttribute('aria-hidden', 'true');
+
+// Paleta por horas: cielo arriba, cielo en el horizonte, mar lejos, mar cerca, luz
+const C = h => new THREE.Color(h);
+const claves = [
+    [0,    '#0A1424', '#1B2E4A', '#16273F', '#050C17', '#C9D6E6', 0],
+    [5.5,  '#101C36', '#33405F', '#1E2B45', '#070F1D', '#C9D6E6', 0],
+    [7,    '#3A507E', '#F1A57C', '#B97C6C', '#14233B', '#FFD9A8', 1],
+    [9,    '#4C8DC8', '#CDE2EC', '#6BA7BE', '#0C4660', '#FFF6E2', 1],
+    [14,   '#2C7CC2', '#BFDCEA', '#5EA2BC', '#0A425A', '#FFFFFF', 1],
+    [18.5, '#5A70A2', '#F4B576', '#CF8E62', '#1F3550', '#FFC98A', 1],
+    [20.3, '#232F57', '#B5587A', '#6B4566', '#0F1A30', '#FF9E7A', 1],
+    [21.5, '#0F1A31', '#2A3456', '#1E2844', '#060D19', '#C9D6E6', 0],
+    [24,   '#0A1424', '#1B2E4A', '#16273F', '#050C17', '#C9D6E6', 0]
+].map(k => [k[0], C(k[1]), C(k[2]), C(k[3]), C(k[4]), C(k[5]), k[6]]);
+
+const u = {
+    uT: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uHor: { value: 0.42 },
+    uSkyTop: { value: new THREE.Color() }, uSkyHor: { value: new THREE.Color() }, uSeaFar: { value: new THREE.Color() }, uSeaNear: { value: new THREE.Color() },
+    uLuz: { value: new THREE.Color() }, uSol: { value: new THREE.Vector2(0.7, 0.6) }, uDia: { value: 1 }, uNoche: { value: 0 }
+};
+const mat = new THREE.ShaderMaterial({
+    uniforms: u,
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
+    fragmentShader: `
+    precision highp float;
+    varying vec2 vUv;
+    uniform float uT, uHor, uDia, uNoche; uniform vec2 uRes, uSol;
+    uniform vec3 uSkyTop, uSkyHor, uSeaFar, uSeaNear, uLuz;
+    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+    float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
+        return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
+    float fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i=0;i<5;i++){ v += a*noise(p); p *= 2.03; a *= 0.5; } return v; }
+    void main(){
+        float asp = uRes.x / uRes.y;
+        vec2 uv = vUv;
+        vec2 sol = uSol;
+        vec3 col;
+        float y = uv.y - uHor;
+        // costa: un cabo a la izquierda, con el hotel encima
+        float xc = uv.x * asp;
+        float cabo = uHor + 0.075 * smoothstep(0.62*asp, 0.0, xc) * (0.75 + 0.25*sin(xc*7.0)) + 0.012*fbm(vec2(xc*12.0, 1.0)) * step(xc, 0.62*asp);
+        if (y > 0.0) {
+            float t = pow(clamp(y / (1.0 - uHor), 0.0, 1.0), 0.6);
+            col = mix(uSkyHor, uSkyTop, t);
+            vec2 d = (uv - sol) * vec2(asp, 1.0);
+            float r = length(d);
+            col += uLuz * (0.55*exp(-r*5.0) + 0.25*exp(-r*1.6)) * (0.45 + 0.55*uDia);
+            col = mix(col, uLuz, smoothstep(0.034, 0.028, r) * (uDia > 0.5 ? 1.0 : 0.85));
+            // estrellas
+            vec2 g = floor(uv * vec2(asp, 1.0) * 160.0);
+            float s = step(0.996, hash(g)) * uNoche * smoothstep(0.02, 0.4, y) * (0.6 + 0.4*sin(uT*2.0 + hash(g+3.0)*30.0));
+            col += vec3(s);
+            // nubes bajas, muy suaves
+            float nube = smoothstep(0.55, 0.8, fbm(vec2(uv.x*asp*2.2 + uT*0.006, y*9.0)));
+            col = mix(col, mix(uSkyHor, uLuz, 0.4), nube * 0.22 * smoothstep(0.0, 0.08, y) * smoothstep(0.35, 0.1, y));
+            if (uv.y < cabo) col = mix(uSeaNear, uSkyTop, 0.25) * 0.55;
+            // el hotel en lo alto del cabo: encalado de día, ventanas encendidas de noche
+            float hx0 = 0.115 * asp, hx1 = 0.205 * asp, base = uHor + 0.035, alto = base + 0.032;
+            float cuerpo = step(hx0, xc) * step(xc, hx1) * step(uv.y, alto) * step(base - 0.02, uv.y);
+            float torre = step(hx0 + 0.012*asp, xc) * step(xc, hx0 + 0.03*asp) * step(uv.y, alto + 0.016) * step(base, uv.y);
+            if (cuerpo + torre > 0.0) {
+                vec3 tierra = mix(uSeaNear, uSkyTop, 0.25) * 0.55;
+                vec3 cal = mix(uSkyHor, vec3(1.0), 0.5) * (0.55 + 0.4 * uDia);
+                col = mix(tierra * 0.9, cal, uDia * 0.85);
+                vec2 lc = vec2((xc - hx0) / (0.009 * asp), (uv.y - base) / 0.011);
+                vec2 id = floor(lc), f = fract(lc);
+                float hueco = step(0.3, f.x) * step(f.x, 0.7) * step(0.3, f.y) * step(f.y, 0.75) * step(0.0, lc.y) * step(lc.y, 2.8);
+                float luz = step(0.3, hash(id + 7.0));
+                col = mix(col, mix(tierra * 0.6, vec3(1.0, 0.74, 0.4), luz * (1.0 - uDia)), hueco * (0.35 + 0.65 * (1.0 - uDia * 0.6)));
+            }
+        } else {
+            float dd = -y;
+            float z = 1.0 / (dd + 0.012);
+            vec2 p = vec2((uv.x - 0.5) * asp * z * 0.9, z * 0.9);
+            float olas = fbm(p * vec2(1.4, 0.55) + vec2(uT*0.05, uT*0.14)) + 0.5*fbm(p*vec2(3.1, 1.3) - vec2(uT*0.08, uT*0.1));
+            float prof = smoothstep(0.0, uHor, dd);
+            col = mix(uSeaFar, uSeaNear, pow(prof, 0.55));
+            col *= 0.82 + 0.32 * olas;
+            col = mix(col, uSkyHor, 0.35 * exp(-dd * 30.0));
+            // estela de la luz sobre el agua
+            float ancho = (0.012 + dd * 0.25);
+            float estela = exp(-abs(uv.x - sol.x) * asp / ancho) * smoothstep(0.35, 0.95, olas + 0.35);
+            col += uLuz * estela * (0.25 + 0.75 * uDia) * smoothstep(0.0, 0.03, sol.y - uHor + 0.03);
+            // destellos
+            col += uLuz * step(0.84, olas) * 0.12 * uDia * (1.0 - prof);
+        }
+        // un poco de grano para que no parezca un degradado
+        col += (hash(uv * uRes + uT) - 0.5) * 0.018;
+        gl_FragColor = vec4(col, 1.0);
+    }`
+});
+const scene = new THREE.Scene();
+scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
+const camera = new THREE.Camera();
+
+function pinta(h) {
+    let i = 0; while (i < claves.length - 2 && claves[i + 1][0] <= h) i++;
+    const A = claves[i], B = claves[i + 1], k = (h - A[0]) / (B[0] - A[0]), s = k * k * (3 - 2 * k);
+    u.uSkyTop.value.copy(A[1]).lerp(B[1], s); u.uSkyHor.value.copy(A[2]).lerp(B[2], s);
+    u.uSeaFar.value.copy(A[3]).lerp(B[3], s); u.uSeaNear.value.copy(A[4]).lerp(B[4], s);
+    u.uLuz.value.copy(A[5]).lerp(B[5], s);
+    const dia = A[6] + (B[6] - A[6]) * s; u.uDia.value = dia; u.uNoche.value = 1 - dia;
+    const movil = innerWidth < 760;
+    if (h >= 6.8 && h <= 20.6) {           // el sol cruza de izquierda a derecha y se pone en el mar
+        const f = (h - 6.8) / 13.8;
+        u.uSol.value.set(movil ? 0.3 + f * 0.6 : 0.64 + f * 0.32, u.uHor.value - 0.02 + Math.sin(Math.PI * f) * (movil ? 0.07 : 0.3));
+    } else {                                 // de noche, la luna
+        u.uSol.value.set(movil ? 0.8 : 0.86, u.uHor.value + (movil ? 0.08 : 0.3));
+    }
+    rHora.textContent = fmt(h);
+}
+
+let hora = ahora(), manual = false;
+rango.value = (Math.round(hora * 4) / 4).toString();
+pinta(hora);
+rango.addEventListener('input', () => { manual = true; hora = +rango.value; rAhora.hidden = false; pinta(hora); });
+rAhora.addEventListener('click', () => { manual = false; hora = ahora(); rango.value = (Math.round(hora * 4) / 4).toString(); rAhora.hidden = true; pinta(hora); });
+setInterval(() => { if (!manual) { hora = ahora(); pinta(hora); } }, 60000);
+
+function medir() {
+    const w = hero.clientWidth, h = hero.clientHeight;
+    renderer.setSize(w, h, false); u.uRes.value.set(w, h);
+    u.uHor.value = w < 760 ? 0.36 : 0.38; pinta(hora);
+}
+addEventListener('resize', medir); medir();
+
+let visible = true;
+new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
+const t0 = performance.now();
+function frame(t) {
+    requestAnimationFrame(frame);
+    if (!visible) return;
+    u.uT.value = quieto ? 3 : (t - t0) / 1000;
+    renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
 </script>
 </body>
 </html>
