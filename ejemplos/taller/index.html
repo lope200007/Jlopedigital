@@ -57,7 +57,7 @@
         .stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
         .stage::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; transition: opacity .5s; background: linear-gradient(90deg, rgba(232,233,228,0.94) 0%, rgba(232,233,228,0.82) 34%, rgba(232,233,228,0) 56%); }
         .stage.sin-velo::before { opacity: 0; }
-        @media (max-width: 759px) { .stage::before { display: none; } .stage canvas { -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 80%, transparent); } }
+        @media (max-width: 759px) { .stage::before { background: linear-gradient(180deg, rgba(232,233,228,0.97) 0%, rgba(232,233,228,0.9) 42%, rgba(232,233,228,0) 66%); } }
         .stage .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
         .stage.nogl .foto { display: block; }
         .intro { position: absolute; left: 20px; right: 20px; top: 22px; z-index: 3; transition: opacity .5s, transform .5s var(--ease); }
@@ -68,8 +68,8 @@
         .intro h1 { font-size: clamp(38px, 10.5vw, 92px); margin: 16px 0 14px; max-width: 9.5em; }
         .intro p { font-size: 17px; color: var(--steel); max-width: 27em; }
         .intro .cta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
-        .pista { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 600; color: var(--steel); transition: opacity .4s; white-space: nowrap; }
-        .pista i { width: 1px; height: 34px; background: var(--rule); position: relative; overflow: hidden; }
+        .pista { position: absolute; z-index: 3; left: 50%; bottom: 22px; transform: translateX(-50%); display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 600; color: var(--ink); background: rgba(244,245,241,0.9); border-radius: 999px; padding: 4px 16px 4px 14px; transition: opacity .4s; white-space: nowrap; }
+        .pista i { width: 1px; height: 26px; background: var(--rule); position: relative; overflow: hidden; }
         .pista i::after { content: ""; position: absolute; left: 0; top: -34px; width: 1px; height: 34px; background: var(--ink); animation: baja 1.8s var(--ease) infinite; }
         @keyframes baja { to { top: 34px; } }
         .pista.fuera { opacity: 0; }
@@ -222,7 +222,6 @@
         .barra .btn { min-height: 50px; padding: 0 12px; }
 
         @media (max-width: 759px) {
-            .stage canvas { top: 30%; height: 50% !important; }
             .pieza { left: 20px !important; right: 20px; top: auto !important; bottom: 92px; width: auto; }
             .cierre { bottom: 92px; }
             .pista { bottom: 96px; }
@@ -479,7 +478,7 @@
     <div class="wrap">
         <span class="marca"><svg viewBox="0 0 32 32" aria-hidden="true" width="30" height="30"><circle cx="16" cy="16" r="14" fill="#F5F6F3"/><circle cx="16" cy="16" r="8.5" fill="none" stroke="#F2C200" stroke-width="3"/><circle cx="16" cy="16" r="2.6" fill="#1C2024"/></svg><b>Arnal</b></span>
         <span>Calle del Motor, 15. Teléfono 900 000 000.</span>
-        <span>Talleres Arnal no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. La rueda en 3D está hecha con código y la foto del taller, con IA.</span>
+        <span>Talleres Arnal no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. La rueda en 3D está hecha con código, sobre una foto de 360° de un taller real y herramientas escaneadas (Poly Haven, licencia CC0). La otra foto del taller está hecha con IA.</span>
     </div>
 </footer>
 
@@ -582,10 +581,12 @@
 })();
 </script>
 
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/" } }</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script type="module">
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+import { GroundedSkybox } from 'three/addons/objects/GroundedSkybox.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const stage = document.getElementById('stage'), sec = document.getElementById('despiece');
 const intro = document.getElementById('intro'), pista = document.getElementById('pista'), cierre = document.getElementById('cierre');
@@ -594,78 +595,159 @@ const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 let renderer;
 try {
-    renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+    renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
 } catch (e) { stage.classList.add('nogl'); throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.05;
+renderer.toneMappingExposure = 1.0;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 stage.prepend(renderer.domElement);
 renderer.domElement.setAttribute('aria-hidden', 'true');
 
 const scene = new THREE.Scene();
-const pmrem = new THREE.PMREMGenerator(renderer);
-scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 50);
-const key = new THREE.DirectionalLight(0xffffff, 1.6); key.position.set(-3, 4, 5); scene.add(key);
-const rim = new THREE.DirectionalLight(0xbcd0ff, 0.9); rim.position.set(4, 1, -3); scene.add(rim);
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 400);
+// Luz de los fluorescentes del techo: casi vertical, es la que deja la sombra de la rueda en el suelo
+const key = new THREE.DirectionalLight(0xf4f7ff, 1.3); key.position.set(-1.2, 7, 2.5); key.castShadow = true;
+key.shadow.mapSize.set(2048, 2048); key.shadow.radius = 8; key.shadow.bias = -0.0004;
+Object.assign(key.shadow.camera, { left: -3, right: 3, top: 3, bottom: -3, near: 1, far: 14 });
+scene.add(key);
 
-// Materiales
-const goma = new THREE.MeshStandardMaterial({ color: 0x17191b, roughness: 0.88, metalness: 0 });
-const aluminio = new THREE.MeshStandardMaterial({ color: 0xe4e8ec, roughness: 0.28, metalness: 1, envMapIntensity: 1.8 });
-const grafito = new THREE.MeshStandardMaterial({ color: 0x3a3f44, roughness: 0.4, metalness: 1 });
-const acero = new THREE.MeshStandardMaterial({ color: 0xb4bac0, roughness: 0.3, metalness: 1, envMapIntensity: 1.5 });
-const pintura = new THREE.MeshStandardMaterial({ color: 0xf2c200, roughness: 0.35, metalness: 0.1 });
-
-// Dibujo del taco del neumático (relieve)
-const tc = document.createElement('canvas'); tc.width = 1024; tc.height = 64;
-const tx = tc.getContext('2d'); tx.fillStyle = '#fff'; tx.fillRect(0, 0, 1024, 64); tx.fillStyle = '#000';
-for (let i = 0; i < 64; i++) { const x = i * 16; tx.beginPath(); tx.moveTo(x, 0); tx.lineTo(x + 5, 0); tx.lineTo(x + 11, 64); tx.lineTo(x + 6, 64); tx.fill(); }
-const taco = new THREE.CanvasTexture(tc); taco.wrapS = THREE.RepeatWrapping; taco.repeat.set(2, 1);
-goma.bumpMap = taco; goma.bumpScale = 3;
-
-const Z = (g) => { g.rotateX(Math.PI / 2); return g; };   // eje de la rueda en Z
-
-// Neumático: perfil con tres surcos
-const R = 0.62, r = 0.44, W = 0.21;
-const perfil = [[r, -W], [0.53, -W - 0.012], [0.6, -W + 0.01], [R, -W + 0.06], [R, -0.12], [R - 0.016, -0.11], [R - 0.016, -0.08], [R, -0.07], [R, 0.07], [R - 0.016, 0.08], [R - 0.016, 0.11], [R, 0.12], [R, W - 0.06], [0.6, W - 0.01], [0.53, W + 0.012], [r, W]].map(p => new THREE.Vector2(p[0], p[1]));
-const neumatico = new THREE.Mesh(Z(new THREE.LatheGeometry(perfil, 160)), goma);
-
-// Llanta: aro + cara de 5 radios + tuercas
-const llanta = new THREE.Group();
-const aro = new THREE.LatheGeometry([[0.44, -0.2], [0.415, -0.19], [0.4, -0.16], [0.4, 0.16], [0.415, 0.19], [0.44, 0.2]].map(p => new THREE.Vector2(p[0], p[1])), 120);
-llanta.add(new THREE.Mesh(Z(aro), aluminio));
-const cara = new THREE.Shape(); cara.absarc(0, 0, 0.415, 0, Math.PI * 2, false);
-for (let i = 0; i < 5; i++) {
-    const a0 = i * Math.PI * 2 / 5 + 0.2, a1 = a0 + Math.PI * 2 / 5 - 0.4, h = new THREE.Path();
-    h.absarc(0, 0, 0.37, a0, a1, false); h.absarc(0, 0, 0.13, a1 - 0.08, a0 + 0.08, true); h.closePath(); cara.holes.push(h);
+// --- Materiales ---------------------------------------------------------------------------------
+const std = o => new THREE.MeshStandardMaterial(o), fis = o => new THREE.MeshPhysicalMaterial(o);
+const azar = (a, b) => a + Math.random() * (b - a);
+function lienzo(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d', { willReadFrequently: true }), w, h); return c; }
+const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); if (srgb) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; return t; };
+// de un dibujo de alturas (blanco arriba, negro abajo) a un mapa de relieve
+function relieve(c, fuerza) {
+    const w = c.width, h = c.height, src = c.getContext('2d').getImageData(0, 0, w, h).data, o = document.createElement('canvas'); o.width = w; o.height = h;
+    const x = o.getContext('2d'), im = x.createImageData(w, h), A = (i, j) => src[(((j + h) % h) * w + (i + w) % w) * 4] / 255;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const dx = (A(i - 1, j) - A(i + 1, j)) * fuerza, dy = (A(i, j + 1) - A(i, j - 1)) * fuerza, l = Math.hypot(dx, dy, 1), k = (j * w + i) * 4;
+        im.data[k] = (dx / l * 0.5 + 0.5) * 255; im.data[k + 1] = (dy / l * 0.5 + 0.5) * 255; im.data[k + 2] = (1 / l * 0.5 + 0.5) * 255; im.data[k + 3] = 255;
+    }
+    x.putImageData(im, 0, 0); return tex(o);
 }
-const centro = new THREE.Path(); centro.absarc(0, 0, 0.045, 0, Math.PI * 2, true); cara.holes.push(centro);
-const caraG = new THREE.ExtrudeGeometry(cara, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.012, bevelSize: 0.01, bevelSegments: 3, curveSegments: 48 });
-const caraM = new THREE.Mesh(caraG, aluminio); caraM.position.z = 0.1; llanta.add(caraM);
-const tapa = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.06, 0.07, 0.05, 40)), grafito); tapa.position.z = 0.16; llanta.add(tapa);
+const pulido = std({ color: 0xe6e9ec, metalness: 1, roughness: 0.17 });
+const antracita = fis({ color: 0x2b2e32, metalness: 0.55, roughness: 0.42, clearcoat: 1, clearcoatRoughness: 0.08 });
+const hierro = std({ color: 0x5a5c5f, metalness: 0.85, roughness: 0.62 });
+const cincado = std({ color: 0xc3c7ca, metalness: 1, roughness: 0.3 });
+const pintura = fis({ color: 0xe3b100, roughness: 0.45, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.1 });
+const negro = std({ color: 0x131415, metalness: 0.2, roughness: 0.6 });
+const Z = (g) => { g.rotateX(Math.PI / 2); return g; };   // eje de la rueda en Z
+const torno = (pts, m, seg = 128) => new THREE.Mesh(Z(new THREE.LatheGeometry(pts.map(p => new THREE.Vector2(p[0], p[1])), seg)), m);
+const curva = (pts, n) => new THREE.CatmullRomCurve3(pts.map(p => new THREE.Vector3(p[0], p[1], 0)), false, 'centripetal').getPoints(n).map(p => [p.x, p.y]);
+
+// --- Neumático: flancos lisos con nervios y banda de rodadura con surcos y laminillas ------------
+const R = 0.62, r = 0.44, W = 0.21;
+const neumatico = new THREE.Group();
+const grano = tex(lienzo(256, 256, (x, w, h) => { x.fillStyle = '#888'; x.fillRect(0, 0, w, h); for (let i = 0; i < 9000; i++) { const v = azar(95, 175) | 0; x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(azar(0, w), azar(0, h), 1.6, 1.6); } }));
+grano.repeat.set(40, 4);
+const goma = std({ color: 0x1d1e20, roughness: 0.74, metalness: 0, bumpMap: grano, bumpScale: 0.25, side: THREE.DoubleSide });
+const flanco = (s) => {
+    const base = curva([[r - 0.012, 0.172], [r + 0.004, 0.196], [r + 0.03, 0.203], [0.505, 0.212], [0.548, 0.211], [0.58, 0.2], [0.603, 0.18], [0.613, 0.158]], 70);
+    // nervios finos del talón y del hombro
+    return base.map(([a, z]) => { let k = 0; [[0.474, 0.0032], [0.482, 0.0032], [0.572, 0.003], [0.58, 0.003]].forEach(([c, h]) => { k += h * Math.exp(-Math.pow((a - c) / 0.0022, 2)); }); return [a, (z + k) * s]; });
+};
+neumatico.add(torno(flanco(1), goma, 160), torno(flanco(-1), goma, 160));
+neumatico.add(torno([[r - 0.012, -0.172], [r + 0.03, -0.17], [0.59, -0.15], [0.59, 0.15], [r + 0.03, 0.17], [r - 0.012, 0.172]], goma, 96));   // interior
+// banda: tres canales longitudinales de verdad en la geometría
+const zS = [-0.082, 0, 0.082], banda = [];
+for (let i = 0; i <= 120; i++) { const z = -0.158 + 0.316 * i / 120; let a = R - 0.007 * Math.pow(Math.abs(z) / 0.158, 3); if (zS.some(c => Math.abs(z - c) < 0.0088)) a -= 0.017; banda.push([a, z]); }
+const dib = lienzo(512, 1024, (x, w, h) => {     // una porción del dibujo: se repite 20 veces alrededor
+    x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); const Y = z => (z + 0.158) / 0.316 * h;
+    x.lineCap = 'butt';
+    const l = (x0, z0, x1, z1, g, c) => { x.strokeStyle = c; x.lineWidth = g; [-w, 0, w].forEach(o => { x.beginPath(); x.moveTo(x0 + o, Y(z0)); x.quadraticCurveTo((x0 + x1) / 2 + o + 14, Y((z0 + z1) / 2), x1 + o, Y(z1)); x.stroke(); }); };
+    for (let k = 0; k < 2; k++) { const o = k * 256;
+        l(o + 20, 0.16, o + 80, 0.098, 26, '#111'); l(o + 148, -0.16, o + 208, -0.098, 26, '#111');     // canales de hombro
+        l(o + 60, 0.074, o + 130, 0.03, 15, '#222'); l(o + 180, -0.074, o + 250, -0.03, 15, '#222');      // canales centrales
+        for (let j = 0; j < 3; j++) { const q = o + 60 + j * 62; l(q + 70, 0.148, q + 100, 0.1, 5, '#555'); l(q + 40, -0.148, q + 70, -0.1, 5, '#555'); l(q + 20, 0.066, q + 52, 0.014, 5, '#555'); l(q, -0.014, q + 32, -0.066, 5, '#555'); }   // laminillas
+    }
+});
+const dibN = relieve(dib, 5), dibC = tex(lienzo(512, 1024, (x, w, h) => { x.drawImage(dib, 0, 0); x.globalCompositeOperation = 'lighten'; x.fillStyle = '#3a3a3a'; x.fillRect(0, 0, w, h); }), true);
+[dibN, dibC].forEach(t => t.repeat.set(20, 1));
+neumatico.add(torno(banda, std({ color: 0x242527, map: dibC, normalMap: dibN, roughness: 0.82, metalness: 0 }), 240));
+// rotulado del flanco en relieve: medida, índice de carga y fecha, como en cualquier neumático
+const letras = lienzo(2048, 2048, (x) => {
+    x.fillStyle = '#000'; x.fillRect(0, 0, 2048, 2048); x.translate(1024, 1024); x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle';
+    const arco = (txt, rad, a0, tam, peso) => { x.font = peso + ' ' + tam + 'px Archivo, Arial, sans-serif'; let a = a0; for (const ch of txt) { const w = x.measureText(ch).width * 1.08 / rad; x.save(); x.rotate(a + w / 2); x.fillText(ch, 0, -rad); x.restore(); a += w; } };
+    arco('ARNAL', 872, -0.24, 92, 900); arco('ARNAL', 872, 2.9, 92, 900); arco('205/55 R16 91V', 868, 1.05, 62, 700); arco('205/55 R16 91V', 868, 4.2, 62, 700);
+    arco('TUBELESS', 866, 0.5, 36, 600); arco('RADIAL', 866, 2.4, 36, 600); arco('DOT 2425', 866, 3.75, 36, 600); arco('EXTRA LOAD', 866, 5.45, 36, 600);
+});
+const letA = tex(letras), rotulo = new THREE.Mesh(new THREE.RingGeometry(0.488, 0.568, 160, 1), std({ color: 0x3a3c3f, roughness: 0.62, alphaMap: letA, normalMap: relieve(letras, 2), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }));
+rotulo.position.z = 0.2135; neumatico.add(rotulo);
+
+// --- Llanta de diez radios: cara diamantada y fondo antracita ------------------------------------
+const llanta = new THREE.Group();
+llanta.add(torno(curva([[0.452, -0.2], [0.44, -0.196], [0.43, -0.17], [0.408, -0.14], [0.4, -0.05], [0.402, 0.08], [0.412, 0.13]], 40), Object.assign(antracita.clone(), { side: THREE.DoubleSide })));
+llanta.add(torno([[0.412, 0.12], [0.424, 0.15], [0.428, 0.178], [0.434, 0.189], [0.444, 0.194], [0.451, 0.19], [0.453, 0.18], [0.447, 0.165], [0.44, 0.15]], pulido, 160));
+llanta.add(torno([[0.452, -0.2], [0.45, -0.18], [0.436, -0.165], [0.434, -0.12], [0.418, -0.1], [0.418, 0.04], [0.434, 0.07], [0.436, 0.14], [0.45, 0.166]].reverse(), std({ color: 0xb4b8bb, metalness: 1, roughness: 0.36, side: THREE.DoubleSide }), 128));
+// cada radio es una pieza torneada a lo largo: ancho, canto y caída hacia el centro
+function radio(ang, abre, mat, cara) {
+    const N = 26, M = cara ? 6 : 18, P = [], I = [];
+    for (let i = 0; i <= N; i++) {
+        const t = i / N, d = 0.085 + t * 0.342, an = ang + abre * (0.35 + 0.65 * t) , semi = 0.03 - 0.0125 * Math.sin(Math.PI * Math.min(1, t * 1.1)) + 0.012 * Math.pow(t, 6), z = 0.085 + 0.085 * Math.pow(t, 1.7), gr = 0.062 - 0.02 * t;
+        const cx = Math.cos(an) * d, cy = Math.sin(an) * d, tx = -Math.sin(an), ty = Math.cos(an);
+        for (let j = 0; j <= M; j++) {
+            let u, w;
+            if (cara) { u = (j / M * 2 - 1) * (semi - 0.0045); w = 0.0026 - 0.0012 * Math.abs(j / M * 2 - 1); }
+            else { const a = j / M * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), q = v => Math.sign(v) * Math.pow(Math.abs(v), 0.42); u = q(c) * semi * (s < 0 ? 0.82 : 1); w = -gr / 2 + q(s) * gr / 2; }
+            P.push(cx + tx * u, cy + ty * u, z + w);
+        }
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * (M + 1) + j, b = a + M + 1; I.push(a, b, a + 1, b, b + 1, a + 1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setIndex(I); g.computeVertexNormals();
+    return new THREE.Mesh(g, mat);
+}
+const caraD = pulido.clone(); caraD.side = THREE.DoubleSide; caraD.roughness = 0.2; const fondoD = antracita.clone(); fondoD.side = THREE.DoubleSide;
+for (let i = 0; i < 5; i++) [-1, 1].forEach(s => { const a = i * Math.PI * 2 / 5 + Math.PI / 2; llanta.add(radio(a, s * 0.2, fondoD, false), radio(a, s * 0.2, caraD, true)); });
+// plato central con los cinco alojamientos de los tornillos y tapa con la marca del taller
+const plS = new THREE.Shape(); plS.absarc(0, 0, 0.128, 0, Math.PI * 2, false);
+for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + Math.PI / 5 + Math.PI / 2, h = new THREE.Path(); h.absarc(Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0.0195, 0, Math.PI * 2, true); plS.holes.push(h); }
+const plato = new THREE.Mesh(new THREE.ExtrudeGeometry(plS, { depth: 0.045, bevelEnabled: true, bevelThickness: 0.006, bevelSize: 0.006, bevelSegments: 4, curveSegments: 64 }), antracita); plato.position.z = 0.042; llanta.add(plato);
+llanta.add(torno([[0, 0.118], [0.046, 0.117], [0.052, 0.113], [0.054, 0.09]], negro, 64));
+const chapa = new THREE.Mesh(new THREE.CircleGeometry(0.042, 64), fis({ clearcoat: 1, roughness: 0.4, map: tex(lienzo(256, 256, x => { x.fillStyle = '#16181a'; x.fillRect(0, 0, 256, 256); [[112, '#f2c200'], [84, '#16181a'], [58, '#f2c200'], [30, '#16181a']].forEach(([q, c]) => { x.fillStyle = c; x.beginPath(); x.arc(128, 128, q, 0, 6.3); x.fill(); }); }), true) })); chapa.position.z = 0.1185; llanta.add(chapa);
+const valvula = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.006, 0.007, 0.05, 16)), negro); valvula.position.set(0, -0.392, 0.15); llanta.add(valvula);
+
+// Tornillos: cabeza hexagonal con arandela cónica y rosca
 const tuercas = new THREE.Group();
-for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + Math.PI / 5, t = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.019, 0.019, 0.05, 6)), acero); t.position.set(Math.cos(a) * 0.095, Math.sin(a) * 0.095, 0); tuercas.add(t); }
+for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + Math.PI / 5 + Math.PI / 2, t = new THREE.Group(); t.position.set(Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0);
+    const cab = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.0145, 0.0155, 0.026, 6)), cincado), ar = torno([[0.007, -0.03], [0.0175, -0.016], [0.0175, -0.011], [0.012, -0.01]], cincado, 32);
+    const ro = torno([...Array(27)].map((_, k) => [k % 2 ? 0.0092 : 0.0078, -0.03 - k * 0.0022]), cincado, 20); t.add(cab, ar, ro); tuercas.add(t); }
 
-// Disco ventilado y perforado
-const disco = new THREE.Group();
-const dS = new THREE.Shape(); dS.absarc(0, 0, 0.33, 0, Math.PI * 2, false);
-const dH = new THREE.Path(); dH.absarc(0, 0, 0.14, 0, Math.PI * 2, true); dS.holes.push(dH);
-for (let i = 0; i < 30; i++) { const a = i * Math.PI * 2 / 30, rr = i % 2 ? 0.215 : 0.26, p = new THREE.Path(); p.absarc(Math.cos(a) * rr, Math.sin(a) * rr, 0.011, 0, Math.PI * 2, true); dS.holes.push(p); }
-const discoM = new THREE.Mesh(new THREE.ExtrudeGeometry(dS, { depth: 0.05, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 1, curveSegments: 64 }), acero);
-discoM.position.z = -0.025; disco.add(discoM);
-const campana = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.15, 0.15, 0.09, 48, 1, true)), grafito); campana.position.z = 0.04; disco.add(campana);
+// --- Disco de freno ventilado: dos pistas, aletas entre ellas y campana ---------------------------
+const pista2 = lienzo(1024, 1024, x => { x.fillStyle = '#8d8d8d'; x.fillRect(0, 0, 1024, 1024); for (let i = 0; i < 1500; i++) { x.strokeStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${azar(0.03, 0.16)})`; x.lineWidth = azar(0.4, 1.8); x.beginPath(); x.arc(512, 512, azar(200, 512), 0, 6.3); x.stroke(); } });
+const rayT = tex(pista2), rectificado = std({ color: 0xb9bcbe, metalness: 1, roughness: 0.52, roughnessMap: rayT, bumpMap: rayT, bumpScale: 0.5 });
+const disco = new THREE.Group(), dS = new THREE.Shape(); dS.absarc(0, 0, 0.33, 0, Math.PI * 2, false);
+const dH = new THREE.Path(); dH.absarc(0, 0, 0.158, 0, Math.PI * 2, true); dS.holes.push(dH);
+for (let i = 0; i < 36; i++) { const a = i * Math.PI / 18 + (i % 3) * 0.05, d = [0.2, 0.245, 0.29][i % 3], h = new THREE.Path(); h.absarc(Math.cos(a) * d, Math.sin(a) * d, 0.0075, 0, Math.PI * 2, true); dS.holes.push(h); }
+[-0.027, 0.013].forEach(z => { const g = new THREE.ExtrudeGeometry(dS, { depth: 0.014, bevelEnabled: false, curveSegments: 72 }), uv = g.attributes.uv, ps = g.attributes.position;
+    for (let i = 0; i < uv.count; i++) uv.setXY(i, ps.getX(i) / 0.66 + 0.5, ps.getY(i) / 0.66 + 0.5);
+    const m = new THREE.Mesh(g, [rectificado, hierro]); m.position.z = z; disco.add(m); });
+const aletas = new THREE.InstancedMesh(new THREE.BoxGeometry(0.15, 0.009, 0.028), hierro, 44), mm = new THREE.Matrix4();
+for (let i = 0; i < 44; i++) { const a = i * Math.PI * 2 / 44; mm.makeRotationZ(a + 0.12).setPosition(Math.cos(a) * 0.245, Math.sin(a) * 0.245, 0); aletas.setMatrixAt(i, mm); } disco.add(aletas);
+disco.add(torno([[0.16, -0.012], [0.16, 0.012], [0.15, 0.016], [0.146, 0.07], [0.14, 0.076], [0.06, 0.077], [0.058, 0.066], [0.138, 0.064], [0.142, -0.012]], hierro));
 
-// Pinza
-const pS = new THREE.Shape(), a0 = Math.PI * 0.18, a1 = Math.PI * 0.55;
-pS.absarc(0, 0, 0.375, a0, a1, false); pS.absarc(0, 0, 0.245, a1, a0, true); pS.closePath();
-const pinza = new THREE.Mesh(new THREE.ExtrudeGeometry(pS, { depth: 0.13, bevelEnabled: true, bevelThickness: 0.025, bevelSize: 0.022, bevelSegments: 4, curveSegments: 32 }), pintura);
-pinza.geometry.translate(0, 0, -0.065);
+// --- Pinza: cuerpo mecanizado con cuatro pistones, ventana y pastillas ----------------------------
+const pinza = new THREE.Group(), a0 = Math.PI * 0.17, a1 = Math.PI * 0.53;
+const sector = (r0, r1, b0, b1) => { const s = new THREE.Shape(); s.absarc(0, 0, r1, b0, b1, false); s.absarc(0, 0, r0, b1, b0, true); s.closePath(); return s; };
+const bloque = (sh, z, d, m, b = 0.01) => { const o = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: d, bevelEnabled: true, bevelThickness: b, bevelSize: b, bevelSegments: 5, curveSegments: 40 }), m); o.position.z = z; pinza.add(o); return o; };
+bloque(sector(0.215, 0.352, a0, a1), 0.052, 0.034, pintura); bloque(sector(0.215, 0.352, a0, a1), -0.086, 0.034, pintura);
+[[a0, a0 + 0.17], [a1 - 0.17, a1], [(a0 + a1) / 2 - 0.05, (a0 + a1) / 2 + 0.05]].forEach(([p0, p1]) => bloque(sector(0.35, 0.372, p0, p1), -0.075, 0.15, pintura, 0.008));   // puentes, con la ventana entre medias
+[[0.031, 0.013], [-0.044, 0.013]].forEach(([z, d]) => bloque(sector(0.222, 0.325, a0 + 0.14, a1 - 0.14), z, d, std({ color: 0x3b2f2a, roughness: 0.95 }), 0.002));   // pastillas
+[-1, 1].forEach(s => [0.3, 0.7].forEach(q => { const a = a0 + (a1 - a0) * q, c = torno([[0, 0.012], [0.026, 0.012], [0.033, 0.007], [0.035, -0.002]], pintura, 40); c.position.set(Math.cos(a) * 0.278, Math.sin(a) * 0.278, s * 0.096); if (s < 0) c.rotation.y = Math.PI; pinza.add(c); }));
+[a0 + 0.075, a1 - 0.075].forEach(a => [0.24, 0.335].forEach(d => { const t = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.0105, 0.0105, 0.016, 6)), cincado); t.position.set(Math.cos(a) * d, Math.sin(a) * d, 0.102); pinza.add(t); }));
+const am = (a0 + a1) / 2, marca = new THREE.Mesh(new THREE.PlaneGeometry(0.13, 0.034), new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.4, depthWrite: false, map: tex(lienzo(512, 134, x => { x.fillStyle = '#15171a'; x.font = '900 118px Archivo, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('ARNAL', 256, 72); }), true) }));
+marca.position.set(Math.cos(am) * 0.332, Math.sin(am) * 0.332, 0.0975); marca.rotation.z = am - Math.PI / 2; pinza.add(marca);
 
-// Buje
+// --- Buje: brida con espárragos, rodamiento y eje estriado ------------------------------------------
 const buje = new THREE.Group();
-const bj = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.085, 0.11, 0.2, 40)), grafito); buje.add(bj);
-const brida = new THREE.Mesh(Z(new THREE.CylinderGeometry(0.15, 0.15, 0.025, 48)), acero); brida.position.z = 0.1; buje.add(brida);
+buje.add(torno([[0, 0.135], [0.042, 0.134], [0.05, 0.128], [0.052, 0.112], [0.126, 0.11], [0.132, 0.105], [0.132, 0.09], [0.126, 0.085], [0.075, 0.078], [0.07, 0.05]], cincado));
+buje.add(torno([[0.07, 0.052], [0.098, 0.05], [0.102, 0.045], [0.102, -0.045], [0.098, -0.05], [0.07, -0.052]], std({ color: 0x8f9498, metalness: 1, roughness: 0.24 })));
+[0.028, -0.028].forEach(z => buje.add(torno([[0.1025, z - 0.004], [0.1035, z], [0.1025, z + 0.004]], negro, 96)));
+buje.add(torno([[0.06, -0.05], [0.058, -0.12], [0.05, -0.128], [0, -0.13]], hierro));
+for (let i = 0; i < 5; i++) { const a = i * Math.PI * 2 / 5 + Math.PI / 5 + Math.PI / 2, h = torno([[0, 0.1115], [0.011, 0.1115]], negro, 24); h.position.set(Math.cos(a) * 0.09, Math.sin(a) * 0.09, 0); buje.add(h); }
 
 const rueda = new THREE.Group();
 [neumatico, llanta, tuercas, disco, pinza, buje].forEach(o => rueda.add(o));
@@ -678,51 +760,30 @@ gr.addColorStop(0, 'rgba(28,32,36,0.45)'); gr.addColorStop(1, 'rgba(28,32,36,0)'
 const sombra = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 0.9), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(sc), transparent: true, depthWrite: false }));
 sombra.rotation.x = -Math.PI / 2; sombra.position.y = -0.66; scene.add(sombra);
 
-// El box del taller detrás de la rueda: suelo de resina, pared, panel de herramientas, elevador y carro
-const PAPEL = 0xE8E9E4;
-scene.fog = new THREE.Fog(PAPEL, 4.2, 11);
-const sala = new THREE.Group(); scene.add(sala);
-function lienzo(w, h, f) { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; }
-const az = (a, b) => a + Math.random() * (b - a);
-const resina = lienzo(512, 512, (x, w, h) => {
-    x.fillStyle = '#CDD0CC'; x.fillRect(0, 0, w, h);
-    for (let i = 0; i < 7000; i++) { x.fillStyle = ['#BFC3BF', '#D9DBD7', '#A9AEAB', '#E3E4E0'][i % 4]; x.fillRect(az(0, w), az(0, h), az(1, 2.5), az(1, 2.5)); }
-    for (let i = 0; i < 40; i++) { x.fillStyle = 'rgba(60,64,60,0.035)'; x.beginPath(); x.ellipse(az(0, w), az(0, h), az(20, 90), az(8, 30), az(0, 3), 0, 6.3); x.fill(); }
-});
-resina.repeat.set(6, 6);
-const suelo = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.MeshStandardMaterial({ map: resina, roughness: 0.42, metalness: 0, envMapIntensity: 0.6 }));
-suelo.rotation.x = -Math.PI / 2; sala.add(suelo);
-const raya = (w, d, x, z, c) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: c, roughness: 0.5 })); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.002, z); sala.add(m); };
-raya(14, 0.09, 0, -2.2, 0xF2C200); raya(0.09, 6, -2.15, 1.4, 0xF2C200); raya(0.09, 6, 3.4, 1.4, 0xF2C200);
-const pared = new THREE.Mesh(new THREE.PlaneGeometry(22, 7), new THREE.MeshStandardMaterial({ map: lienzo(2048, 640, (x, w, h) => {
-    x.fillStyle = '#E4E5E1'; x.fillRect(0, 0, w, h);
-    const zocalo = h * (1 - 1.25 / 7); x.fillStyle = '#B9BEC2'; x.fillRect(0, zocalo, w, h - zocalo);
-    x.fillStyle = '#2D57C8'; x.fillRect(0, zocalo - 7, w, 7);
-    for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(0,0,0,${az(0.01, 0.035)})`; x.fillRect(az(0, w), az(0, h), az(1, 3), az(1, 3)); }
-    x.fillStyle = 'rgba(28,32,36,0.8)'; x.font = '800 70px "Archivo", Arial, sans-serif'; x.font = '800 54px "Archivo", Arial, sans-serif'; x.fillText('BOX 2', w * 0.6, zocalo - 40);
-}), roughness: 0.9 }));
-pared.position.set(0, 3.5, -4.4); sala.add(pared);
-const gris = new THREE.MeshStandardMaterial({ color: 0x8E959B, roughness: 0.5, metalness: 0.6 });
-const pieza = (geo, m, x, y, z) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); sala.add(o); return o; };
-// panel perforado con herramientas
-const panel = pieza(new THREE.PlaneGeometry(2.6, 1.3), new THREE.MeshStandardMaterial({ roughness: 0.8, map: lienzo(1024, 512, (x, w, h) => {
-    x.fillStyle = '#3C4349'; x.fillRect(0, 0, w, h); x.fillStyle = '#2A2F34';
-    for (let i = 14; i < w; i += 24) for (let j = 14; j < h; j += 24) { x.beginPath(); x.arc(i, j, 3.2, 0, 6.3); x.fill(); }
-    x.fillStyle = '#C7CCD1';
-    for (let k = 0; k < 9; k++) { const cx = 70 + k * 62, l = 150 + (k % 3) * 40; x.fillRect(cx - 7, 90, 14, l); x.beginPath(); x.arc(cx, 90, 20, 0, 6.3); x.fill(); x.fillStyle = '#3C4349'; x.beginPath(); x.arc(cx, 78, 9, 0, 6.3); x.fill(); x.fillStyle = '#C7CCD1'; }
-    x.fillStyle = '#F2C200'; for (let k = 0; k < 4; k++) x.fillRect(660 + k * 80, 110, 46, 170);
-    x.fillStyle = '#1C2024'; for (let k = 0; k < 4; k++) x.fillRect(660 + k * 80, 280, 46, 120);
-}) }), 1.9, 1.75, -4.38);
-// carro de herramientas
-const carro = pieza(new THREE.BoxGeometry(1.1, 1.0, 0.55), new THREE.MeshStandardMaterial({ roughness: 0.4, metalness: 0.3, map: lienzo(256, 256, (x, w, h) => {
-    x.fillStyle = '#2D57C8'; x.fillRect(0, 0, w, h); x.fillStyle = '#1F3F96'; for (let i = 1; i < 6; i++) x.fillRect(0, i * h / 6, w, 4); x.fillStyle = '#D8DCE0'; for (let i = 0; i < 6; i++) x.fillRect(w * 0.3, i * h / 6 + 16, w * 0.4, 6);
-}) }), 3.6, 0.52, -3.9);
-// elevador de dos columnas
-[[-3.4, -3.2], [-3.4, -0.2]].forEach(([x, z]) => { pieza(new THREE.BoxGeometry(0.26, 3.2, 0.3), gris, x, 1.6, z); pieza(new THREE.BoxGeometry(0.34, 0.08, 0.4), gris, x, 0.04, z); });
-pieza(new THREE.BoxGeometry(0.16, 0.12, 3.3), gris, -3.4, 3.25, -1.7);
-pieza(new THREE.BoxGeometry(1.1, 0.08, 0.12), new THREE.MeshStandardMaterial({ color: 0xF2C200, roughness: 0.5 }), -2.9, 0.42, -3.2);
-// luz cenital del box
-const cenital = new THREE.PointLight(0xffffff, 6, 9, 2); cenital.position.set(0.3, 3.4, 0.4); scene.add(cenital);
+// El taller de fondo es una foto de 360 grados de un taller real (Poly Haven, CC0): da el suelo, la sala y la luz
+const sombraReal = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), new THREE.ShadowMaterial({ opacity: 0.5 }));
+sombraReal.rotation.x = -Math.PI / 2; sombraReal.receiveShadow = true; scene.add(sombraReal);
+let sala = null; const GIRO = 1.2;
+const fondoUrl = innerWidth < 760 ? '../img/t-sala-s.jpg' : '../img/t-sala.jpg';
+Promise.all([new RGBELoader().loadAsync('../img/t-sala.hdr'), new THREE.TextureLoader().loadAsync(fondoUrl)]).then(([hdr, foto]) => {
+    hdr.mapping = THREE.EquirectangularReflectionMapping; scene.environment = hdr; scene.environmentRotation.y = GIRO;
+    foto.colorSpace = THREE.SRGBColorSpace; foto.mapping = THREE.EquirectangularReflectionMapping; foto.anisotropy = 8;
+    sala = new GroundedSkybox(foto, 3.0, 80, 128); sala.rotation.y = -GIRO; sala.material.toneMapped = false; scene.add(sala);
+    necesita = true;
+}).catch(() => stage.classList.add('nogl'));
+rueda.traverse(o => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+
+// Herramientas escaneadas de piezas reales, a su tamaño: una unidad de la escena son 53 cm
+const suelo = new THREE.Group(); scene.add(suelo);
+const gltf = new GLTFLoader();
+[['metal_tool_chest', 2.35, -2.7, -0.5], ['ratchet_wrench', 0.86, 0.72, 0.5], ['combination_wrench', 0.62, 0.86, 0.9]].forEach(([n, x, z, g]) => gltf.load('../modelos/' + n + '/' + n + '.gltf', m => {
+    const o = m.scene, c0 = new THREE.Box3().setFromObject(o), t = c0.getSize(new THREE.Vector3());
+    if (n !== 'metal_tool_chest' && t.y > Math.max(t.x, t.z)) o.rotation.x = -Math.PI / 2;      // las llaves, tumbadas en el suelo
+    const p = new THREE.Group(); p.add(o); o.scale.setScalar(1.887); o.updateMatrixWorld(true);
+    const c = new THREE.Box3().setFromObject(o), q = c.getCenter(new THREE.Vector3()); o.position.set(-q.x, -c.min.y, -q.z);
+    o.traverse(k => { if (k.isMesh) k.castShadow = k.receiveShadow = true; });
+    p.position.set(x, 0, z); p.rotation.y = g; suelo.add(p); necesita = true;
+}));
 
 // Posición de cada pieza al desmontar (eje Z) y punto donde se ancla su etiqueta
 const partes = [
@@ -737,7 +798,8 @@ const tuercaZ = 1.35;
 let W0 = 1, H0 = 1, movil = false;
 function medir() {
     W0 = stage.clientWidth; H0 = stage.clientHeight; movil = W0 < 760;
-    const ch = movil ? H0 * 0.5 : H0;
+    const ch = H0; camera.fov = movil ? 53 : 28;
+    if (movil) camera.setViewOffset(W0, H0, 0, -H0 * 0.05, W0, H0); else camera.clearViewOffset();
     renderer.setSize(W0, ch, false); camera.aspect = W0 / ch; camera.updateProjectionMatrix();
     svg.setAttribute('viewBox', '0 0 ' + W0 + ' ' + H0);
     necesita = true;
@@ -769,7 +831,7 @@ function frame(t) {
 
     // Cámara: de frente a tres cuartos al desmontar
     const base = movil ? 4.4 : 3.6;
-    camera.position.set(0.15 + e * 0.5, 0.32 + e * 0.12, base + e * (movil ? 1.9 : 1.5));
+    camera.position.set(0.15 + e * 0.5, 0.32 + e * 0.12, base + e * (movil ? 1.0 : 1.5));
     camera.lookAt(0, 0, 0);
     conjunto.position.x = movil ? 0 : 0.62 * (1 - e);
     conjunto.position.y = movil ? -0.62 * (1 - e) : 0;
@@ -780,10 +842,11 @@ function frame(t) {
     neumatico.rotation.z = llanta.rotation.z = tuercas.rotation.z = disco.rotation.z = giro;
     const k = movil ? 0.62 : 1;
     partes.forEach(q => { q.o.position.z = q.z * e * k; q.o.position.y = q.y * e; });
-    tuercas.position.z = tuercaZ * e * k + 0.16 * (1 - e) + 0.02;
+    tuercas.position.z = tuercaZ * e * k + 0.103 * (1 - e);
     sombra.position.x = conjunto.position.x;
-    sala.position.y = sombra.position.y - 0.003; panel.visible = !movil;
-
+    sombraReal.position.set(sombra.position.x, sombra.position.y + 0.001, 0);
+    if (sala) sala.position.set(0, sombra.position.y + 3.0, 0);
+    suelo.position.set(sombra.position.x * 0.4, sombra.position.y, 0); suelo.visible = !movil;
     renderer.render(scene, camera);
 
     // Etiquetas

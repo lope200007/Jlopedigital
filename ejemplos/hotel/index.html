@@ -50,12 +50,13 @@
         /* Portada: el mar a la hora que es */
         .hero { position: relative; padding: 0; min-height: min(100svh, 880px); color: #fff; background: linear-gradient(#2F7FC4, #BFDDEB 58%, #0B4A63 58%); overflow: hidden; display: grid; }
         .hero canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+        .hero::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8,34,60,0.34) 0%, rgba(8,34,60,0.12) 40%, rgba(8,34,60,0) 58%, rgba(8,24,36,0.3) 100%); }
         .hero .foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: none; }
         .hero.nogl .foto { display: block; }
         .hero .wrap { position: relative; z-index: 2; padding: 128px 0 190px; display: grid; align-content: start; gap: 22px; }
         .hero h1 { font-size: clamp(44px, 8.4vw, 104px); max-width: 11em; text-shadow: 0 2px 30px rgba(10,30,40,0.25); }
         .hero p { font-size: 18px; max-width: 30em; opacity: 0.92; text-shadow: 0 1px 14px rgba(10,30,40,0.35); }
-        .reloj { position: absolute; z-index: 3; right: 20px; left: 20px; bottom: 168px; display: grid; gap: 8px; font-size: 14px; }
+        .reloj { position: absolute; z-index: 3; right: 20px; left: 20px; bottom: 118px; display: grid; gap: 6px; font-size: 14px; background: rgba(10,32,46,0.5); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-radius: 14px; padding: 10px 16px 12px; }
         .reloj .fila { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; text-shadow: 0 1px 10px rgba(10,30,40,0.4); }
         .reloj b { font-family: var(--s); font-weight: 400; font-size: 24px; font-variant-numeric: tabular-nums; }
         .reloj button { border: 0; background: none; color: #fff; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; font-size: 14px; opacity: 0.9; }
@@ -175,7 +176,7 @@
             .nav { display: flex; }
             section { padding: 128px 0; }
             .hero .wrap { padding: 146px 0 220px; }
-            .reloj { left: auto; right: max(20px, calc((100% - 1180px) / 2)); width: 380px; bottom: 190px; }
+            .reloj { right: auto; left: max(20px, calc((100% - 1180px) / 2)); width: 400px; bottom: 170px; }
             .busca { margin-top: -150px; }
             .bform { grid-template-columns: 1fr 1fr 1.25fr auto; align-items: end; padding: 22px; }
             .bform .dos { grid-column: span 1; }
@@ -405,7 +406,7 @@
     <div class="wrap">
         <span class="logo">Albada</span>
         <span>Camí del Far, 7. Teléfono 900 000 000.</span>
-        <span>El Hotel Albada no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. El mar de la portada está hecho con código y las fotos, con IA.</span>
+        <span>El Hotel Albada no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. La terraza de la portada es una escena 3D hecha con código, con cielos y objetos reales de Poly Haven (licencia CC0). Las demás fotos están hechas con IA.</span>
     </div>
 </footer>
 
@@ -458,9 +459,12 @@
 })();
 </script>
 
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
+<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
 <script type="module">
 import * as THREE from 'three';
+import { Water } from 'three/addons/objects/Water.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const hero = document.getElementById('hero');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -469,144 +473,183 @@ const ahora = () => { const d = new Date(); return d.getHours() + d.getMinutes()
 const fmt = h => { const x = Math.floor(h), m = Math.round((h - x) * 60); return x + ':' + (m < 10 ? '0' : '') + m; };
 
 let renderer;
-try { renderer = new THREE.WebGLRenderer({ antialias: false, alpha: false }); }
+try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
 catch (e) { hero.classList.add('nogl'); document.getElementById('reloj').hidden = true; throw e; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5));
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.NeutralToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 hero.prepend(renderer.domElement);
 renderer.domElement.setAttribute('aria-hidden', 'true');
 
-// Paleta por horas: cielo arriba, cielo en el horizonte, mar lejos, mar cerca, luz
-const C = h => new THREE.Color(h);
-const claves = [
-    [0,    '#0A1424', '#1B2E4A', '#16273F', '#050C17', '#C9D6E6', 0],
-    [5.5,  '#101C36', '#33405F', '#1E2B45', '#070F1D', '#C9D6E6', 0],
-    [7,    '#3A507E', '#F1A57C', '#B97C6C', '#14233B', '#FFD9A8', 1],
-    [9,    '#4C8DC8', '#CDE2EC', '#6BA7BE', '#0C4660', '#FFF6E2', 1],
-    [14,   '#2C7CC2', '#BFDCEA', '#5EA2BC', '#0A425A', '#FFFFFF', 1],
-    [18.5, '#5A70A2', '#F4B576', '#CF8E62', '#1F3550', '#FFC98A', 1],
-    [20.3, '#232F57', '#B5587A', '#6B4566', '#0F1A30', '#FF9E7A', 1],
-    [21.5, '#0F1A31', '#2A3456', '#1E2844', '#060D19', '#C9D6E6', 0],
-    [24,   '#0A1424', '#1B2E4A', '#16273F', '#050C17', '#C9D6E6', 0]
-].map(k => [k[0], C(k[1]), C(k[2]), C(k[3]), C(k[4]), C(k[5]), k[6]]);
-
-const u = {
-    uT: { value: 0 }, uRes: { value: new THREE.Vector2(1, 1) }, uHor: { value: 0.42 },
-    uSkyTop: { value: new THREE.Color() }, uSkyHor: { value: new THREE.Color() }, uSeaFar: { value: new THREE.Color() }, uSeaNear: { value: new THREE.Color() },
-    uLuz: { value: new THREE.Color() }, uSol: { value: new THREE.Vector2(0.7, 0.6) }, uDia: { value: 1 }, uNoche: { value: 0 }
-};
-const mat = new THREE.ShaderMaterial({
-    uniforms: u,
-    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
-    fragmentShader: `
-    precision highp float;
-    varying vec2 vUv;
-    uniform float uT, uHor, uDia, uNoche; uniform vec2 uRes, uSol;
-    uniform vec3 uSkyTop, uSkyHor, uSeaFar, uSeaNear, uLuz;
-    float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
-    float noise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.0-2.0*f);
-        return mix(mix(hash(i), hash(i+vec2(1,0)), f.x), mix(hash(i+vec2(0,1)), hash(i+vec2(1,1)), f.x), f.y); }
-    float fbm(vec2 p){ float v = 0.0, a = 0.5; for(int i=0;i<5;i++){ v += a*noise(p); p *= 2.03; a *= 0.5; } return v; }
-    void main(){
-        float asp = uRes.x / uRes.y;
-        vec2 uv = vUv;
-        vec2 sol = uSol;
-        vec3 col;
-        float y = uv.y - uHor;
-        // costa: un cabo a la izquierda, con el hotel encima
-        float xc = uv.x * asp;
-        float cabo = uHor + 0.075 * smoothstep(0.62*asp, 0.0, xc) * (0.75 + 0.25*sin(xc*7.0)) + 0.012*fbm(vec2(xc*12.0, 1.0)) * step(xc, 0.62*asp);
-        if (y > 0.0) {
-            float t = pow(clamp(y / (1.0 - uHor), 0.0, 1.0), 0.6);
-            col = mix(uSkyHor, uSkyTop, t);
-            vec2 d = (uv - sol) * vec2(asp, 1.0);
-            float r = length(d);
-            col += uLuz * (0.55*exp(-r*5.0) + 0.25*exp(-r*1.6)) * (0.45 + 0.55*uDia);
-            col = mix(col, uLuz, smoothstep(0.034, 0.028, r) * (uDia > 0.5 ? 1.0 : 0.85));
-            // estrellas
-            vec2 g = floor(uv * vec2(asp, 1.0) * 160.0);
-            float s = step(0.996, hash(g)) * uNoche * smoothstep(0.02, 0.4, y) * (0.6 + 0.4*sin(uT*2.0 + hash(g+3.0)*30.0));
-            col += vec3(s);
-            // nubes bajas, muy suaves
-            float nube = smoothstep(0.55, 0.8, fbm(vec2(uv.x*asp*2.2 + uT*0.006, y*9.0)));
-            col = mix(col, mix(uSkyHor, uLuz, 0.4), nube * 0.22 * smoothstep(0.0, 0.08, y) * smoothstep(0.35, 0.1, y));
-            if (uv.y < cabo) col = mix(uSeaNear, uSkyTop, 0.25) * 0.55;
-            // el hotel en lo alto del cabo: encalado de día, ventanas encendidas de noche
-            float hx0 = 0.115 * asp, hx1 = 0.205 * asp, base = uHor + 0.035, alto = base + 0.032;
-            float cuerpo = step(hx0, xc) * step(xc, hx1) * step(uv.y, alto) * step(base - 0.02, uv.y);
-            float torre = step(hx0 + 0.012*asp, xc) * step(xc, hx0 + 0.03*asp) * step(uv.y, alto + 0.016) * step(base, uv.y);
-            if (cuerpo + torre > 0.0) {
-                vec3 tierra = mix(uSeaNear, uSkyTop, 0.25) * 0.55;
-                vec3 cal = mix(uSkyHor, vec3(1.0), 0.5) * (0.55 + 0.4 * uDia);
-                col = mix(tierra * 0.9, cal, uDia * 0.85);
-                vec2 lc = vec2((xc - hx0) / (0.009 * asp), (uv.y - base) / 0.011);
-                vec2 id = floor(lc), f = fract(lc);
-                float hueco = step(0.3, f.x) * step(f.x, 0.7) * step(0.3, f.y) * step(f.y, 0.75) * step(0.0, lc.y) * step(lc.y, 2.8);
-                float luz = step(0.3, hash(id + 7.0));
-                col = mix(col, mix(tierra * 0.6, vec3(1.0, 0.74, 0.4), luz * (1.0 - uDia)), hueco * (0.35 + 0.65 * (1.0 - uDia * 0.6)));
-            }
-        } else {
-            float dd = -y;
-            float z = 1.0 / (dd + 0.012);
-            vec2 p = vec2((uv.x - 0.5) * asp * z * 0.9, z * 0.9);
-            float olas = fbm(p * vec2(1.4, 0.55) + vec2(uT*0.05, uT*0.14)) + 0.5*fbm(p*vec2(3.1, 1.3) - vec2(uT*0.08, uT*0.1));
-            float prof = smoothstep(0.0, uHor, dd);
-            col = mix(uSeaFar, uSeaNear, pow(prof, 0.55));
-            col *= 0.82 + 0.32 * olas;
-            col = mix(col, uSkyHor, 0.35 * exp(-dd * 30.0));
-            // estela de la luz sobre el agua
-            float ancho = (0.012 + dd * 0.25);
-            float estela = exp(-abs(uv.x - sol.x) * asp / ancho) * smoothstep(0.35, 0.95, olas + 0.35);
-            col += uLuz * estela * (0.25 + 0.75 * uDia) * smoothstep(0.0, 0.03, sol.y - uHor + 0.03);
-            // destellos
-            col += uLuz * step(0.84, olas) * 0.12 * uDia * (1.0 - prof);
-        }
-        // un poco de grano para que no parezca un degradado
-        col += (hash(uv * uRes + uT) - 0.5) * 0.018;
-        gl_FragColor = vec4(col, 1.0);
-    }`
-});
 const scene = new THREE.Scene();
-scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat));
-const camera = new THREE.Camera();
+const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 30000);
+const ALTO = 32;                                   // la terraza está a 32 m sobre el agua
+scene.fog = new THREE.Fog(0xffffff, 1500, 15000);  // la bruma funde el mar con el horizonte de la foto
 
+// Cielos reales: el mismo sitio fotografiado a distintas horas (Poly Haven, CC0).
+// lado: dónde queda el sol · elev: su altura · luz: color e intensidad de la luz directa · amb: luz ambiente · mar: color del agua
+const C = h => new THREE.Color(h);
+const cielos = {
+    night:          { lado: 0,  elev: 35, luz: C('#8fa6d8'), i: 0.25, amb: 0.35, mar: C('#02070e'), hz: C('#1c2130'), tono: C('#7f97cc'), f: 1.0 },
+    dawn:           { lado: 0.1, elev: 4,  luz: C('#ffd2a8'), i: 0.7,  amb: 0.6,  mar: C('#12232f'), hz: C('#b5b0b1'), tono: C('#ffffff'), f: 0.8 },
+    sunrise:        { lado: 0.1, elev: 2.1,  luz: C('#ffc083'), i: 2.0,  amb: 0.75, mar: C('#0e2c3a'), hz: C('#c1a495'), tono: C('#ffffff'), f: 0.95 },
+    morning:        { lado: 0.3, elev: 20.2, luz: C('#fff0d8'), i: 3.4,  amb: 0.9,  mar: C('#07384a'), hz: C('#e2e1d9'), tono: C('#ffffff'), f: 0.95 },
+    noon:           { lado: 0.6,  elev: 49.9, luz: C('#ffffff'), i: 4.0,  amb: 1.0,  mar: C('#06425a'), hz: C('#d1d7dd'), tono: C('#ffffff'), f: 0.98 },
+    late_afternoon: { lado: 0.8,  elev: 19, luz: C('#ffe6c0'), i: 3.4,  amb: 0.9,  mar: C('#07384a'), hz: C('#d9d3c6'), tono: C('#ffffff'), f: 0.95 },
+    sunset:         { lado: 1,  elev: 6,  luz: C('#ffb066'), i: 2.4,  amb: 0.75, mar: C('#0b2a3a'), hz: C('#ebd7ad'), tono: C('#ffffff'), f: 0.95 },
+    dusk_2:         { lado: 1,  elev: 3,  luz: C('#ff9f8a'), i: 0.5,  amb: 0.55, mar: C('#151a30'), hz: C('#b3969f'), tono: C('#ffffff'), f: 0.8 }
+};
+const horas = [[0, 'night'], [5.6, 'night'], [6.6, 'dawn'], [7.6, 'sunrise'], [10, 'morning'], [14, 'noon'], [17.5, 'late_afternoon'], [19.6, 'sunset'], [20.6, 'dusk_2'], [21.8, 'night'], [24, 'night']];
+const cargador = new THREE.TextureLoader(), foto = {}, fotoEnv = {};
+let pendiente = true;                              // hay que recalcular la luz ambiente
+const carga = (n) => foto[n] || (foto[n] = (() => {
+    const t = cargador.load('../img/h-cielo-' + n + '.jpg', () => { pendiente = true; });
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    fotoEnv[n] = cargador.load('../img/h-env-' + n + '.jpg', () => { pendiente = true; }); fotoEnv[n].colorSpace = THREE.SRGBColorSpace;
+    return t;
+})());
+
+const VERT = 'varying vec3 vD; void main(){ vD = (modelMatrix * vec4(position, 0.0)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+const uc = { tA: { value: null }, tB: { value: null }, k: { value: 0 }, aA: { value: 0 }, aB: { value: 0 }, fA: { value: C(0xffffff) }, fB: { value: C(0xffffff) }, uSolA: { value: new THREE.Vector3(0, 1, 0) }, uSolB: { value: new THREE.Vector3(0, 1, 0) }, uLuz: { value: C(0xffffff) }, uDisco: { value: new THREE.Vector2() } };
+const cupula = new THREE.Mesh(new THREE.SphereGeometry(20000, 64, 32), new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false, uniforms: uc, vertexShader: VERT,
+    fragmentShader: `uniform sampler2D tA, tB; uniform float k, aA, aB; uniform vec3 fA, fB, uSolA, uSolB, uLuz; uniform vec2 uDisco; varying vec3 vD;
+        void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z), el = asin(clamp(d.y, 0.0, 1.0));
+            float v = clamp(el / 1.047198, 0.004, 0.998);
+            vec2 a = vec2(0.5 + (az - aA) / 2.094395, v), b = vec2(0.5 + (az - aB) / 2.094395, v);
+            vec3 c = mix(texture2D(tA, clamp(a, 0.002, 0.998)).rgb * fA, texture2D(tB, clamp(b, 0.002, 0.998)).rgb * fB, k);
+            float gris = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(vec3(0.0), mix(vec3(gris), c, 1.35));
+            // el disco del sol, que la foto trae quemado: uno por foto, en su sitio exacto
+            float rA = acos(clamp(dot(d, uSolA), -1.0, 1.0)), rB = acos(clamp(dot(d, uSolB), -1.0, 1.0)), wA = (1.0 - k) * uDisco.x, wB = k * uDisco.y;
+            c += uLuz * (wA * (0.5 * exp(-rA * 24.0) + 0.14 * exp(-rA * 6.0)) + wB * (0.5 * exp(-rB * 24.0) + 0.14 * exp(-rB * 6.0)));
+            c = mix(c, vec3(1.0, 0.96, 0.84), max(wA * smoothstep(0.022, 0.012, rA), wB * smoothstep(0.022, 0.012, rB)));
+            gl_FragColor = vec4(c, 1.0);
+            #include <colorspace_fragment>
+        }`
+}));
+cupula.renderOrder = -1; scene.add(cupula);
+
+// La luz ambiente de la terraza sale de la misma foto que se ve
+const ue = { tA: { value: null }, tB: { value: null }, k: uc.k, aA: uc.aA, aB: uc.aB, fA: uc.fA, fB: uc.fB, uA: { value: 0.602 }, uB: { value: 0.602 } };
+const escEnv = new THREE.Scene();
+escEnv.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
+    side: THREE.BackSide, uniforms: ue, vertexShader: VERT,
+    fragmentShader: `uniform sampler2D tA, tB; uniform float k, aA, aB, uA, uB; uniform vec3 fA, fB; varying vec3 vD;
+        void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z), v = 0.5 + asin(clamp(d.y, -1.0, 1.0)) / 3.14159;
+            vec3 a = texture2D(tA, vec2(fract(uA + (az - aA) / 6.28318), v)).rgb * fA, b = texture2D(tB, vec2(fract(uB + (az - aB) / 6.28318), v)).rgb * fB;
+            gl_FragColor = vec4(mix(a, b, k) * 1.15, 1.0); }`
+})));
+const pmrem = new THREE.PMREMGenerator(renderer);
+let rtEnv = null, ultEnv = 0;
+function ambiente() { const r = pmrem.fromScene(escEnv, 0, 0.1, 100); scene.environment = r.texture; if (rtEnv) rtEnv.dispose(); rtEnv = r; pendiente = false; }
+
+// El mar refleja el cielo de verdad, ola a ola
+const agua = new Water(new THREE.PlaneGeometry(40000, 40000), {
+    textureWidth: 768, textureHeight: 768,
+    waterNormals: cargador.load('../img/h-olas.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; }),
+    sunDirection: new THREE.Vector3(0, 1, 0), sunColor: 0xffffff, waterColor: 0x06425a, distortionScale: 11, fog: true
+});
+agua.material.fragmentShader = agua.material.fragmentShader.replace('vec3( 0.1 )', 'vec3( 0.0 )').replace('float rf0 = 0.3;', 'float rf0 = 0.07;')
+    .replace('reflectionSample * 0.9', 'reflectionSample * tinte').replace('uniform vec3 waterColor;', 'uniform vec3 waterColor; uniform vec3 tinte;');
+agua.material.uniforms.tinte = { value: new THREE.Color(0.9, 0.9, 0.9) };
+agua.material.uniforms.size.value = 1.4;
+agua.rotation.x = -Math.PI / 2; scene.add(agua);
+// en el reflejo no se dibuja el disco del sol: la estela la hacen las olas, como en el mar
+const espejo = agua.onBeforeRender;
+agua.onBeforeRender = (...a) => { const d = uc.uDisco.value.clone(); uc.uDisco.value.set(0, 0); espejo(...a); uc.uDisco.value.copy(d); };
+
+// --- La terraza: antepecho encalado y objetos escaneados de piezas reales ---------------------------
+const cal = cargador.load('../img/h-cal.jpg'), calN = cargador.load('../img/h-cal-n.jpg');
+[cal, calN].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 0.5); t.anisotropy = 8; }); cal.colorSpace = THREE.SRGBColorSpace;
+const Y0 = ALTO + 1.05, muro = new THREE.Mesh(new RoundedBoxGeometry(12, 1.1, 0.46, 6, 0.035), new THREE.MeshStandardMaterial({ map: cal, normalMap: calN, roughness: 0.92, envMapIntensity: 1 }));
+muro.position.set(0, Y0 - 0.55, -1.95); muro.castShadow = muro.receiveShadow = true; scene.add(muro);
+const mesa = new THREE.Group(); mesa.position.set(0, Y0, -1.95); scene.add(mesa);
+const gltf = new GLTFLoader(), cosas = {};
+const llama = new THREE.PointLight(0xffa24d, 0, 3, 2); llama.castShadow = false;
+const fuego = new THREE.Mesh(new THREE.SphereGeometry(0.011, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false })); fuego.scale.y = 2.2;
+[['potted_plant_02', 0.5], ['potted_plant_04', 0.17], ['wooden_lantern_01', 0.34]].forEach(([n, alto]) => gltf.load('../modelos/' + n + '/' + n + '.gltf', g => {
+    const o = g.scene, caja = new THREE.Box3().setFromObject(o), s = alto / (caja.max.y - caja.min.y);
+    o.scale.setScalar(s); o.position.y = -caja.min.y * s;
+    o.traverse(m => { if (m.isMesh) { m.castShadow = !m.material.transparent; m.receiveShadow = true; } });
+    const p = new THREE.Group(); p.add(o); mesa.add(p); cosas[n] = p;
+    if (n === 'wooden_lantern_01') { fuego.position.y = llama.position.y = 0.1; p.add(fuego, llama); }
+    colocar();
+}));
+
+const sol = new THREE.DirectionalLight(0xffffff, 3); sol.castShadow = true;
+sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.004;
+Object.assign(sol.shadow.camera, { left: -1.6, right: 1.6, top: 1.2, bottom: -1.2, near: 0.5, far: 12 });
+scene.add(sol, sol.target); sol.target.position.set(0.4, Y0, -1.9);
+const rebote = new THREE.DirectionalLight(0xfff1de, 1); rebote.position.set(-1.5, Y0 + 2, 3); rebote.target = sol.target; scene.add(rebote);   // luz que devuelve la fachada blanca
+
+let movil = false;
+function colocar() {
+    const pon = (n, x, z, r, s) => { if (cosas[n]) { cosas[n].position.set(x, 0, z); cosas[n].rotation.y = r; cosas[n].scale.setScalar(s); } };
+    if (movil) { pon('potted_plant_02', 0.31, -0.02, 0.6, 0.72); pon('wooden_lantern_01', 0.04, 0.04, 0.5, 0.72); pon('potted_plant_04', -0.3, 0.02, 0, 0.8); }
+    else { pon('potted_plant_02', 0.98, -0.03, 0.6, 1); pon('wooden_lantern_01', 0.62, 0.05, 0.45, 0.95); pon('potted_plant_04', 0.4, 0.06, 0, 1); }
+}
+
+const mezcla = (a, b, t) => a + (b - a) * t, dir = new THREE.Vector3(), tmp = new THREE.Color();
+let noche = 0;
 function pinta(h) {
-    let i = 0; while (i < claves.length - 2 && claves[i + 1][0] <= h) i++;
-    const A = claves[i], B = claves[i + 1], k = (h - A[0]) / (B[0] - A[0]), s = k * k * (3 - 2 * k);
-    u.uSkyTop.value.copy(A[1]).lerp(B[1], s); u.uSkyHor.value.copy(A[2]).lerp(B[2], s);
-    u.uSeaFar.value.copy(A[3]).lerp(B[3], s); u.uSeaNear.value.copy(A[4]).lerp(B[4], s);
-    u.uLuz.value.copy(A[5]).lerp(B[5], s);
-    const dia = A[6] + (B[6] - A[6]) * s; u.uDia.value = dia; u.uNoche.value = 1 - dia;
-    const movil = innerWidth < 760;
-    if (h >= 6.8 && h <= 20.6) {           // el sol cruza de izquierda a derecha y se pone en el mar
-        const f = (h - 6.8) / 13.8;
-        u.uSol.value.set(movil ? 0.3 + f * 0.6 : 0.64 + f * 0.32, u.uHor.value - 0.02 + Math.sin(Math.PI * f) * (movil ? 0.07 : 0.3));
-    } else {                                 // de noche, la luna
-        u.uSol.value.set(movil ? 0.8 : 0.86, u.uHor.value + (movil ? 0.08 : 0.3));
-    }
+    let i = 0; while (i < horas.length - 2 && horas[i + 1][0] <= h) i++;
+    const nA = horas[i][1], nB = horas[i + 1][1], A = cielos[nA], B = cielos[nB];
+    let k = (h - horas[i][0]) / (horas[i + 1][0] - horas[i][0]); k = Math.min(1, Math.max(0, (k - 0.15) / 0.7)); k = k * k * (3 - 2 * k);
+    const lado = THREE.MathUtils.degToRad(movil ? 5 : 15);
+    uc.tA.value = carga(nA); uc.tB.value = carga(nB); ue.tA.value = fotoEnv[nA]; ue.tB.value = fotoEnv[nB];
+    ue.uA.value = nA === 'night' ? 0.25 : 0.602; ue.uB.value = nB === 'night' ? 0.25 : 0.602;
+    uc.k.value = k; uc.aA.value = A.lado * lado; uc.aB.value = B.lado * lado;
+    uc.fA.value.copy(A.tono).multiplyScalar(A.f); uc.fB.value.copy(B.tono).multiplyScalar(B.f);
+    const az = mezcla(uc.aA.value, uc.aB.value, k), el = THREE.MathUtils.degToRad(mezcla(A.elev, B.elev, k));
+    dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
+    sol.position.copy(sol.target.position).addScaledVector(dir, 6);
+    sol.color.copy(A.luz).lerp(B.luz, k); sol.intensity = mezcla(A.i, B.i, k);
+    rebote.intensity = 0.32 * sol.intensity; rebote.color.copy(sol.color);
+    scene.environmentIntensity = 1.5 * mezcla(A.amb, B.amb, k);
+    const w = agua.material.uniforms;
+    w.sunDirection.value.copy(dir); w.sunColor.value.copy(sol.color).multiplyScalar(Math.min(1, sol.intensity / 3));
+    w.tinte.value.setRGB(0.92, 0.92, 0.92).lerp(tmp.setRGB(0.42, 0.68, 0.84), Math.min(1, Math.max(0, (sol.intensity - 2.2) / 1.4)));   // a pleno día el agua tira a azul
+    w.waterColor.value.copy(A.mar).lerp(B.mar, k).multiplyScalar(1.7);
+    scene.fog.color.copy(A.hz).multiplyScalar(A.f).lerp(tmp.copy(B.hz).multiplyScalar(B.f), k);
+    const rumbo = (v, c, a) => { const e = THREE.MathUtils.degToRad(c.elev), z = a - 0.012; v.set(Math.sin(z) * Math.cos(e), Math.sin(e), -Math.cos(z) * Math.cos(e)); };
+    rumbo(uc.uSolA.value, A, uc.aA.value); rumbo(uc.uSolB.value, B, uc.aB.value);
+    uc.uLuz.value.copy(sol.color); uc.uDisco.value.set(A.i > 1 ? 1 : 0, B.i > 1 ? 1 : 0);
+    noche = mezcla(A.i < 1 ? 1 : 0, B.i < 1 ? 1 : 0, k);
+    fuego.visible = noche > 0.05; pendiente = true;
     rHora.textContent = fmt(h);
 }
 
 let hora = ahora(), manual = false;
 rango.value = (Math.round(hora * 4) / 4).toString();
-pinta(hora);
 rango.addEventListener('input', () => { manual = true; hora = +rango.value; rAhora.hidden = false; pinta(hora); });
+rango.addEventListener('pointerenter', () => Object.keys(cielos).forEach(carga), { once: true });
 rAhora.addEventListener('click', () => { manual = false; hora = ahora(); rango.value = (Math.round(hora * 4) / 4).toString(); rAhora.hidden = true; pinta(hora); });
 setInterval(() => { if (!manual) { hora = ahora(); pinta(hora); } }, 60000);
+addEventListener('load', () => setTimeout(() => Object.keys(cielos).forEach(carga), 2500));   // el resto de horas, cuando ya se ve la página
 
 function medir() {
-    const w = hero.clientWidth, h = hero.clientHeight;
-    renderer.setSize(w, h, false); u.uRes.value.set(w, h);
-    u.uHor.value = w < 760 ? 0.36 : 0.38; pinta(hora);
+    const w = hero.clientWidth, h = hero.clientHeight; movil = w < 760;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = movil ? 50 : 40; camera.updateProjectionMatrix();
+    colocar(); pinta(hora);
 }
 addEventListener('resize', medir); medir();
 
-let visible = true;
+let visible = true, raton = 0, ratonV = 0;
+addEventListener('pointermove', e => { if (e.pointerType === 'mouse') raton = e.clientX / innerWidth - 0.5; }, { passive: true });
 new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(hero);
 const t0 = performance.now();
 function frame(t) {
     requestAnimationFrame(frame);
     if (!visible) return;
-    u.uT.value = quieto ? 3 : (t - t0) / 1000;
+    const s = quieto ? 3 : (t - t0) / 1000;
+    if (pendiente && t - ultEnv > 120) { ambiente(); ultEnv = t; }
+    ratonV += (raton - ratonV) * 0.04;
+    const alto = movil ? 0.085 : 0.21;
+    camera.position.set(ratonV * 0.16, Y0 + alto, 0);
+    camera.lookAt(ratonV * 0.1, Y0 + alto + (movil ? 122 : 95), -1000);
+    llama.intensity = noche * (0.5 + (quieto ? 0 : 0.03 * Math.sin(s * 11) + 0.025 * Math.sin(s * 17.3)));
+    agua.material.uniforms.time.value = s * 0.5;
     renderer.render(scene, camera);
 }
 requestAnimationFrame(frame);
