@@ -217,13 +217,13 @@
 
 <main>
 <section class="hero" id="hero">
-    <img class="foto" src="../img/h-exterior.jpg" alt="" width="1600" height="900">
+    <img class="foto" src="../img/h-portada.jpg" alt="" width="1600" height="714">
     <div class="wrap">
         <h1>Nueve habitaciones encima de la cala.</h1>
         <p>Un hotel pequeño en el acantilado, a cinco minutos andando del agua. El desayuno se sirve en la terraza, mirando al mar.</p>
     </div>
     <div class="reloj" id="reloj">
-        <div class="fila"><span>Así se ve la terraza a las <b id="r-hora">12:00</b></span><button type="button" id="r-ahora" hidden>Volver a ahora</button></div>
+        <div class="fila"><span>Así se ve la cala a las <b id="r-hora">12:00</b></span><button type="button" id="r-ahora" hidden>Volver a ahora</button></div>
         <input type="range" id="r-rango" min="0" max="23.75" step="0.25" value="12" aria-label="Hora del día que muestra la escena">
         <div class="marcas" aria-hidden="true"><span>Noche</span><span>Amanecer</span><span>Mediodía</span><span>Atardecer</span></div>
     </div>
@@ -406,7 +406,7 @@
     <div class="wrap">
         <span class="logo">Albada</span>
         <span>Camí del Far, 7. Teléfono 900 000 000.</span>
-        <span>El Hotel Albada no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. La terraza de la portada es una escena 3D hecha con código, con cielos y objetos reales de Poly Haven (licencia CC0). Las demás fotos están hechas con IA.</span>
+        <span>El Hotel Albada no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. La cala y el hotel de la portada son una escena 3D, hecha con acantilados escaneados y cielos reales de Poly Haven (licencia CC0). Las demás fotos están hechas con IA.</span>
     </div>
 </footer>
 
@@ -463,8 +463,6 @@
 <script type="module">
 import * as THREE from 'three';
 import { Water } from 'three/addons/objects/Water.js';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 
 const hero = document.getElementById('hero');
 const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -477,36 +475,33 @@ try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
 catch (e) { hero.classList.add('nogl'); document.getElementById('reloj').hidden = true; throw e; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.toneMapping = THREE.NeutralToneMapping;
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 hero.prepend(renderer.domElement);
 renderer.domElement.setAttribute('aria-hidden', 'true');
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 30000);
-const ALTO = 32;                                   // la terraza está a 32 m sobre el agua
+const ALTO = 6;                                    // se mira la cala desde un barco, a 6 m sobre el agua
 scene.fog = new THREE.Fog(0xffffff, 1500, 15000);  // la bruma funde el mar con el horizonte de la foto
 
 // Cielos reales: el mismo sitio fotografiado a distintas horas (Poly Haven, CC0).
-// lado: dónde queda el sol · elev: su altura · luz: color e intensidad de la luz directa · amb: luz ambiente · mar: color del agua
+// az: rumbo del sol (0 = enfrente, negativo = a la izquierda y por detrás) · elev: su altura · luz: color e intensidad · mar: color del agua · hz: horizonte
 const C = h => new THREE.Color(h);
 const cielos = {
-    night:          { lado: 0,  elev: 35, luz: C('#8fa6d8'), i: 0.25, amb: 0.35, mar: C('#02070e'), hz: C('#1c2130'), tono: C('#7f97cc'), f: 1.0 },
-    dawn:           { lado: 0.1, elev: 4,  luz: C('#ffd2a8'), i: 0.7,  amb: 0.6,  mar: C('#12232f'), hz: C('#b5b0b1'), tono: C('#ffffff'), f: 0.8 },
-    sunrise:        { lado: 0.1, elev: 2.1,  luz: C('#ffc083'), i: 2.0,  amb: 0.75, mar: C('#0e2c3a'), hz: C('#c1a495'), tono: C('#ffffff'), f: 0.95 },
-    morning:        { lado: 0.3, elev: 20.2, luz: C('#fff0d8'), i: 3.4,  amb: 0.9,  mar: C('#07384a'), hz: C('#e2e1d9'), tono: C('#ffffff'), f: 0.95 },
-    noon:           { lado: 0.6,  elev: 49.9, luz: C('#ffffff'), i: 4.0,  amb: 1.0,  mar: C('#06425a'), hz: C('#d1d7dd'), tono: C('#ffffff'), f: 0.98 },
-    late_afternoon: { lado: 0.8,  elev: 19, luz: C('#ffe6c0'), i: 3.4,  amb: 0.9,  mar: C('#07384a'), hz: C('#d9d3c6'), tono: C('#ffffff'), f: 0.95 },
-    sunset:         { lado: 1,  elev: 6,  luz: C('#ffb066'), i: 2.4,  amb: 0.75, mar: C('#0b2a3a'), hz: C('#ebd7ad'), tono: C('#ffffff'), f: 0.95 },
-    dusk_2:         { lado: 1,  elev: 3,  luz: C('#ff9f8a'), i: 0.5,  amb: 0.55, mar: C('#151a30'), hz: C('#b3969f'), tono: C('#ffffff'), f: 0.8 }
+    night: { az: -75, elev: 38, luz: C('#8fa6d8'), i: 0.25, mar: C('#02070e'), hz: C('#3c4656'), tono: C('#7f97cc'), f: 1.0 },
+    dawn: { az: -150, elev: 4, luz: C('#ffd2a8'), i: 0.7, mar: C('#12232f'), hz: C('#8d8b99'), tono: C('#ffffff'), f: 0.85 },
+    sunrise: { az: -135, elev: 7, luz: C('#ffc083'), i: 2.0, mar: C('#0e2c3a'), hz: C('#93898d'), tono: C('#ffffff'), f: 0.97 },
+    morning: { az: -150, elev: 30, luz: C('#fff0d8'), i: 3.4, mar: C('#07384a'), hz: C('#aaa9aa'), tono: C('#ffffff'), f: 1 },
+    noon: { az: -128, elev: 52, luz: C('#ffffff'), i: 4.0, mar: C('#06425a'), hz: C('#b3b8c1'), tono: C('#ffffff'), f: 1 },
+    late_afternoon: { az: -98, elev: 24, luz: C('#ffe6c0'), i: 3.4, mar: C('#07384a'), hz: C('#b4b3af'), tono: C('#ffffff'), f: 0.98 },
+    sunset: { az: 6, elev: 6, luz: C('#ffb066'), i: 2.4, mar: C('#0b2a3a'), hz: C('#f1d69e'), tono: C('#ffe6d6'), f: 0.95 },
+    dusk_2: { az: 6, elev: 3, luz: C('#ff9f8a'), i: 0.5, mar: C('#151a30'), hz: C('#b7919f'), tono: C('#ffffff'), f: 0.85 }
 };
 const horas = [[0, 'night'], [5.6, 'night'], [6.6, 'dawn'], [7.6, 'sunrise'], [10, 'morning'], [14, 'noon'], [17.5, 'late_afternoon'], [19.6, 'sunset'], [20.6, 'dusk_2'], [21.8, 'night'], [24, 'night']];
-const cargador = new THREE.TextureLoader(), foto = {}, fotoEnv = {};
-let pendiente = true;                              // hay que recalcular la luz ambiente
+const cargador = new THREE.TextureLoader(), foto = {}, cala = {}, lista = {};
+const estrecha = hero.clientWidth < 760;           // en el móvil basta con el trozo de costa que se ve
 const carga = (n) => foto[n] || (foto[n] = (() => {
-    const t = cargador.load('../img/h-cielo-' + n + '.jpg', () => { pendiente = true; });
-    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    fotoEnv[n] = cargador.load('../img/h-env-' + n + '.jpg', () => { pendiente = true; }); fotoEnv[n].colorSpace = THREE.SRGBColorSpace;
+    const t = cargador.load('../img/h-cielo-' + n + '.jpg'); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const c = cala[n] = cargador.load('../img/h-cala-' + n + (estrecha ? '-m' : '') + '.webp', () => { lista[n] = true; }); c.colorSpace = THREE.SRGBColorSpace; c.generateMipmaps = true; c.minFilter = THREE.LinearMipmapLinearFilter; c.anisotropy = 4;
     return t;
 })());
 
@@ -522,7 +517,7 @@ const cupula = new THREE.Mesh(new THREE.SphereGeometry(20000, 64, 32), new THREE
             float gris = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = max(vec3(0.0), mix(vec3(gris), c, 1.35));
             // el disco del sol, que la foto trae quemado: uno por foto, en su sitio exacto
             float rA = acos(clamp(dot(d, uSolA), -1.0, 1.0)), rB = acos(clamp(dot(d, uSolB), -1.0, 1.0)), wA = (1.0 - k) * uDisco.x, wB = k * uDisco.y;
-            c += uLuz * (wA * (0.5 * exp(-rA * 24.0) + 0.14 * exp(-rA * 6.0)) + wB * (0.5 * exp(-rB * 24.0) + 0.14 * exp(-rB * 6.0)));
+            c += uLuz * (wA * (0.3 * exp(-rA * 24.0) + 0.1 * exp(-rA * 6.0)) + wB * (0.3 * exp(-rB * 24.0) + 0.1 * exp(-rB * 6.0)));
             c = mix(c, vec3(1.0, 0.96, 0.84), max(wA * smoothstep(0.022, 0.012, rA), wB * smoothstep(0.022, 0.012, rB)));
             gl_FragColor = vec4(c, 1.0);
             #include <colorspace_fragment>
@@ -530,93 +525,54 @@ const cupula = new THREE.Mesh(new THREE.SphereGeometry(20000, 64, 32), new THREE
 }));
 cupula.renderOrder = -1; scene.add(cupula);
 
-// La luz ambiente de la terraza sale de la misma foto que se ve
-const ue = { tA: { value: null }, tB: { value: null }, k: uc.k, aA: uc.aA, aB: uc.aB, fA: uc.fA, fB: uc.fB, uA: { value: 0.602 }, uB: { value: 0.602 } };
-const escEnv = new THREE.Scene();
-escEnv.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({
-    side: THREE.BackSide, uniforms: ue, vertexShader: VERT,
-    fragmentShader: `uniform sampler2D tA, tB; uniform float k, aA, aB, uA, uB; uniform vec3 fA, fB; varying vec3 vD;
-        void main(){ vec3 d = normalize(vD); float az = atan(d.x, -d.z), v = 0.5 + asin(clamp(d.y, -1.0, 1.0)) / 3.14159;
-            vec3 a = texture2D(tA, vec2(fract(uA + (az - aA) / 6.28318), v)).rgb * fA, b = texture2D(tB, vec2(fract(uB + (az - aB) / 6.28318), v)).rgb * fB;
-            gl_FragColor = vec4(mix(a, b, k) * 1.15, 1.0); }`
-})));
-const pmrem = new THREE.PMREMGenerator(renderer);
-let rtEnv = null, ultEnv = 0;
-function ambiente() { const r = pmrem.fromScene(escEnv, 0, 0.1, 100); scene.environment = r.texture; if (rtEnv) rtEnv.dispose(); rtEnv = r; pendiente = false; }
+// La cala y el hotel: escena 3D con acantilados escaneados, calculada con la luz de cada hora (Blender)
+const [X0, X1] = estrecha ? [0, 0.66] : [-1.1, 1.1], LEJOS = 108;
+const uk = { tA: { value: null }, tB: { value: null }, k: uc.k, ver: { value: 0 } };
+const costa = new THREE.Mesh(new THREE.PlaneGeometry((X1 - X0) * LEJOS, 0.3 * LEJOS), new THREE.ShaderMaterial({
+    transparent: true, depthTest: false, depthWrite: false, fog: false, side: THREE.DoubleSide, uniforms: uk,
+    vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tA, tB; uniform float k, ver; varying vec2 vU;
+        void main(){ vec4 a = texture2D(tA, vU), b = texture2D(tB, vU); a.rgb *= a.a; b.rgb *= b.a; vec4 c = mix(a, b, k);
+            gl_FragColor = vec4(c.rgb / max(c.a, 0.001), c.a * ver);
+            #include <colorspace_fragment>
+        }`
+}));
+costa.position.set((X0 + X1) / 2 * LEJOS, ALTO + 0.075 * LEJOS, -LEJOS); costa.renderOrder = 2; scene.add(costa);
 
 // El mar refleja el cielo de verdad, ola a ola
 const agua = new Water(new THREE.PlaneGeometry(40000, 40000), {
     textureWidth: 768, textureHeight: 768,
     waterNormals: cargador.load('../img/h-olas.jpg', t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 16; }),
-    sunDirection: new THREE.Vector3(0, 1, 0), sunColor: 0xffffff, waterColor: 0x06425a, distortionScale: 11, fog: true
+    sunDirection: new THREE.Vector3(0, 1, 0), sunColor: 0xffffff, waterColor: 0x06425a, distortionScale: 3.2, fog: true
 });
 agua.material.fragmentShader = agua.material.fragmentShader.replace('vec3( 0.1 )', 'vec3( 0.0 )').replace('float rf0 = 0.3;', 'float rf0 = 0.07;')
     .replace('reflectionSample * 0.9', 'reflectionSample * tinte').replace('uniform vec3 waterColor;', 'uniform vec3 waterColor; uniform vec3 tinte;');
 agua.material.uniforms.tinte = { value: new THREE.Color(0.9, 0.9, 0.9) };
-agua.material.uniforms.size.value = 1.4;
+agua.material.uniforms.size.value = 2.6;
 agua.rotation.x = -Math.PI / 2; scene.add(agua);
 // en el reflejo no se dibuja el disco del sol: la estela la hacen las olas, como en el mar
 const espejo = agua.onBeforeRender;
 agua.onBeforeRender = (...a) => { const d = uc.uDisco.value.clone(); uc.uDisco.value.set(0, 0); espejo(...a); uc.uDisco.value.copy(d); };
 
-// --- La terraza: antepecho encalado y objetos escaneados de piezas reales ---------------------------
-const cal = cargador.load('../img/h-cal.jpg'), calN = cargador.load('../img/h-cal-n.jpg');
-[cal, calN].forEach(t => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(7, 0.5); t.anisotropy = 8; }); cal.colorSpace = THREE.SRGBColorSpace;
-const Y0 = ALTO + 1.05, muro = new THREE.Mesh(new RoundedBoxGeometry(12, 1.1, 0.46, 6, 0.035), new THREE.MeshStandardMaterial({ map: cal, normalMap: calN, roughness: 0.92, envMapIntensity: 1 }));
-muro.position.set(0, Y0 - 0.55, -1.95); muro.castShadow = muro.receiveShadow = true; scene.add(muro);
-const mesa = new THREE.Group(); mesa.position.set(0, Y0, -1.95); scene.add(mesa);
-const gltf = new GLTFLoader(), cosas = {};
-const llama = new THREE.PointLight(0xffa24d, 0, 3, 2); llama.castShadow = false;
-const fuego = new THREE.Mesh(new THREE.SphereGeometry(0.011, 16, 16), new THREE.MeshBasicMaterial({ color: 0xffd9a0, toneMapped: false })); fuego.scale.y = 2.2;
-[['potted_plant_02', 0.5], ['potted_plant_04', 0.17], ['wooden_lantern_01', 0.34]].forEach(([n, alto]) => gltf.load('../modelos/' + n + '/' + n + '.gltf', g => {
-    const o = g.scene, caja = new THREE.Box3().setFromObject(o), s = alto / (caja.max.y - caja.min.y);
-    o.scale.setScalar(s); o.position.y = -caja.min.y * s;
-    o.traverse(m => { if (m.isMesh) { m.castShadow = !m.material.transparent; m.receiveShadow = true; } });
-    const p = new THREE.Group(); p.add(o); mesa.add(p); cosas[n] = p;
-    if (n === 'wooden_lantern_01') { fuego.position.y = llama.position.y = 0.1; p.add(fuego, llama); }
-    colocar();
-}));
-
-const sol = new THREE.DirectionalLight(0xffffff, 3); sol.castShadow = true;
-sol.shadow.mapSize.set(2048, 2048); sol.shadow.radius = 4; sol.shadow.bias = -0.0005; sol.shadow.normalBias = 0.004;
-Object.assign(sol.shadow.camera, { left: -1.6, right: 1.6, top: 1.2, bottom: -1.2, near: 0.5, far: 12 });
-scene.add(sol, sol.target); sol.target.position.set(0.4, Y0, -1.9);
-const rebote = new THREE.DirectionalLight(0xfff1de, 1); rebote.position.set(-1.5, Y0 + 2, 3); rebote.target = sol.target; scene.add(rebote);   // luz que devuelve la fachada blanca
-
-let movil = false;
-function colocar() {
-    const pon = (n, x, z, r, s) => { if (cosas[n]) { cosas[n].position.set(x, 0, z); cosas[n].rotation.y = r; cosas[n].scale.setScalar(s); } };
-    if (movil) { pon('potted_plant_02', 0.31, -0.02, 0.6, 0.72); pon('wooden_lantern_01', 0.04, 0.04, 0.5, 0.72); pon('potted_plant_04', -0.3, 0.02, 0, 0.8); }
-    else { pon('potted_plant_02', 0.98, -0.03, 0.6, 1); pon('wooden_lantern_01', 0.62, 0.05, 0.45, 0.95); pon('potted_plant_04', 0.4, 0.06, 0, 1); }
-}
-
-const mezcla = (a, b, t) => a + (b - a) * t, dir = new THREE.Vector3(), tmp = new THREE.Color();
-let noche = 0;
+let movil = false, par = [];
+const mezcla = (a, b, t) => a + (b - a) * t, dir = new THREE.Vector3(), color = new THREE.Color(), tmp = new THREE.Color();
 function pinta(h) {
     let i = 0; while (i < horas.length - 2 && horas[i + 1][0] <= h) i++;
     const nA = horas[i][1], nB = horas[i + 1][1], A = cielos[nA], B = cielos[nB];
     let k = (h - horas[i][0]) / (horas[i + 1][0] - horas[i][0]); k = Math.min(1, Math.max(0, (k - 0.15) / 0.7)); k = k * k * (3 - 2 * k);
-    const lado = THREE.MathUtils.degToRad(movil ? 5 : 15);
-    uc.tA.value = carga(nA); uc.tB.value = carga(nB); ue.tA.value = fotoEnv[nA]; ue.tB.value = fotoEnv[nB];
-    ue.uA.value = nA === 'night' ? 0.25 : 0.602; ue.uB.value = nB === 'night' ? 0.25 : 0.602;
-    uc.k.value = k; uc.aA.value = A.lado * lado; uc.aB.value = B.lado * lado;
+    uc.tA.value = carga(nA); uc.tB.value = carga(nB); uk.tA.value = cala[nA]; uk.tB.value = cala[nB]; par = [nA, nB];
+    uc.k.value = k;
     uc.fA.value.copy(A.tono).multiplyScalar(A.f); uc.fB.value.copy(B.tono).multiplyScalar(B.f);
-    const az = mezcla(uc.aA.value, uc.aB.value, k), el = THREE.MathUtils.degToRad(mezcla(A.elev, B.elev, k));
-    dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el));
-    sol.position.copy(sol.target.position).addScaledVector(dir, 6);
-    sol.color.copy(A.luz).lerp(B.luz, k); sol.intensity = mezcla(A.i, B.i, k);
-    rebote.intensity = 0.32 * sol.intensity; rebote.color.copy(sol.color);
-    scene.environmentIntensity = 1.5 * mezcla(A.amb, B.amb, k);
+    const m = k < 0.5 ? A : B, az = THREE.MathUtils.degToRad(m.az), el = THREE.MathUtils.degToRad(m.elev), luz = mezcla(A.i, B.i, k);
+    dir.set(Math.sin(az) * Math.cos(el), Math.sin(el), -Math.cos(az) * Math.cos(el)); color.copy(A.luz).lerp(B.luz, k);
     const w = agua.material.uniforms;
-    w.sunDirection.value.copy(dir); w.sunColor.value.copy(sol.color).multiplyScalar(Math.min(1, sol.intensity / 3));
-    w.tinte.value.setRGB(0.92, 0.92, 0.92).lerp(tmp.setRGB(0.42, 0.68, 0.84), Math.min(1, Math.max(0, (sol.intensity - 2.2) / 1.4)));   // a pleno día el agua tira a azul
+    w.sunDirection.value.copy(dir); w.sunColor.value.copy(color).multiplyScalar(Math.min(1, luz / 3) * Math.abs(2 * k - 1));
+    w.tinte.value.setRGB(0.92, 0.92, 0.92).lerp(tmp.setRGB(0.42, 0.68, 0.84), Math.min(1, Math.max(0, (luz - 2.2) / 1.4)));   // a pleno día el agua tira a azul
     w.waterColor.value.copy(A.mar).lerp(B.mar, k).multiplyScalar(1.7);
     scene.fog.color.copy(A.hz).multiplyScalar(A.f).lerp(tmp.copy(B.hz).multiplyScalar(B.f), k);
-    const rumbo = (v, c, a) => { const e = THREE.MathUtils.degToRad(c.elev), z = a - 0.012; v.set(Math.sin(z) * Math.cos(e), Math.sin(e), -Math.cos(z) * Math.cos(e)); };
-    rumbo(uc.uSolA.value, A, uc.aA.value); rumbo(uc.uSolB.value, B, uc.aB.value);
-    uc.uLuz.value.copy(sol.color); uc.uDisco.value.set(A.i > 1 ? 1 : 0, B.i > 1 ? 1 : 0);
-    noche = mezcla(A.i < 1 ? 1 : 0, B.i < 1 ? 1 : 0, k);
-    fuego.visible = noche > 0.05; pendiente = true;
+    const rumbo = (v, c) => { const e = THREE.MathUtils.degToRad(c.elev), z = THREE.MathUtils.degToRad(c.az); v.set(Math.sin(z) * Math.cos(e), Math.sin(e), -Math.cos(z) * Math.cos(e)); };
+    rumbo(uc.uSolA.value, A); rumbo(uc.uSolB.value, B);
+    uc.uLuz.value.copy(color); uc.uDisco.value.set(A.i > 1 ? 1 : 0, B.i > 1 ? 1 : 0);
     rHora.textContent = fmt(h);
 }
 
@@ -631,7 +587,7 @@ addEventListener('load', () => setTimeout(() => Object.keys(cielos).forEach(carg
 function medir() {
     const w = hero.clientWidth, h = hero.clientHeight; movil = w < 760;
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = movil ? 50 : 40; camera.updateProjectionMatrix();
-    colocar(); pinta(hora);
+    pinta(hora);
 }
 addEventListener('resize', medir); medir();
 
@@ -643,12 +599,11 @@ function frame(t) {
     requestAnimationFrame(frame);
     if (!visible) return;
     const s = quieto ? 3 : (t - t0) / 1000;
-    if (pendiente && t - ultEnv > 120) { ambiente(); ultEnv = t; }
     ratonV += (raton - ratonV) * 0.04;
-    const alto = movil ? 0.085 : 0.21;
-    camera.position.set(ratonV * 0.16, Y0 + alto, 0);
-    camera.lookAt(ratonV * 0.1, Y0 + alto + (movil ? 122 : 95), -1000);
-    llama.intensity = noche * (0.5 + (quieto ? 0 : 0.03 * Math.sin(s * 11) + 0.025 * Math.sin(s * 17.3)));
+    if (lista[par[0]] && lista[par[1]]) uk.ver.value = Math.min(1, uk.ver.value + (quieto ? 1 : 0.04));      // la costa aparece cuando ha cargado
+    const giro = movil ? 0.33 : 0, cx = ratonV * 0.6;
+    camera.position.set(cx, ALTO, 0);
+    camera.lookAt(cx + Math.sin(giro) * 1000, ALTO + (movil ? 122 : 95), -Math.cos(giro) * 1000);
     agua.material.uniforms.time.value = s * 0.5;
     renderer.render(scene, camera);
 }
