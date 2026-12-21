@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Talleres Arnal · Diseño de ejemplo de AutoWeb Studio</title>
+    <meta name="description" content="Diseño de ejemplo de una web para taller mecánico, hecho por AutoWeb Studio. El negocio es ficticio.">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#0E1B2C">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Inter+Tight:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../demo.css">
+    <style>
+        :root { --bg: #F3F4F6; --white: #fff; --ink: #0E1B2C; --soft: #586375; --line: #DCE0E6; --navy: #0E1B2C; --navy2: #16263B; --y: #F6B800; --y-d: #DDA400; --blue: #2148C0; --head: 'Archivo', system-ui, sans-serif; --sans: 'Inter', system-ui, sans-serif; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 16.5px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; padding-bottom: 76px; }
+        img { display: block; max-width: 100%; height: auto; }
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font: inherit; color: inherit; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-family: var(--head); font-weight: 800; line-height: 1.02; letter-spacing: -0.025em; }
+        h2 { font-size: clamp(34px, 6.4vw, 56px); }
+        h2 em, h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--y) 62% 92%, transparent 92%); padding: 0 2px; }
+        .kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 14px; }
+        .kicker::before { content: ""; width: 10px; height: 10px; background: var(--y); transform: skewX(-18deg); }
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 24px; border-radius: 8px; font-family: var(--head); font-weight: 700; font-size: 15.5px; border: 1.5px solid transparent; cursor: pointer; transition: background-color .25s ease, color .25s ease, transform .15s ease, border-color .25s ease; }
+        .btn:active { transform: scale(0.97); }
+        .btn-y { background: var(--y); color: var(--ink); }
+        .btn-navy { background: var(--navy); color: #fff; }
+        .btn-line { border-color: var(--ink); }
+        .btn-white { border-color: rgba(255,255,255,0.5); color: #fff; }
+        @media (hover: hover) { .btn-y:hover { background: #FFC62A; } .btn-navy:hover { background: var(--blue); } .btn-line:hover { background: var(--ink); color: #fff; } .btn-white:hover { background: #fff; color: var(--ink); } }
+        .rv { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
+        .rv.in { opacity: 1; transform: none; }
+        section { padding: 80px 0; }
+        .head { max-width: 660px; margin-bottom: 38px; }
+        .head p { color: var(--soft); margin-top: 14px; font-size: 17px; }
+
+        /* Cabecera */
+        .top { position: sticky; top: 0; z-index: 40; background: rgba(255,255,255,0.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 20px; }
+        .logo { display: flex; align-items: center; gap: 10px; font-family: var(--head); font-weight: 800; font-size: 21px; letter-spacing: -0.02em; line-height: 1; }
+        .logo i { width: 34px; height: 34px; border-radius: 8px; background: var(--navy); position: relative; flex-shrink: 0; }
+        .logo i::before { content: ""; position: absolute; inset: 8px; border: 3px solid var(--y); border-radius: 50%; }
+        .logo i::after { content: ""; position: absolute; width: 4px; height: 10px; background: var(--y); left: 15px; top: 3px; }
+        .logo small { display: block; font-family: var(--sans); font-size: 10.5px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
+        .nav { display: none; gap: 26px; font-size: 14.5px; font-weight: 600; color: var(--soft); }
+        @media (hover: hover) { .nav a:hover { color: var(--ink); } }
+        .top .btn { min-height: 42px; padding: 0 16px; font-size: 14px; white-space: nowrap; }
+        @media (max-width: 420px) { .logo small { display: none; } .logo { font-size: 19px; } }
+
+        /* Portada */
+        .hero { position: relative; color: #fff; background: var(--navy); min-height: min(88svh, 760px); display: flex; align-items: flex-end; overflow: hidden; padding: 0; }
+        .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 40%; animation: acerca 18s ease-out forwards; }
+        @keyframes acerca { from { transform: scale(1.1); } to { transform: scale(1); } }
+        .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,27,44,0.2), rgba(14,27,44,0.35) 40%, rgba(14,27,44,0.96) 86%), linear-gradient(90deg, rgba(14,27,44,0.7), transparent 65%); }
+        .hero .wrap { position: relative; z-index: 2; width: 100%; padding-top: 130px; padding-bottom: 38px; }
+        .estado { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 600; background: rgba(14,27,44,0.6); border: 1px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 7px 14px; margin-bottom: 20px; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+        .estado i { width: 8px; height: 8px; border-radius: 50%; background: #5BD08A; }
+        .estado.cerrado i { background: #E0A04A; }
+        .hero h1 { font-size: clamp(44px, 9.6vw, 92px); max-width: 12ch; }
+        .hero h1 em { background: none; color: var(--y); padding: 0; }
+        .hero p { font-size: clamp(17px, 2.4vw, 20px); color: rgba(255,255,255,0.86); max-width: 31em; margin: 18px 0 28px; }
+        .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .datos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 38px; border-top: 1px solid rgba(255,255,255,0.2); }
+        .datos div { padding: 16px 0 0; font-size: 13px; color: rgba(255,255,255,0.7); line-height: 1.35; }
+        .datos div + div { padding-left: 16px; border-left: 1px solid rgba(255,255,255,0.2); }
+        .datos b { display: block; font-family: var(--head); font-weight: 800; font-size: 19px; color: #fff; line-height: 1.15; margin-bottom: 3px; }
+
+        .marcas { background: var(--y); color: var(--ink); padding: 18px 0; }
+        .marcas .wrap { display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center; justify-content: space-between; font-family: var(--head); font-weight: 700; font-size: 15.5px; }
+        .marcas span { display: inline-flex; align-items: center; gap: 8px; }
+        .marcas span::before { content: ""; width: 16px; height: 9px; border-left: 2.5px solid var(--ink); border-bottom: 2.5px solid var(--ink); transform: rotate(-45deg) translateY(-2px); }
+
+        /* Servicios y precios */
+        .servs { display: grid; gap: 12px; }
+        .serv { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: grid; gap: 10px; align-content: start; transition: border-color .3s, box-shadow .3s; }
+        @media (hover: hover) { .serv:hover { border-color: #B9C1CD; box-shadow: 0 20px 40px -26px rgba(14,27,44,0.35); } }
+        .serv .t { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+        .serv h3 { font-size: 21px; letter-spacing: -0.015em; }
+        .serv .precio { text-align: right; flex-shrink: 0; }
+        .serv .precio small { display: block; font-size: 11.5px; font-weight: 600; color: var(--soft); text-transform: uppercase; letter-spacing: 0.08em; }
+        .serv .precio b { font-family: var(--head); font-weight: 800; font-size: 26px; line-height: 1.1; }
+        .serv p { color: var(--soft); font-size: 15px; line-height: 1.5; }
+        .serv ul { list-style: none; display: grid; gap: 5px; font-size: 14px; color: var(--soft); }
+        .serv li::before { content: "— "; color: var(--blue); }
+        .serv button { justify-self: start; margin-top: 6px; min-height: 40px; padding: 0 14px; border-radius: 6px; border: 1.5px solid var(--line); background: transparent; font-weight: 700; font-size: 13.5px; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s; }
+        .serv button[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+        .serv.dest { background: var(--navy); color: #fff; border-color: var(--navy); }
+        .serv.dest p, .serv.dest ul, .serv.dest .precio small { color: rgba(255,255,255,0.72); }
+        .serv.dest .precio b { color: var(--y); }
+        .serv.dest button { border-color: rgba(255,255,255,0.3); }
+        .serv.dest button[aria-pressed="true"] { background: var(--y); border-color: var(--y); color: var(--ink); }
+        .nota { font-size: 14px; color: var(--soft); margin-top: 20px; }
+
+        /* Cómo trabajamos */
+        .como { background: var(--navy); color: #fff; overflow: hidden; }
+        .como .head p { color: rgba(255,255,255,0.72); }
+        .como .kicker { color: #9DB4FF; }
+        .como h2 em { background: none; color: var(--y); }
+        .como .wrap { display: grid; gap: 40px; }
+        .pasos { list-style: none; display: grid; gap: 12px; counter-reset: p; }
+        .pasos li { counter-increment: p; background: var(--navy2); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 22px; display: grid; gap: 8px; }
+        .pasos li::before { content: "0" counter(p); font-family: var(--head); font-weight: 800; font-size: 15px; color: var(--ink); background: var(--y); width: 38px; height: 38px; border-radius: 8px; display: grid; place-items: center; margin-bottom: 6px; }
+        .pasos b { font-family: var(--head); font-size: 19px; }
+        .pasos span { color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.5; }
+        .chat { background: #0B1522; border: 1px solid rgba(255,255,255,0.08); border-radius: 18px; padding: 18px; display: grid; gap: 10px; align-content: start; max-width: 420px; }
+        .chat .cab { display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.08); font-size: 14px; }
+        .chat .cab i { width: 34px; height: 34px; border-radius: 50%; background: var(--y); }
+        .chat .cab b { display: block; font-size: 15px; }
+        .chat .cab span { color: rgba(255,255,255,0.55); font-size: 12.5px; }
+        .msg { max-width: 86%; padding: 10px 13px; border-radius: 14px 14px 14px 4px; background: #1B2A40; font-size: 14.5px; line-height: 1.45; }
+        .msg.yo { justify-self: end; background: #0E3B2E; border-radius: 14px 14px 4px 14px; }
+        .msg .foto { margin-bottom: 8px; border-radius: 8px; height: 120px; background: url('../img/t-hero-s.jpg') 60% 30% / 260% no-repeat; }
+        .msg small { display: block; font-size: 11.5px; color: rgba(255,255,255,0.5); margin-top: 4px; text-align: right; }
+        .msg b.pr { color: var(--y); }
+
+        /* ITV */
+        .itv .wrap { display: grid; gap: 34px; align-items: center; }
+        .calc { background: var(--white); border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 16px; box-shadow: 0 30px 60px -40px rgba(14,27,44,0.4); }
+        .calc label { display: grid; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+        .calc input { min-height: 52px; border: 1.5px solid var(--line); border-radius: 8px; padding: 0 14px; font-size: 17px; font-weight: 600; background: var(--bg); width: 100%; text-transform: none; letter-spacing: 0; color: var(--ink); }
+        .calc input:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+        .resultado { border-radius: 12px; background: var(--bg); padding: 18px; display: grid; gap: 6px; }
+        .resultado small { font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+        .resultado b { font-family: var(--head); font-weight: 800; font-size: clamp(24px, 5vw, 32px); line-height: 1.1; letter-spacing: -0.02em; }
+        .resultado span { color: var(--soft); font-size: 15px; }
+        .resultado.pronto { background: #FFF4D1; }
+        .barra-itv { height: 8px; border-radius: 99px; background: #E4E7EC; overflow: hidden; margin-top: 6px; }
+        .barra-itv i { display: block; height: 100%; width: 0; background: var(--blue); border-radius: 99px; transition: width .8s var(--ease); }
+        .resultado.pronto .barra-itv i { background: var(--y-d); }
+        .calc .btn { width: 100%; }
+        .calc .letra { font-size: 13px; color: var(--soft); line-height: 1.5; }
+        .reglas { list-style: none; display: grid; gap: 0; margin-top: 22px; border-top: 1px solid var(--line); }
+        .reglas li { display: flex; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+        .reglas li b { font-family: var(--head); }
+        .reglas li span { color: var(--soft); text-align: right; }
+
+        /* Presupuesto */
+        .presu { background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .presu .wrap { display: grid; gap: 34px; }
+        .form { display: grid; gap: 16px; background: var(--bg); border: 1px solid var(--line); border-radius: 18px; padding: 24px; }
+        .form label, .form .lbl { display: grid; gap: 7px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--soft); }
+        .form input, .form select, .form textarea { min-height: 50px; border: 1.5px solid var(--line); border-radius: 8px; background: #fff; padding: 0 14px; font-size: 16px; font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--ink); width: 100%; }
+        .form textarea { min-height: 96px; padding: 12px 14px; resize: vertical; line-height: 1.45; }
+        .form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--blue); outline-offset: 1px; }
+        .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .checks { display: flex; flex-wrap: wrap; gap: 8px; }
+        .checks label { display: block; text-transform: none; letter-spacing: 0; font-size: 14.5px; font-weight: 600; color: var(--ink); }
+        .checks input { position: absolute; opacity: 0; width: 1px; height: 1px; min-height: 0; }
+        .checks span { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+        .checks input:checked + span { background: var(--navy); border-color: var(--navy); color: #fff; }
+        .checks input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
+        .sw { display: flex !important; align-items: center; gap: 12px; text-transform: none !important; letter-spacing: 0 !important; font-size: 15px !important; color: var(--ink) !important; cursor: pointer; }
+        .sw input { width: 22px; height: 22px; min-height: 0; accent-color: var(--navy); flex-shrink: 0; }
+        .form .btn { width: 100%; }
+        .form small { font-size: 13.5px; color: var(--soft); text-align: center; }
+        .err { color: #B3261E; font-size: 14px; font-weight: 600; display: none; }
+        .err.on { display: block; }
+        .extras { list-style: none; display: grid; gap: 14px; margin-top: 24px; }
+        .extras li { display: grid; grid-template-columns: 42px 1fr; gap: 14px; align-items: start; }
+        .extras .ico { width: 42px; height: 42px; border-radius: 10px; background: var(--bg); border: 1px solid var(--line); display: grid; place-items: center; color: var(--blue); }
+        .extras svg { width: 20px; height: 20px; }
+        .extras b { display: block; font-family: var(--head); font-size: 16.5px; }
+        .extras span { color: var(--soft); font-size: 14.5px; }
+
+        /* Opiniones */
+        .opis { display: grid; gap: 14px; }
+        .opi { background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+        .opi .st { color: var(--y-d); letter-spacing: 3px; }
+        .opi p { font-size: 17px; line-height: 1.5; margin: 12px 0 16px; }
+        .opi span { font-size: 13.5px; color: var(--soft); }
+        .aviso { font-size: 13.5px; color: var(--soft); margin-top: 18px; }
+
+        .faq { border-top: 1px solid var(--line); }
+        .faq details { border-bottom: 1px solid var(--line); }
+        .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 0; font-family: var(--head); font-weight: 700; font-size: 17px; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-size: 26px; line-height: 1; color: var(--blue); transition: transform .3s var(--ease); flex-shrink: 0; }
+        .faq details[open] summary::after { transform: rotate(45deg); }
+        .faq details p { color: var(--soft); padding: 0 0 20px; max-width: 46em; }
+
+        .donde { background: var(--white); border-top: 1px solid var(--line); }
+        .donde .wrap { display: grid; gap: 30px; }
+        .horas { width: 100%; border-collapse: collapse; margin-top: 8px; }
+        .horas td { padding: 13px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+        .horas td:last-child { text-align: right; font-weight: 600; }
+        .horas tr.hoy td { color: var(--blue); font-weight: 700; }
+        .mapa { border-radius: 14px; min-height: 300px; background: repeating-linear-gradient(0deg, transparent 0 46px, #E1E5EB 46px 47px), repeating-linear-gradient(90deg, transparent 0 62px, #E1E5EB 62px 63px), #F2F4F7; position: relative; display: flex; align-items: flex-end; padding: 16px; overflow: hidden; border: 1px solid var(--line); }
+        .mapa::before { content: ""; position: absolute; left: -10%; right: -10%; top: 48%; height: 26px; background: #fff; transform: rotate(-6deg); box-shadow: 0 0 0 1px #E1E5EB; }
+        .mapa::after { content: "Polígono Industrial Norte"; position: absolute; left: 18px; top: 18px; font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #9AA3B2; }
+        .pin { position: absolute; left: 52%; top: 46%; z-index: 2; width: 34px; height: 34px; margin: -34px 0 0 -17px; background: var(--navy); border-radius: 50% 50% 50% 0; transform: rotate(-45deg); box-shadow: 0 10px 20px -6px rgba(0,0,0,0.35); }
+        .pin::after { content: ""; position: absolute; inset: 10px; border-radius: 50%; background: var(--y); }
+        .mapa .tarjeta { position: relative; z-index: 3; background: #fff; border-radius: 10px; padding: 14px 16px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 12px; box-shadow: 0 14px 30px -14px rgba(0,0,0,0.3); }
+        .mapa .tarjeta b { display: block; font-size: 15.5px; }
+        .mapa .tarjeta span { font-size: 13.5px; color: var(--soft); }
+        .mapa .tarjeta .btn { min-height: 42px; padding: 0 16px; font-size: 14px; flex-shrink: 0; }
+
+        footer { background: var(--navy); color: rgba(255,255,255,0.7); padding: 44px 0 36px; font-size: 14.5px; }
+        footer .wrap { display: grid; gap: 14px; }
+        footer .logo { color: #fff; }
+        footer .logo small { color: rgba(255,255,255,0.55); }
+        footer a.aw { color: var(--y); font-weight: 700; }
+
+        .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: grid; grid-template-columns: 1fr 1.6fr; gap: 10px; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(255,255,255,0.95); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); }
+        .barra .btn { min-height: 50px; padding: 0 12px; }
+
+        @media (min-width: 760px) {
+            body { padding-bottom: 0; }
+            .barra { display: none; }
+            .nav { display: flex; }
+            section { padding: 112px 0; }
+            .hero .wrap { padding-bottom: 60px; }
+            .datos { max-width: 680px; }
+            .servs { grid-template-columns: repeat(3, 1fr); }
+            .como .wrap { grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; }
+            .pasos { grid-template-columns: 1fr 1fr; }
+            .itv .wrap { grid-template-columns: 1fr 1fr; gap: 64px; }
+            .presu .wrap { grid-template-columns: 0.9fr 1.1fr; gap: 64px; align-items: start; }
+            .opis { grid-template-columns: repeat(3, 1fr); }
+            .faq-wrap { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; }
+            .donde .wrap { grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } html { scroll-behavior: auto; } }
+    </style>
+</head>
+<body data-demo="taller mecánico">
+
+<div class="demo-bar">
+    <a class="back" href="../../#trabajos"><img src="../../logo-aw.png" alt=""><span><b>Diseño de ejemplo</b><i> · negocio ficticio · AutoWeb Studio</i></span></a>
+    <a class="want" data-pedir target="_blank" rel="noopener">Quiero una así</a>
+</div>
+
+<header class="top">
+    <div class="wrap">
+        <a href="#" class="logo"><i></i><span>Talleres Arnal<small>Mecánica · Electricidad · Neumáticos</small></span></a>
+        <nav class="nav" aria-label="Secciones"><a href="#servicios">Servicios y precios</a><a href="#como">Cómo trabajamos</a><a href="#itv">ITV</a><a href="#donde">Horario</a></nav>
+        <a class="btn btn-y" href="#presupuesto">Pedir cita</a>
+    </div>
+</header>
+
+<main>
+<section class="hero">
+    <img class="bg" src="../img/t-hero.jpg" srcset="../img/t-hero-s.jpg 800w, ../img/t-hero.jpg 1600w" sizes="100vw" alt="Mecánico revisando los bajos de un coche subido al elevador" width="1600" height="900" fetchpriority="high">
+    <div class="wrap">
+        <span class="estado" id="estado"><i></i><span>Hoy: 8:30–13:30 y 15:30–19:30</span></span>
+        <h1>Precio cerrado <em>antes de tocar</em> tu coche.</h1>
+        <p>Te mandamos el presupuesto por WhatsApp, con fotos de lo que hay que cambiar. Solo reparamos lo que tú apruebas.</p>
+        <div class="cta">
+            <a class="btn btn-y" href="#presupuesto">Pedir presupuesto</a>
+            <a class="btn btn-white" href="#" data-tel>Llamar al taller</a>
+        </div>
+        <div class="datos">
+            <div><b>24 h</b>para tu presupuesto</div>
+            <div><b>Por escrito</b>garantía en cada reparación</div>
+            <div><b>Gratis</b>coche de sustitución</div>
+        </div>
+    </div>
+</section>
+
+<div class="marcas">
+    <div class="wrap"><span>Todas las marcas</span><span>Gasolina, diésel, híbridos y eléctricos</span><span>Recambio original o equivalente</span><span>Mantienes la garantía del fabricante</span></div>
+</div>
+
+<section id="servicios">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Servicios y precios</span><h2>Lo que cuesta, <em>dicho antes.</em></h2><p>Precios con mano de obra e IVA incluidos. Marca los que necesites y los añadimos a tu presupuesto.</p></div>
+        <div class="servs">
+            <article class="serv dest rv"><div class="t"><h3>Revisión completa con aceite</h3><div class="precio"><small>Desde</small><b>89 €</b></div></div><p>Según el plan de tu fabricante, con sello en el libro de mantenimiento.</p><ul><li>Aceite y filtro de aceite</li><li>Filtros de aire y habitáculo</li><li>Revisión de 30 puntos</li></ul><button type="button" aria-pressed="false" data-s="Revisión con cambio de aceite">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Pastillas de freno</h3><div class="precio"><small>Desde</small><b>79 €</b></div></div><p>Por eje, con revisión de discos y líquido de frenos.</p><button type="button" aria-pressed="false" data-s="Pastillas de freno">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Neumáticos</h3><div class="precio"><small>Montaje</small><b>12 €</b></div></div><p>Por rueda, con equilibrado y válvula. Te buscamos la marca que encaje con tu presupuesto.</p><button type="button" aria-pressed="false" data-s="Neumáticos">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Diagnosis electrónica</h3><div class="precio"><small>Precio</small><b>39 €</b></div></div><p>¿Testigo encendido en el cuadro? Leemos la avería y te explicamos qué es.</p><button type="button" aria-pressed="false" data-s="Diagnosis electrónica">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Aire acondicionado</h3><div class="precio"><small>Carga desde</small><b>59 €</b></div></div><p>Control de fugas, carga de gas y limpieza del circuito.</p><button type="button" aria-pressed="false" data-s="Carga de aire acondicionado">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Pre-ITV</h3><div class="precio"><small>Precio</small><b>25 €</b></div></div><p>Revisamos lo que mira la ITV para que no te la tiren. Gratis si reparas con nosotros.</p><button type="button" aria-pressed="false" data-s="Pre-ITV">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Batería</h3><div class="precio"><small>Desde</small><b>95 €</b></div></div><p>Prueba de carga gratis. Si hay que cambiarla, montaje y reciclaje incluidos.</p><button type="button" aria-pressed="false" data-s="Batería">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Kit de distribución</h3><div class="precio"><small>Precio</small><b>Cerrado</b></div></div><p>Depende mucho del motor: te damos el precio exacto con tu matrícula.</p><button type="button" aria-pressed="false" data-s="Kit de distribución">Añadir a mi presupuesto</button></article>
+            <article class="serv rv"><div class="t"><h3>Embrague</h3><div class="precio"><small>Precio</small><b>Cerrado</b></div></div><p>Kit completo con volante si hace falta. Precio por escrito antes de empezar.</p><button type="button" aria-pressed="false" data-s="Embrague">Añadir a mi presupuesto</button></article>
+        </div>
+        <p class="nota">Precios de ejemplo para un turismo de gama media. El precio final depende del modelo y te lo damos cerrado antes de empezar.</p>
+    </div>
+</section>
+
+<section class="como" id="como">
+    <div class="wrap">
+        <div>
+            <div class="head rv"><span class="kicker">Cómo trabajamos</span><h2>Sin sustos <em>en la factura.</em></h2><p>Lo que más miedo da del taller es no saber qué te van a cobrar. Por eso lo hacemos así:</p></div>
+            <ol class="pasos">
+                <li class="rv"><b>Diagnóstico</b><span>Revisamos el coche y te decimos qué tiene, con palabras normales.</span></li>
+                <li class="rv"><b>Presupuesto con fotos</b><span>Te llega por WhatsApp: cada pieza, su foto y su precio.</span></li>
+                <li class="rv"><b>Tú decides</b><span>Apruebas lo que quieras. Lo que no apruebas, no se toca.</span></li>
+                <li class="rv"><b>Entrega y garantía</b><span>Factura detallada, garantía por escrito y las piezas viejas, si las quieres.</span></li>
+            </ol>
+        </div>
+        <div class="chat rv" aria-label="Ejemplo de presupuesto por WhatsApp">
+            <div class="cab"><i></i><div><b>Talleres Arnal</b><span>en línea</span></div></div>
+            <div class="msg"><div class="foto" role="img" aria-label="Foto de los bajos del coche"></div>Hola Marta, las pastillas delanteras están al 15 % y el disco tiene escalón. Te paso precio:<small>10:42</small></div>
+            <div class="msg">Pastillas + discos delanteros: <b class="pr">186 €</b> con todo incluido. Lo tendrías hoy a las 18:00.<small>10:43</small></div>
+            <div class="msg yo">Perfecto, adelante 👍<small>10:51</small></div>
+        </div>
+    </div>
+</section>
+
+<section class="itv" id="itv">
+    <div class="wrap">
+        <div class="rv">
+            <span class="kicker">Calculadora de ITV</span>
+            <h2>¿Cuándo te toca <em>la ITV?</em></h2>
+            <p style="color:var(--soft);margin-top:14px">Pon la fecha de primera matriculación (viene en el permiso de circulación) y te decimos cuándo vence.</p>
+            <ul class="reglas">
+                <li><b>Menos de 4 años</b><span>No pasa ITV</span></li>
+                <li><b>De 4 a 10 años</b><span>Cada 2 años</span></li>
+                <li><b>Más de 10 años</b><span>Cada año</span></li>
+            </ul>
+        </div>
+        <div class="calc rv">
+            <label>Fecha de primera matriculación<input type="date" id="i-fecha"></label>
+            <div class="resultado" id="i-res"><small>Tu próxima ITV</small><b id="i-cuando">Elige una fecha</b><span id="i-falta">Turismo de uso particular.</span><div class="barra-itv"><i id="i-bar"></i></div></div>
+            <a class="btn btn-navy" href="#" id="i-aviso">Avisadme un mes antes</a>
+            <p class="letra">Cálculo orientativo para turismos de uso particular, contando desde la fecha de matriculación. Si pasaste la última inspección fuera de plazo, la fecha puede cambiar.</p>
+        </div>
+    </div>
+</section>
+
+<section class="presu" id="presupuesto">
+    <div class="wrap">
+        <div class="rv">
+            <span class="kicker">Presupuesto y cita</span>
+            <h2>Cuéntanos qué le pasa <em>a tu coche.</em></h2>
+            <p style="color:var(--soft);margin-top:14px">Rellénalo en un minuto. Te contestamos con el precio y el primer hueco libre.</p>
+            <ul class="extras">
+                <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 17h14M6 17V9l3-4h6l3 4v8M8 13h2M14 13h2M6 17v2M18 17v2"/></svg></span><div><b>Coche de sustitución</b><span>Gratis en reparaciones de más de un día.</span></div></li>
+                <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9H3zM9 20v-6h6v6"/></svg></span><div><b>Recogida a domicilio</b><span>Vamos a por tu coche y te lo devolvemos en un radio de 10 km.</span></div></li>
+                <li><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg></span><div><b>Pago como prefieras</b><span>Tarjeta, Bizum o efectivo, al recoger el coche.</span></div></li>
+            </ul>
+        </div>
+        <form class="form rv" id="form" novalidate>
+            <div class="dos">
+                <label>Nombre<input type="text" id="f-nombre" placeholder="Tu nombre" autocomplete="given-name" required></label>
+                <label>Coche<input type="text" id="f-coche" placeholder="Marca y modelo" required></label>
+            </div>
+            <div class="dos">
+                <label>Año<input type="number" id="f-anio" inputmode="numeric" placeholder="2017" min="1980" max="2027"></label>
+                <label>Kilómetros<input type="number" id="f-km" inputmode="numeric" placeholder="120000" min="0"></label>
+            </div>
+            <div class="lbl">¿Qué necesitas?
+                <div class="checks" id="checks">
+                    <label><input type="checkbox" value="Revisión con cambio de aceite"><span>Revisión</span></label>
+                    <label><input type="checkbox" value="Pastillas de freno"><span>Frenos</span></label>
+                    <label><input type="checkbox" value="Neumáticos"><span>Neumáticos</span></label>
+                    <label><input type="checkbox" value="Diagnosis electrónica"><span>Testigo encendido</span></label>
+                    <label><input type="checkbox" value="Carga de aire acondicionado"><span>Aire acondicionado</span></label>
+                    <label><input type="checkbox" value="Pre-ITV"><span>Pre-ITV</span></label>
+                    <label><input type="checkbox" value="Batería"><span>Batería</span></label>
+                    <label><input type="checkbox" value="Kit de distribución"><span>Distribución</span></label>
+                    <label><input type="checkbox" value="Embrague"><span>Embrague</span></label>
+                </div>
+            </div>
+            <label>Cuéntanos más (opcional)<textarea id="f-txt" placeholder="Por ejemplo: hace un ruido al frenar desde hace una semana"></textarea></label>
+            <div class="dos">
+                <label>Día preferido<input type="date" id="f-dia"></label>
+                <label>Franja<select id="f-franja"><option>Por la mañana</option><option>Por la tarde</option><option>Me da igual</option></select></label>
+            </div>
+            <label class="sw"><input type="checkbox" id="f-recogida"> Quiero que recojáis el coche en casa</label>
+            <p class="err" id="f-err">Pon tu nombre y el modelo del coche para poder darte precio.</p>
+            <button class="btn btn-y" type="submit">Enviar y recibir presupuesto</button>
+            <small>Sin compromiso. No tocamos nada sin tu aprobación.</small>
+        </form>
+    </div>
+</section>
+
+<section>
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Opiniones</span><h2>Lo que dicen <em>los clientes.</em></h2></div>
+        <div class="opis">
+            <div class="opi rv"><div class="st">★★★★★</div><p>«Me mandaron la foto de la pieza rota y el precio antes de tocar nada. Pagué exactamente eso.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi rv"><div class="st">★★★★★</div><p>«Calculé la ITV en la web, me avisaron un mes antes e hice la pre-ITV con ellos. A la primera.»</p><span>Opinión de ejemplo</span></div>
+            <div class="opi rv"><div class="st">★★★★★</div><p>«Me recogieron el coche en casa y me dejaron uno de sustitución. Ni me enteré.»</p><span>Opinión de ejemplo</span></div>
+        </div>
+        <p class="aviso">En tu web irían las opiniones reales de tus clientes, enlazadas con tu ficha de Google.</p>
+    </div>
+</section>
+
+<section style="padding-top:0">
+    <div class="wrap faq-wrap">
+        <div class="head rv"><span class="kicker">Preguntas frecuentes</span><h2>Dudas <em>de siempre.</em></h2></div>
+        <div class="faq rv">
+            <details><summary>¿Pierdo la garantía del fabricante si reviso aquí?</summary><p>No. La normativa europea permite hacer las revisiones en un taller independiente sin perder la garantía, siempre que se sigan las indicaciones del fabricante y se usen piezas de calidad equivalente. Te sellamos el libro de mantenimiento.</p></details>
+            <details><summary>¿Me dais el presupuesto por escrito?</summary><p>Sí, siempre. Tienes derecho a un presupuesto por escrito antes de la reparación, y no hacemos nada que no hayas aprobado.</p></details>
+            <details><summary>¿Qué garantía tienen las reparaciones?</summary><p>Cada reparación lleva garantía por escrito, como mínimo de 3 meses o 2.000 kilómetros, como marca la ley.</p></details>
+            <details><summary>¿Cuánto tarda una revisión?</summary><p>Una revisión normal, unas dos horas. Si nos dejas el coche a primera hora, lo tienes a mediodía.</p></details>
+            <details><summary>¿Trabajáis con híbridos y eléctricos?</summary><p>Sí. Tenemos personal formado y el equipo de diagnosis necesario para mantenimiento de híbridos y eléctricos.</p></details>
+        </div>
+    </div>
+</section>
+
+<section class="donde" id="donde">
+    <div class="wrap">
+        <div class="rv">
+            <span class="kicker">Horario</span>
+            <h2>Cuándo <em>estamos.</em></h2>
+            <table class="horas" id="horas">
+                <tr data-d="1"><td>Lunes</td><td>8:30–13:30 · 15:30–19:30</td></tr>
+                <tr data-d="2"><td>Martes</td><td>8:30–13:30 · 15:30–19:30</td></tr>
+                <tr data-d="3"><td>Miércoles</td><td>8:30–13:30 · 15:30–19:30</td></tr>
+                <tr data-d="4"><td>Jueves</td><td>8:30–13:30 · 15:30–19:30</td></tr>
+                <tr data-d="5"><td>Viernes</td><td>8:30–13:30 · 15:30–19:30</td></tr>
+                <tr data-d="6"><td>Sábado</td><td>9:00–13:00</td></tr>
+                <tr data-d="0"><td>Domingo</td><td>Cerrado</td></tr>
+            </table>
+        </div>
+        <div class="mapa rv">
+            <div class="pin"></div>
+            <div class="tarjeta"><div><b>Calle del Motor, 15</b><span>Aparcamiento para clientes</span></div><a class="btn btn-navy" href="#" data-mapa>Cómo llegar</a></div>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer>
+    <div class="wrap">
+        <span class="logo"><i></i><span>Talleres Arnal<small>Mecánica · Electricidad · Neumáticos</small></span></span>
+        <span>Calle del Motor, 15 · 900 000 000 · taller@talleresarnal.es</span>
+        <span>Talleres Arnal no existe: es un diseño de ejemplo de <a class="aw" href="../../">AutoWeb Studio</a>. Foto creada con IA para este ejemplo.</span>
+    </div>
+</footer>
+
+<div class="barra">
+    <a class="btn btn-line" href="#" data-tel>Llamar</a>
+    <a class="btn btn-y" href="#presupuesto">Pedir presupuesto</a>
+</div>
+
+<script src="../demo.js"></script>
+<script>
+(function () {
+    var n = new Date(), d = n.getDay(), ahora = n.getHours() + n.getMinutes() / 60;
+    var iso = function (x) { return x.getFullYear() + '-' + ('0' + (x.getMonth() + 1)).slice(-2) + '-' + ('0' + x.getDate()).slice(-2); };
+
+    // Abierto o cerrado ahora
+    var L = [[8.5, 13.5], [15.5, 19.5]], H = { 0: [], 1: L, 2: L, 3: L, 4: L, 5: L, 6: [[9, 13]] };
+    var hh = function (x) { var h = Math.floor(x), m = Math.round((x - h) * 60); return h + ':' + (m < 10 ? '0' : '') + m; };
+    var el = document.getElementById('estado'), txt = el.querySelector('span'), tr = H[d];
+    var ab = tr.filter(function (t) { return ahora >= t[0] && ahora < t[1]; })[0], luego = tr.filter(function (t) { return ahora < t[0]; })[0];
+    if (ab) txt.textContent = 'Abierto ahora · hasta las ' + hh(ab[1]);
+    else { el.classList.add('cerrado'); txt.textContent = luego ? 'Cerrado ahora · abrimos a las ' + hh(luego[0]) : (tr.length ? 'Cerrado por hoy' : 'Hoy cerrado · el lunes abrimos a las 8:30'); }
+    var fila = document.querySelector('#horas tr[data-d="' + d + '"]');
+    if (fila) fila.classList.add('hoy');
+
+    // Botones de servicio: añadir al presupuesto
+    document.querySelectorAll('.serv button').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var on = b.getAttribute('aria-pressed') !== 'true';
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+            b.textContent = on ? 'Añadido ✓' : 'Añadir a mi presupuesto';
+            var c = document.querySelector('#checks input[value="' + b.dataset.s + '"]');
+            if (c) c.checked = on;
+        });
+    });
+    document.querySelectorAll('#checks input').forEach(function (c) {
+        c.addEventListener('change', function () {
+            var b = document.querySelector('.serv button[data-s="' + c.value + '"]');
+            if (b) { b.setAttribute('aria-pressed', c.checked ? 'true' : 'false'); b.textContent = c.checked ? 'Añadido ✓' : 'Añadir a mi presupuesto'; }
+        });
+    });
+
+    // Calculadora de ITV (turismo de uso particular)
+    var fi = document.getElementById('i-fecha'), cuando = document.getElementById('i-cuando'), falta = document.getElementById('i-falta'), bar = document.getElementById('i-bar'), res = document.getElementById('i-res'), aviso = document.getElementById('i-aviso');
+    var hoy = new Date(n); hoy.setHours(12, 0, 0, 0);
+    var m7 = new Date(hoy); m7.setFullYear(m7.getFullYear() - 7);
+    fi.max = iso(hoy); fi.value = iso(m7);
+    var proxima = null;
+    function suma(base, a) { var x = new Date(base); x.setFullYear(x.getFullYear() + a); return x; }
+    function itv() {
+        if (!fi.value) { proxima = null; cuando.textContent = 'Elige una fecha'; return; }
+        var m = new Date(fi.value + 'T12:00:00'), anterior = m, a = 4, x = suma(m, 4);
+        while (x < hoy) { anterior = x; a += a < 10 ? 2 : 1; x = suma(m, a); }
+        proxima = x;
+        var dias = Math.round((x - hoy) / 86400000), meses = Math.floor(dias / 30.44);
+        cuando.textContent = 'Antes del ' + x.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+        falta.textContent = dias === 0 ? 'Vence hoy.' : dias < 31 ? 'Te quedan ' + dias + (dias === 1 ? ' día.' : ' días.') : 'Te quedan unos ' + meses + (meses === 1 ? ' mes.' : ' meses.') + (a === 4 && anterior === m ? ' Será su primera ITV.' : '');
+        res.classList.toggle('pronto', dias <= 60);
+        var total = (x - anterior) || 1;
+        bar.style.width = Math.min(100, Math.max(4, ((hoy - anterior) / total) * 100)) + '%';
+    }
+    fi.addEventListener('change', itv); fi.addEventListener('input', itv);
+    itv();
+    aviso.addEventListener('click', function (e) {
+        e.preventDefault();
+        var f = proxima ? proxima.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : 'pronto';
+        window.demoAbrir('En tu web, el aviso de ITV te trae al cliente de vuelta', 'Te llega este mensaje y lo apuntas para avisarle un mes antes. Un cliente que vuelve solo:', 'Hola, mi ITV vence el ' + f + '. ¿Me avisáis un mes antes para hacer la pre-ITV con vosotros?');
+    });
+
+    // Presupuesto por WhatsApp
+    var fd = document.getElementById('f-dia'), man = new Date(hoy); man.setDate(man.getDate() + 1);
+    fd.min = iso(hoy); fd.value = iso(man);
+    document.getElementById('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nom = document.getElementById('f-nombre').value.trim(), coche = document.getElementById('f-coche').value.trim(), err = document.getElementById('f-err');
+        if (!nom || !coche) { err.classList.add('on'); (nom ? document.getElementById('f-coche') : document.getElementById('f-nombre')).focus(); return; }
+        err.classList.remove('on');
+        var anio = document.getElementById('f-anio').value, km = document.getElementById('f-km').value;
+        var serv = [].map.call(document.querySelectorAll('#checks input:checked'), function (c) { return c.value.toLowerCase(); });
+        var txt = document.getElementById('f-txt').value.trim();
+        var cuandoTxt = fd.value ? new Date(fd.value + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long' }) : 'cuando tengáis hueco';
+        var msg = 'Hola, soy ' + nom + '. Tengo un ' + coche + (anio ? ' de ' + anio : '') + (km ? ' con ' + (+km).toLocaleString('es-ES') + ' km' : '') + '.'
+            + (serv.length ? ' Necesito: ' + serv.join(', ') + '.' : '')
+            + (txt ? ' ' + txt + (/[.!?]$/.test(txt) ? '' : '.') : '')
+            + ' Me vendría bien el ' + cuandoTxt + ', ' + document.getElementById('f-franja').value.toLowerCase() + '.'
+            + (document.getElementById('f-recogida').checked ? ' Me gustaría que recogierais el coche en casa.' : '')
+            + ' ¿Me pasáis presupuesto?';
+        window.demoAbrir('En tu web, el presupuesto te llega por WhatsApp', 'El cliente rellena el formulario y a ti te llega este mensaje con todo lo que necesitas para darle precio:', msg);
+    });
+})();
+</script>
+</body>
+</html>
