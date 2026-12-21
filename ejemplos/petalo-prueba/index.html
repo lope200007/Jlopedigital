@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Pétalo Eterno · Ramos de limpiapipas que no se marchitan</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="description" content="Regala un ramo hecho a mano con limpiapipas: no se marchita, no necesita agua y lleva su nombre en la tarjeta. Diséñalo y pídelo desde aquí, sin compromiso.">
+    <meta name="theme-color" content="#FBF4F1">
+    <meta property="og:title" content="Regala flores que nunca se marchitan">
+    <meta property="og:description" content="Ramos de limpiapipas hechos a mano, con su nombre en la tarjeta. Diséñalo y pídelo desde aquí.">
+    <meta property="og:image" content="https://petaloeterno.vercel.app/img/compartir.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Pétalo Eterno: regala flores de limpiapipas que nunca se marchitan">
+    <meta property="og:url" content="https://petaloeterno.vercel.app/">
+    <meta property="og:site_name" content="Pétalo Eterno">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Florist","name":"Pétalo Eterno","description":"Ramos de flores de limpiapipas hechos a mano que no se marchitan, con el nombre en la tarjeta.","url":"https://petaloeterno.vercel.app/","logo":"https://petaloeterno.vercel.app/img/logo-480.jpg","image":["https://petaloeterno.vercel.app/img/compartir.jpg","https://petaloeterno.vercel.app/img/rojo.jpg"],"email":"petaloeterno026@gmail.com","founder":{"@type":"Person","name":"Raissa"}}</script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-64.png" sizes="64x64" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+    <style>
+        :root { --bg: #FBF4F1; --paper: #FFFFFF; --ink: #3A2229; --soft: #7A5F66; --line: #EEDCE0; --rose: #E0708F; --rose-d: #C4506E; --blush: #F9E3EA; --sage: #5E8A4E; --serif: 'Fraunces', Georgia, serif; --sans: 'DM Sans', system-ui, sans-serif; --hand: 'Caveat', cursive; --ease: cubic-bezier(0.22, 1, 0.36, 1); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+        body { background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent; overflow-x: hidden; padding-bottom: 84px; }
+        body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .5; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .35 0 0 0 0 .4 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+        a { color: inherit; text-decoration: none; }
+        button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; }
+        img, svg { display: block; max-width: 100%; }
+        .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+        h1, h2, h3 { font-family: var(--serif); font-weight: 500; line-height: 1.04; letter-spacing: -0.02em; text-wrap: balance; }
+        h2 { font-size: clamp(36px, 7vw, 60px); }
+        em { font-style: italic; color: var(--rose); font-weight: 400; }
+        .kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rose-d); margin-bottom: 16px; }
+        .kicker::before { content: ""; width: 24px; height: 1.5px; background: currentColor; }
+        :focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 8px; }
+
+        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 28px; border-radius: 999px; font-weight: 700; font-size: 16px; border: 1.5px solid transparent; transition: background-color .25s ease, color .25s ease, transform .15s ease, box-shadow .25s ease; }
+        .btn:active { transform: scale(0.97); }
+        .btn-rose { background: var(--rose); color: #fff; box-shadow: 0 16px 32px -16px rgba(196,80,110,.75), inset 0 1px 0 rgba(255,255,255,.25); }
+        .btn-line { border-color: rgba(58,34,41,.8); }
+        .btn svg { width: 20px; height: 20px; }
+        @media (hover: hover) { .btn-rose:hover { background: var(--rose-d); } .btn-line:hover { background: var(--ink); color: var(--bg); } }
+        .rv { opacity: 0; transform: translateY(26px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+        .rv.in { opacity: 1; transform: none; }
+        .foto { position: relative; overflow: hidden; background: #EADAD5; }
+        .foto img { width: 100%; height: 100%; object-fit: cover; }
+        .zoom { cursor: zoom-in; }
+
+        .cinta { background: var(--ink); color: #FBE9EE; font-size: 13.5px; text-align: center; padding: 9px 16px; }
+        .cinta b { color: #F7B9CB; font-weight: 600; }
+
+        /* Cabecera */
+        .top { position: sticky; top: 0; z-index: 40; background: rgba(251,244,241,.86); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+        .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+        .logo { display: flex; align-items: center; gap: 10px; }
+        .logo i { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: grid; place-items: center; }
+        .logo i svg { width: 22px; height: 22px; }
+        .logo b { font-family: var(--serif); font-weight: 500; font-size: 22px; letter-spacing: -0.01em; line-height: 1; display: block; }
+        .logo small { display: block; font-size: 10.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--soft); margin-top: 3px; }
+        .nav { display: none; gap: 30px; font-size: 15px; font-weight: 500; color: var(--soft); }
+        .nav a { position: relative; transition: color .2s ease; }
+        .nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 1.5px; background: var(--rose); transform: scaleX(0); transition: transform .35s var(--ease); }
+        @media (hover: hover) { .nav a:hover { color: var(--ink); } .nav a:hover::after { transform: scaleX(1); } }
+        .top .btn { min-height: 42px; padding: 0 18px; font-size: 14.5px; }
+
+        /* Portada */
+        .hero { position: relative; overflow: hidden; padding: 36px 0 70px; }
+        .hero::before { content: ""; position: absolute; width: 900px; height: 900px; right: -320px; top: -220px; border-radius: 50%; background: radial-gradient(circle, #F8D3DF 0%, rgba(248,211,223,.45) 38%, transparent 68%); pointer-events: none; }
+        .hero::after { content: ""; position: absolute; width: 600px; height: 600px; left: -300px; bottom: -200px; border-radius: 50%; background: radial-gradient(circle, rgba(221,201,243,.55) 0%, transparent 65%); pointer-events: none; }
+        .hero .wrap { position: relative; z-index: 2; display: grid; gap: 40px; }
+        .pill { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; font-weight: 600; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 6px 15px 6px 6px; margin-bottom: 20px; box-shadow: 0 10px 24px -18px rgba(58,34,41,.4); }
+        .pill b { background: var(--blush); color: var(--rose-d); border-radius: 999px; padding: 3px 10px; font-size: 12.5px; }
+        .hero h1 { font-size: clamp(52px, 13vw, 104px); letter-spacing: -0.04em; line-height: .98; }
+        .subraya { position: relative; display: inline-block; }
+        .subraya svg { position: absolute; left: -4%; width: 108%; bottom: -.12em; height: .28em; overflow: visible; }
+        .subraya path { stroke-dasharray: 400; stroke-dashoffset: 400; animation: traza 1.4s var(--ease) .6s forwards; }
+        @keyframes traza { to { stroke-dashoffset: 0; } }
+        .hero p.lead { font-size: clamp(17px, 2.4vw, 20px); color: var(--soft); max-width: 30em; margin: 22px 0 28px; }
+        .hero .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+        .ventajas { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 24px; margin-top: 28px; font-size: 15px; font-weight: 600; }
+        .ventajas li { display: flex; align-items: center; gap: 8px; }
+        .ventajas svg { width: 20px; height: 20px; color: var(--sage); }
+
+        .marco { position: relative; max-width: 520px; width: 100%; margin: 0 auto; padding: 0 8px 40px; }
+        .arco { border-radius: 260px 260px 30px 30px; aspect-ratio: 4 / 4.6; box-shadow: 0 50px 80px -50px rgba(90,40,55,.6); border: 8px solid #fff; }
+        .arco img { object-position: 50% 42%; animation: acerca 16s ease-out forwards; }
+        @keyframes acerca { from { transform: scale(1.1); } to { transform: scale(1); } }
+        .polaroid { position: absolute; right: -6px; bottom: 0; width: 42%; background: #fff; padding: 8px 8px 30px; border-radius: 6px; transform: translateZ(var(--z, 0px)) rotate(6deg); box-shadow: 0 30px 50px -26px rgba(58,34,41,.55); animation: flota 6s ease-in-out infinite; }
+        .polaroid .foto { aspect-ratio: 1; border-radius: 3px; }
+        .polaroid span { position: absolute; left: 0; right: 0; bottom: 5px; text-align: center; font-family: var(--hand); font-size: 20px; color: var(--soft); }
+        @keyframes flota { 0%, 100% { transform: translateZ(var(--z, 0px)) rotate(6deg) translateY(0); } 50% { transform: translateZ(var(--z, 0px)) rotate(5deg) translateY(-8px); } }
+        .sello { position: absolute; left: -4px; top: 6%; z-index: 5; width: 104px; height: 104px; animation: gira 24s linear infinite; }
+        .sello-c { position: absolute; left: -4px; top: 6%; z-index: 6; width: 104px; height: 104px; display: grid; place-items: center; pointer-events: none; }
+        .sello-c span { width: 52px; height: 52px; border-radius: 50%; background: var(--ink); color: #F7B9CB; display: grid; place-items: center; font-size: 20px; }
+        @keyframes gira { from { transform: translateZ(var(--z, 0px)) rotate(0deg); } to { transform: translateZ(var(--z, 0px)) rotate(360deg); } }
+        .real { position: absolute; left: 6%; bottom: 52px; z-index: 6; background: #fff; border-radius: 16px; padding: 10px 14px; display: flex; gap: 10px; align-items: center; font-size: 13.5px; line-height: 1.3; box-shadow: 0 18px 36px -20px rgba(58,34,41,.5); }
+        .real i { width: 10px; height: 10px; border-radius: 50%; background: #5FB27F; flex-shrink: 0; box-shadow: 0 0 0 5px rgba(95,178,127,.18); }
+        .real b { display: block; font-weight: 700; }
+        .real span { color: var(--soft); }
+        .nota { display: none; position: absolute; z-index: 6; font-family: var(--hand); font-size: 25px; line-height: 1; color: var(--rose-d); white-space: nowrap; }
+        .nota svg { position: absolute; width: 70px; height: 50px; overflow: visible; }
+        .petalo { position: absolute; top: 0; width: 13px; height: 18px; border-radius: 60% 60% 60% 0; background: #F5A3BB; opacity: 0; animation: cae linear infinite; z-index: 1; pointer-events: none; }
+        @keyframes cae { 0% { transform: translate(0, -30px) rotate(0); opacity: 0; } 12% { opacity: .8; } 100% { transform: translate(70px, 640px) rotate(320deg); opacity: 0; } }
+
+        section { padding: 80px 0; position: relative; }
+        .head { max-width: 660px; margin-bottom: 40px; }
+        .head p { color: var(--soft); margin-top: 16px; font-size: 17.5px; }
+        .center { text-align: center; margin-left: auto; margin-right: auto; }
+        .center .kicker::after { content: ""; width: 24px; height: 1.5px; background: currentColor; }
+
+        .franja { background: var(--ink); color: #FBE9EE; padding: 20px 0; overflow: hidden; white-space: nowrap; }
+        .franja div { display: inline-flex; gap: 36px; animation: corre 36s linear infinite; font-family: var(--serif); font-style: italic; font-size: 23px; }
+        .franja span::after { content: "✿"; margin-left: 36px; color: #F5A3BB; font-style: normal; }
+        @keyframes corre { to { transform: translateX(-50%); } }
+
+        /* Catálogo */
+        .cat { background: var(--paper); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+        .ramos { display: grid; gap: 22px; }
+        .card { border: 1px solid var(--line); border-radius: 28px; overflow: hidden; background: var(--bg); display: grid; grid-template-rows: auto 1fr; box-shadow: 0 24px 50px -40px rgba(58,34,41,.5); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+        @media (hover: hover) { .card:hover { transform: translateY(-6px); box-shadow: 0 34px 60px -40px rgba(58,34,41,.6); } }
+        .card .foto { aspect-ratio: 1 / 1.02; }
+        .card .foto img { transition: transform 1.2s var(--ease), opacity .6s ease; }
+        .card .foto .b { position: absolute; inset: 0; opacity: 0; }
+        @media (hover: hover) { .card:hover .foto img { transform: scale(1.05); } .card:hover .foto .b { opacity: 1; } }
+        .card .dib { aspect-ratio: 1 / 1.02; background: radial-gradient(85% 70% at 50% 42%, #fff, #F8DCE5); padding: 14px 40px 0; }
+        .card .dib svg { width: 100%; height: 100%; }
+        .card .tag { position: absolute; left: 16px; top: 16px; z-index: 2; font-size: 12.5px; font-weight: 700; background: #fff; border-radius: 999px; padding: 5px 12px; color: var(--rose-d); box-shadow: 0 6px 16px -10px rgba(0,0,0,.3); }
+        .card .tag.ok { color: #2F6B45; }
+        .card .tag.ok::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #5FB27F; margin-right: 6px; vertical-align: 1px; }
+        .card .in { padding: 24px; display: grid; gap: 12px; align-content: start; }
+        .card h3 { font-size: 28px; }
+        .card p { color: var(--soft); font-size: 15.5px; }
+        .lleva { display: flex; flex-wrap: wrap; gap: 6px; }
+        .lleva span { font-size: 12.5px; font-weight: 600; color: var(--soft); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 3px 10px; }
+        .tams { display: flex; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px; margin-top: 4px; }
+        .tams button { flex: 1; white-space: nowrap; min-height: 40px; border-radius: 999px; font-weight: 600; font-size: 14px; color: var(--soft); transition: background-color .25s ease, color .25s ease; }
+        .tams button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+        .card .btn { width: 100%; margin-top: 4px; align-self: end; }
+
+        .card .foto .real-t { position: absolute; right: 14px; bottom: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(28,14,18,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 999px; padding: 6px 11px; }
+        .card .foto .real-t svg { width: 14px; height: 14px; }
+        .card .acc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px; }
+        .card .acc .btn { margin: 0; min-height: 50px; padding: 0 10px; font-size: 15px; white-space: nowrap; }
+        .gancho { margin-top: 28px; background: var(--ink); color: #FBE9EE; border-radius: 26px; padding: 24px; display: grid; gap: 16px; align-items: center; box-shadow: 0 30px 60px -40px rgba(58,34,41,.8); }
+        .gancho p { font-family: var(--serif); font-size: 23px; line-height: 1.25; }
+        .gancho b { color: #F5A3BB; font-weight: 500; font-style: italic; }
+        .reales { display: flex; gap: 10px; flex-wrap: wrap; }
+        .reales button { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 5px 16px 5px 5px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14.5px; transition: border-color .2s ease, background-color .2s ease, color .2s ease; }
+        .reales button img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+        .reales button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: #fff; }
+        .vista .desde { position: absolute; right: 16px; top: 14px; pointer-events: none; z-index: 2; width: 98px; background: #fff; padding: 5px 5px 34px; border-radius: 6px; transform: rotate(5deg); box-shadow: 0 16px 30px -16px rgba(58,34,41,.55); display: none; }
+        .vista .desde.on { display: block; animation: abre .4s var(--ease); }
+        .vista .desde img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+        .vista .desde span { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-family: var(--hand); font-size: 15px; line-height: .95; color: var(--soft); }
+
+        .versus { display: grid; gap: 14px; align-items: stretch; max-width: 920px; margin: 0 auto; position: relative; }
+        .vcol { border-radius: 28px; padding: 28px 24px; position: relative; }
+        .vcol h3 { font-size: 25px; margin-bottom: 16px; }
+        .vcol ul { list-style: none; display: grid; }
+        .vcol li { display: grid; grid-template-columns: 92px 1fr; gap: 12px; padding: 13px 0; border-top: 1px solid; font-size: 16px; }
+        .vcol li span { font-size: 12.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding-top: 2px; }
+        .nat { background: #F3ECE9; color: #8C7A7E; }
+        .nat h3 { color: #8C7A7E; }
+        .nat li { border-color: #E2D6D3; }
+        .lim { background: var(--ink); color: #FBE9EE; box-shadow: 0 40px 70px -40px rgba(58,34,41,.8); }
+        .lim li { border-color: rgba(251,233,238,.14); font-weight: 500; }
+        .lim li span { color: #F5A3BB; }
+        .sello-v { position: absolute; right: 18px; top: -14px; background: var(--rose); color: #fff; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 6px 13px; box-shadow: 0 10px 20px -10px rgba(196,80,110,.8); }
+        .vs { display: none; }
+
+        /* De cerca */
+        .cerca { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+        .cerca figure { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 1; box-shadow: 0 24px 40px -34px rgba(58,34,41,.6); }
+        .cerca figure img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+        @media (hover: hover) { .cerca figure:hover img { transform: scale(1.07); } }
+        .cerca figcaption { position: absolute; left: 10px; right: 10px; bottom: 10px; background: rgba(255,255,255,.94); border-radius: 14px; padding: 10px 12px; font-size: 13.5px; line-height: 1.3; color: var(--soft); }
+        .cerca figcaption b { display: block; font-family: var(--serif); font-weight: 500; font-size: 17px; color: var(--ink); }
+        .cerca .grande { grid-column: span 2; aspect-ratio: 1.6; }
+        @media (max-width: 759px) { .cerca figure:not(.grande) figcaption { font-size: 0; padding: 7px 11px; left: 8px; right: auto; bottom: 8px; } .cerca figure:not(.grande) figcaption b { font-size: 15px; } }
+
+        /* Por qué */
+        .porque { display: grid; gap: 14px; }
+        .razon { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 26px; display: grid; grid-template-columns: 54px 1fr; gap: 18px; align-items: start; box-shadow: 0 20px 40px -34px rgba(58,34,41,.45); }
+        .razon i { width: 54px; height: 54px; border-radius: 17px; background: var(--blush); color: var(--rose-d); display: grid; place-items: center; }
+        .razon i svg { width: 26px; height: 26px; }
+        .razon h3 { font-size: 24px; margin-bottom: 6px; }
+        .razon p { color: var(--soft); font-size: 15.5px; }
+
+        /* Proceso */
+        .proceso { display: grid; gap: 16px; counter-reset: p; }
+        .paso-p { counter-increment: p; background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 22px; display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+        .paso-p .ilu { width: 96px; height: 96px; border-radius: 22px; background: radial-gradient(circle at 50% 40%, #fff, var(--blush)); display: grid; place-items: center; position: relative; }
+        .paso-p .ilu.f { overflow: visible; background: none; }
+        .paso-p .ilu.f .foto { width: 100%; height: 100%; border-radius: 22px; }
+        .paso-p .ilu::after { content: counter(p); position: absolute; left: -8px; top: -8px; width: 28px; height: 28px; border-radius: 50%; background: var(--ink); color: #fff; font-family: var(--serif); font-style: italic; font-size: 15px; display: grid; place-items: center; z-index: 2; }
+        .paso-p .ilu svg { width: 82px; height: 82px; }
+        .paso-p h3 { font-size: 23px; margin-bottom: 4px; }
+        .paso-p p { color: var(--soft); font-size: 15.5px; }
+
+        /* Diseñador */
+        .disena { background: linear-gradient(180deg, transparent, rgba(249,227,234,.55) 30%, rgba(249,227,234,.55) 70%, transparent); }
+        .lab { display: grid; gap: 26px; align-items: start; }
+        .vista { position: relative; background: radial-gradient(70% 60% at 50% 45%, #fff, #F8DCE5); border-radius: 32px; border: 1px solid var(--line); padding: 30px 34px 16px; box-shadow: 0 30px 60px -44px rgba(58,34,41,.55); }
+        .vista svg { width: 100%; max-width: 360px; margin: 0 auto; }
+        .vista { padding: 12px 12px 14px; }
+        .lab > * { min-width: 0; }
+        .barra { transition: transform .3s var(--ease); } .barra.fuera { transform: translateY(110%); }
+        .prueba { background: var(--ink); color: #fff; font-size: 14px; font-weight: 600; padding: 9px 16px; text-align: center; }
+        @media (max-width: 759px) { .vista .desde { width: 74px; padding: 4px 4px 28px; right: 12px; top: 12px; } .vista .desde span { font-size: 12.5px; } }
+        .escenario { position: relative; border-radius: 22px; overflow: hidden; background: #EFE3DF url(img/r3-fondo.jpg) center top/cover; }
+        #preview { height: clamp(400px, 112vw, 560px); }
+        #preview canvas { display: block; width: 100%; height: 100%; outline: none; -webkit-user-select: none; user-select: none; }
+        #preview svg { height: 100%; }
+        .v-bot { position: absolute; left: 12px; top: 12px; display: flex; gap: 8px; }
+        .v-bot button { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; background: rgba(255,255,255,.9); box-shadow: 0 6px 16px -8px rgba(58,34,41,.5); }
+        .v-bot svg { width: 20px; height: 20px; }
+        .v-bot button:disabled { opacity: .45; }
+        .v-bot button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+        .v-pista { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: rgba(58,34,41,.82); color: #fff; font-size: 13.5px; line-height: 1.35; padding: 8px 14px; border-radius: 999px; text-align: center; transition: opacity .4s ease; pointer-events: none; }
+        .v-pista.off { opacity: 0; }
+        .mesa-f { padding: 14px 4px 4px; }
+        .mf-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-height: 44px; margin-bottom: 8px; }
+        .mf-cab b { font-size: 15.5px; }
+        .mf-acc { display: flex; gap: 8px; } .mf-acc[hidden], .mf-col[hidden], .mf-sor[hidden], .bandeja[hidden] { display: none; }
+        .mf-acc button, .mf-sor { min-height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-weight: 600; font-size: 14px; }
+        .mf-acc .fuerte { background: var(--ink); border-color: var(--ink); color: #fff; }
+        .bandeja { display: grid; grid-template-columns: repeat(7, minmax(68px, 1fr)); gap: 6px; overflow-x: auto; margin: 0 -4px 12px; padding: 4px; scrollbar-width: none; }
+        .bandeja::-webkit-scrollbar { display: none; }
+        .bandeja button { display: grid; justify-items: center; gap: 2px; padding: 4px 2px 8px; border-radius: 16px; background: #fff; border: 1.5px solid var(--line); font-size: 12.5px; font-weight: 600; transition: transform .18s var(--ease), border-color .2s ease; }
+        .bandeja button:active { transform: scale(.94); }
+        .bandeja canvas { width: 62px; height: 62px; }
+        .mf-col { display: grid; grid-template-columns: 50px 1fr; align-items: center; gap: 6px; margin-top: 8px; font-size: 13.5px; font-weight: 600; }
+        .chicas { gap: 6px; } .chicas .sw { width: 34px; height: 34px; position: relative; } .chicas .sw::after { content: ""; position: absolute; inset: -8px -6px; }
+        .lista-f { list-style: none; display: grid; gap: 8px; }
+        .lista-f li { display: flex; align-items: center; gap: 12px; padding: 5px 6px 5px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: #fff; font-size: 15px; }
+        .lista-f i { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1.5px var(--line); border: 4px solid; }
+        .lista-f span { flex: 1; min-width: 0; line-height: 1.25; }
+        .lista-f button { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--blush); font-size: 20px; line-height: 1; }
+        .lista-f b { min-width: 16px; text-align: center; }
+        .lista-f .vacio { justify-content: center; padding: 14px; color: var(--soft); border-style: dashed; border-radius: 20px; text-align: center; }
+        .vista .chip { position: absolute; left: 18px; top: 18px; z-index: 2; font-size: 13px; font-weight: 700; background: #fff; border-radius: 999px; padding: 6px 12px; box-shadow: 0 6px 16px -10px rgba(0,0,0,.25); }
+        .vista .chip i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #5FB27F; margin-right: 6px; vertical-align: 1px; animation: late 1.6s ease-in-out infinite; }
+        @keyframes late { 50% { opacity: .3; } }
+        .vista small { display: block; text-align: center; font-size: 13px; color: var(--soft); margin-top: 6px; }
+        .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 24px; display: grid; gap: 22px; box-shadow: 0 30px 60px -48px rgba(58,34,41,.5); }
+        .grupo > b { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; margin-bottom: 10px; }
+        .grupo > b span { font-weight: 500; color: var(--soft); }
+        .opts { display: flex; flex-wrap: wrap; gap: 9px; }
+        .sw { width: 44px; height: 44px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px var(--line); transition: box-shadow .2s ease, transform .2s ease; }
+        .sw[aria-pressed="true"] { box-shadow: 0 0 0 2.5px var(--ink); transform: scale(1.06); }
+        .ch { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1.5px solid var(--line); background: #fff; font-weight: 600; font-size: 14.5px; transition: background-color .2s ease, color .2s ease, border-color .2s ease; }
+        .ch[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+        .campo { width: 100%; min-height: 50px; border: 1.5px solid var(--line); border-radius: 14px; padding: 0 16px; font: inherit; font-size: 16px; color: var(--ink); background: #fff; }
+        .campo:focus { outline: 2px solid var(--rose); outline-offset: 1px; }
+        .resumen { background: var(--bg); border: 1px dashed #E0BFC8; border-radius: 16px; padding: 14px 16px; font-size: 15px; color: var(--soft); }
+        .resumen b { color: var(--ink); }
+        .nota-c { text-align: center; font-size: 13.5px; color: var(--soft); margin-top: -10px; }
+        .nota-c::before { content: "✓ "; color: var(--sage); font-weight: 700; }
+
+        .ocas { display: flex; flex-wrap: wrap; gap: 10px; }
+        .ocas { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+        .ocas a { display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 12px 18px; border-radius: 20px; background: #fff; border: 1px solid var(--line); font-weight: 600; transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease; }
+        .ocas a span { font-size: 24px; }
+        .ocas a b { display: block; font-weight: 700; line-height: 1.2; }
+        .ocas a small { display: block; font-size: 13.5px; font-weight: 500; color: var(--soft); line-height: 1.3; }
+        @media (hover: hover) { .ocas a:hover { border-color: var(--rose); transform: translateY(-2px); box-shadow: 0 12px 24px -18px rgba(196,80,110,.6); } }
+
+        .pasos { display: grid; gap: 22px; counter-reset: q; }
+        .paso { counter-increment: q; display: grid; grid-template-columns: 60px 1fr; gap: 16px; padding-top: 22px; border-top: 1px solid var(--line); }
+        .paso::before { content: counter(q); font-family: var(--serif); font-style: italic; font-size: 50px; line-height: .9; color: var(--rose); }
+        .paso h3 { font-size: 23px; margin-bottom: 4px; }
+        .paso p { color: var(--soft); font-size: 15.5px; }
+
+        .faq details { border-top: 1px solid var(--line); }
+        .faq details:last-child { border-bottom: 1px solid var(--line); }
+        .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 16px; align-items: center; padding: 22px 0; font-family: var(--serif); font-size: 21px; line-height: 1.25; }
+        .faq summary::-webkit-details-marker { display: none; }
+        .faq summary::after { content: "+"; font-family: var(--sans); font-size: 26px; color: var(--rose); transition: transform .3s var(--ease); flex-shrink: 0; }
+        .faq details[open] summary::after { transform: rotate(45deg); }
+        .faq details p { color: var(--soft); padding: 0 0 22px; max-width: 46em; }
+
+        .cierre { background: var(--ink); color: #FBE9EE; text-align: center; overflow: hidden; }
+        .cierre::before { content: ""; position: absolute; width: 700px; height: 700px; left: 50%; top: -300px; margin-left: -350px; border-radius: 50%; background: radial-gradient(circle, rgba(245,163,187,.22), transparent 65%); }
+        .cierre .wrap { position: relative; }
+        .cierre h2 em { color: #F5A3BB; }
+        .cierre p { color: rgba(251,233,238,.75); max-width: 30em; margin: 16px auto 30px; }
+        .cierre .redonda { width: 190px; height: 190px; border-radius: 50%; margin: 0 auto 30px; border: 6px solid rgba(255,255,255,.12); box-shadow: 0 30px 50px -20px rgba(0,0,0,.5); }
+        footer { padding: 34px 0 30px; font-size: 14.5px; color: var(--soft); text-align: center; }
+        footer b { font-family: var(--serif); font-weight: 500; color: var(--ink); font-size: 18px; display: block; margin-bottom: 4px; }
+
+        .barra { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); background: rgba(251,244,241,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr; gap: 10px; }
+        .barra .btn { min-height: 52px; }
+        .pd-ok .btn { width: 100%; max-width: 360px; }
+        .aviso { position: fixed; left: 50%; bottom: 96px; z-index: 95; transform: translate(-50%, 20px); background: var(--ink); color: #fff; border-radius: 14px; padding: 12px 18px; font-size: 14.5px; opacity: 0; pointer-events: none; transition: opacity .3s ease, transform .3s var(--ease); width: max-content; max-width: calc(100% - 32px); text-align: center; }
+        .aviso.on { opacity: 1; transform: translate(-50%, 0); }
+
+        /* Visor de fotos */
+        .visor { position: fixed; inset: 0; z-index: 90; background: rgba(28,14,18,.92); display: none; align-items: center; justify-content: center; padding: 20px; }
+        .visor.on { display: flex; }
+        .visor img { max-width: 100%; max-height: 86vh; border-radius: 18px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8); animation: abre .35s var(--ease); }
+        @keyframes abre { from { transform: scale(.94); opacity: 0; } }
+        .visor button { position: absolute; top: 16px; right: 16px; width: 48px; height: 48px; border-radius: 50%; background: rgba(255,255,255,.14); color: #fff; font-size: 26px; line-height: 1; }
+
+        @media (min-width: 760px) {
+            body { padding-bottom: 0; }
+            .barra { display: none; }
+            .nav { display: flex; }
+            .hero { padding: 60px 0 90px; }
+            .hero .wrap { grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; }
+            .porque { grid-template-columns: repeat(2, 1fr); gap: 18px; }
+            .gancho { grid-template-columns: 1fr auto; padding: 26px 30px; }
+            .versus { grid-template-columns: 1fr auto 1.08fr; gap: 0; align-items: center; }
+            .nat { border-radius: 28px 0 0 28px; padding-right: 40px; }
+            .lim { padding: 36px 32px; }
+            .vs { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 -28px; z-index: 2; border-radius: 50%; background: #fff; border: 1px solid var(--line); font-family: var(--serif); font-style: italic; font-size: 20px; color: var(--rose-d); box-shadow: 0 10px 24px -14px rgba(58,34,41,.5); }
+            .cerca { grid-template-columns: repeat(4, 1fr); gap: 16px; }
+            .cerca .grande { grid-column: span 2; grid-row: span 2; aspect-ratio: auto; }
+            .proceso { grid-template-columns: repeat(2, 1fr); }
+            .lab { grid-template-columns: 1.05fr .95fr; gap: 40px; }
+            .vista { position: sticky; top: 96px; }
+            .pasos { grid-template-columns: repeat(3, 1fr); gap: 36px; }
+            .paso { grid-template-columns: 1fr; }
+            section { padding: 112px 0; }
+            .aviso { bottom: 30px; }
+        }
+        @media (min-width: 900px) { .ramos { grid-template-columns: repeat(3, 1fr); gap: 24px; } }
+        @media (min-width: 1080px) {
+
+            .porque { grid-template-columns: repeat(4, 1fr); }
+            .razon { grid-template-columns: 1fr; }
+            .proceso { grid-template-columns: repeat(4, 1fr); }
+            .paso-p { grid-template-columns: 1fr; text-align: center; }
+            .paso-p .ilu { width: 100%; height: 150px; }
+            .paso-p .ilu svg { width: 120px; height: 120px; }
+            .nota { display: block; }
+        }
+        @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .rv { opacity: 1; transform: none; } .subraya path { stroke-dashoffset: 0; } html { scroll-behavior: auto; } }
+
+        /* Detalles pequeños */
+        .detalle { background: linear-gradient(180deg, #FFF6DF 0%, var(--bg) 100%); border-bottom: 1px solid var(--line); overflow: hidden; }
+        .det { display: grid; gap: 34px; align-items: center; }
+        .det-fotos { position: relative; width: 100%; max-width: 470px; margin: 0 auto; padding: 0 8px 72px; }
+        .det-fotos .polaroid { width: 33%; }
+        .det-fotos .principal { aspect-ratio: 4 / 4.6; border-radius: 30px; border: 8px solid #fff; box-shadow: 0 50px 80px -50px rgba(110,70,20,.55); }
+        .det-fotos .principal img { object-position: 50% 60%; }
+        .det .real-t { position: absolute; left: 14px; top: 14px; z-index: 2; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #fff; background: rgba(28,14,18,.62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-radius: 999px; padding: 6px 11px; }
+        .det .real-t svg { width: 14px; height: 14px; }
+        .det-txt { display: grid; gap: 16px; }
+        .det-txt .kicker { margin-bottom: 0; }
+        .det-txt > p { color: var(--soft); font-size: 17.5px; }
+        .det-txt .det-nota { font-size: 15.5px; background: rgba(255,255,255,.75); border: 1px solid #F0E0BE; border-radius: 16px; padding: 14px 16px; }
+        .det-nota b { color: var(--ink); }
+        .det-acc { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+        .det-acc .btn { flex: 1 1 auto; }
+
+        /* Opiniones */
+        .op { display: grid; gap: 22px; align-items: start; }
+        .op-lista { display: grid; gap: 14px; }
+        .op-vacio { border: 1.5px dashed #E4C3CC; border-radius: 28px; padding: 38px 26px; text-align: center; background: rgba(255,255,255,.55); }
+        .op-vacio .estrellas { color: #EBD9DE; justify-content: center; }
+        .op-vacio p { font-family: var(--serif); font-size: 27px; line-height: 1.2; margin-top: 16px; }
+        .op-vacio small { display: block; color: var(--soft); margin-top: 12px; font-size: 15px; }
+        .estrellas { display: inline-flex; gap: 3px; color: #E9A23B; }
+        .estrellas svg { width: 20px; height: 20px; }
+        .op-card { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; box-shadow: 0 24px 50px -44px rgba(58,34,41,.5); }
+        .op-card p { margin-top: 10px; font-size: 16.5px; }
+        .op-card small { display: block; margin-top: 12px; color: var(--soft); font-size: 14px; }
+        .op-form { background: var(--paper); border: 1px solid var(--line); border-radius: 28px; padding: 24px; display: grid; gap: 18px; box-shadow: 0 30px 60px -48px rgba(58,34,41,.5); }
+        .op-form h3 { font-size: 27px; }
+        .op-form .lbl, .op-form label { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; }
+        .op-form .lbl { margin-bottom: 8px; }
+        .op-form label .campo { margin-top: 8px; }
+        .op-form label span { font-weight: 500; color: var(--soft); }
+        .pon-estrellas { display: flex; gap: 2px; margin-left: -6px; }
+        .pon-estrellas button { width: 46px; height: 46px; display: grid; place-items: center; color: #E8D6DB; transition: color .2s ease, transform .2s var(--ease); }
+        .pon-estrellas button.on { color: #E9A23B; }
+        .pon-estrellas button:active { transform: scale(.9); }
+        .pon-estrellas svg { width: 32px; height: 32px; }
+        textarea.campo { min-height: 116px; padding: 12px 16px; resize: vertical; line-height: 1.5; display: block; }
+        .op-nota { font-size: 13.5px; color: var(--soft); text-align: center; }
+        .op-nota::before { content: "✓ "; color: var(--sage); font-weight: 700; }
+
+        /* Instagram */
+        .ig { background: var(--paper); border: 1px solid var(--line); border-radius: 26px; padding: 24px; display: grid; gap: 16px; align-items: center; box-shadow: 0 24px 50px -42px rgba(58,34,41,.5); }
+        .ig-ico { width: 56px; height: 56px; border-radius: 18px; display: grid; place-items: center; color: #fff; background: linear-gradient(140deg, #F5A3BB, var(--rose-d)); }
+        .ig-ico svg { width: 28px; height: 28px; }
+        .ig b { display: block; font-family: var(--serif); font-weight: 500; font-size: 25px; line-height: 1.15; }
+        .ig p { color: var(--soft); font-size: 15.5px; margin-top: 4px; }
+        .ig p span { color: var(--ink); font-weight: 700; }
+        .cierre .kicker { color: #F5A3BB; margin-bottom: 18px; }
+        .cierre .kicker::after { content: ""; width: 24px; height: 1.5px; background: currentColor; }
+        footer a { color: var(--rose-d); font-weight: 600; }
+        @media (min-width: 760px) {
+            .det { grid-template-columns: 1fr 1fr; gap: 64px; }
+            .op { grid-template-columns: 1fr 1fr; gap: 36px; }
+            .op-lista { position: sticky; top: 96px; }
+            .ig { grid-template-columns: auto 1fr auto; gap: 22px; padding: 24px 30px; }
+        }
+
+        /* Ventana del pedido */
+        .pedido { position: fixed; inset: 0; z-index: 85; background: rgba(28,14,18,.55); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); display: flex; align-items: flex-end; justify-content: center; }
+        .pedido[hidden] { display: none; }
+        .pd-caja { position: relative; width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; overscroll-behavior: contain; background: var(--bg); border-radius: 28px 28px 0 0; padding: 28px 22px calc(22px + env(safe-area-inset-bottom)); box-shadow: 0 -20px 60px -20px rgba(28,14,18,.5); animation: sube .4s var(--ease); }
+        .pd-paso { display: grid; gap: 14px; }
+        .pd-paso[hidden] { display: none; }
+        .pd-paso .kicker { margin-bottom: 0; }
+        .pd-caja h3 { font-size: 32px; }
+        .pd-sub { color: var(--soft); font-size: 15.5px; margin-top: -6px; }
+        .pd-caja label { display: block; font-size: 13.5px; font-weight: 700; letter-spacing: .02em; }
+        .pd-caja label span { font-weight: 500; color: var(--soft); }
+        .pd-caja label .campo { margin-top: 7px; }
+        input[type="date"].campo { -webkit-appearance: none; appearance: none; line-height: 48px; }
+        .pd-priv { font-size: 13px; color: var(--soft); text-align: center; }
+        .pd-caja > .pd-cerrar { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid var(--line); font-size: 24px; line-height: 1; }
+        .pd-ok { text-align: center; justify-items: center; padding: 18px 0 6px; }
+        .pd-check { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--rose); color: #fff; font-size: 30px; }
+        .pd-ok p { color: var(--soft); max-width: 26em; }
+        .btn[disabled] { opacity: .6; cursor: wait; }
+        @keyframes sube { from { transform: translateY(40px); opacity: 0; } }
+        @media (min-width: 760px) { .pedido { align-items: center; padding: 20px; } .pd-caja { border-radius: 28px; padding: 34px 32px; } }
+
+        /* Profundidad 3D en las fotos reales: la misma idea que los móviles de AutoWeb Studio, con fotos */
+        .escena { perspective: 1500px; perspective-origin: 50% 38%; }
+        .escena-in { position: relative; transform-style: preserve-3d; will-change: transform; }
+        .escena .foto { isolation: isolate; }
+        .halo { position: absolute; border-radius: 50%; pointer-events: none; }
+        .petalos { position: absolute; inset: 0; z-index: 900; pointer-events: none; }
+        /* Portada: tres fotos, la principal delante y dos detrás giradas */
+        .trio { position: relative; height: 500px; max-width: 520px; width: 100%; margin: 0 auto; }
+        #esc-hero { position: absolute; inset: 0; transform: none; transform-style: flat; --rx: 6deg; --ry: -12deg; }
+        #esc-hero .slot { transform-style: flat; transform: perspective(1500px) rotateX(var(--rx)) rotateY(var(--ry)) var(--t); }
+        #esc-hero .halo { left: -10%; right: -10%; top: -12%; bottom: -4%; background: radial-gradient(closest-side, rgba(236,88,103,.30), rgba(245,163,187,.18) 55%, rgba(245,163,187,0)); }
+        .slot { position: absolute; transform-style: preserve-3d; }
+        /* Carrusel: delante (p0), derecha (p1), detrás (p2), izquierda (p3). El JS las va moviendo de puesto */
+        .giro { left: 50%; margin-left: -132px; top: 18px; }
+        .giro.p0 { --t: translate3d(0px, 0px, 60px) rotateY(0deg) scale(1); z-index: 4; }
+        .giro.p1 { --t: translate3d(172px, 48px, -150px) rotateY(-22deg) scale(.86); z-index: 3; }
+        .giro.p2 { --t: translate3d(0px, 30px, -330px) rotateY(0deg) scale(.74); z-index: 1; }
+        .giro.p3 { --t: translate3d(-172px, 48px, -150px) rotateY(22deg) scale(.86); z-index: 3; }
+        .giro.p4 { --t: translate3d(0px, 40px, -470px) rotateY(0deg) scale(.66); z-index: 0; opacity: 0; pointer-events: none; }
+        .giro .cuadro { cursor: pointer; }
+        .giro .cuadro.zoom { cursor: zoom-in; }
+        .velo { position: absolute; inset: 0; z-index: 1; background: #1E0E14; opacity: 0; pointer-events: none; }
+        .giro.p1 .velo, .giro.p3 .velo { opacity: .16; }
+        .giro.p2 .velo { opacity: .3; }
+        .cuadro { position: relative; display: block; width: 264px; aspect-ratio: 4 / 5.4; padding: 7px; border-radius: 30px; background: linear-gradient(150deg, #FFFFFF 0%, #FBF2F2 55%, #F0DEDE 100%); cursor: zoom-in; box-shadow: inset 0 1px 0 #fff, inset 3px 0 4px rgba(255,255,255,.7), inset -4px 0 7px rgba(120,70,80,.22), inset 0 -4px 7px rgba(120,70,80,.16), 0 2px 4px rgba(58,34,41,.06), 0 24px 40px -22px rgba(90,40,55,.45), 0 60px 90px -40px rgba(90,40,55,.6); }
+        .cuadro .pic { position: relative; width: 100%; height: 100%; border-radius: 23px; overflow: hidden; clip-path: inset(0 round 23px); background: #EADAD5; }
+        .cuadro .pic img { width: 100%; height: 100%; object-fit: cover; }
+        .cuadro .pic::after { content: ""; position: absolute; inset: 0; background: linear-gradient(125deg, rgba(255,255,255,.3) 0%, rgba(255,255,255,0) 36%), linear-gradient(0deg, rgba(40,16,24,.45) 0%, rgba(40,16,24,0) 32%); pointer-events: none; }
+        .giro .pic img { animation: kenburns 18s ease-in-out infinite alternate; }
+        @keyframes kenburns { from { transform: scale(1.04) translate(0, 0); } to { transform: scale(1.14) translate(-2%, -3%); } }
+        .cuadro-n { position: absolute; left: 0; right: 0; bottom: 20px; text-align: center; transform: translateZ(1px); font-family: var(--serif); font-style: italic; font-size: 20px; color: #fff; white-space: nowrap; text-shadow: 0 2px 12px rgba(0,0,0,.4); pointer-events: none; }
+        .s-sello { right: -8px; top: -18px; width: 104px; height: 104px; z-index: 1000; --t: translateZ(120px); }
+        .s-sello .sello, .s-sello .sello-c { left: 0; top: 0; }
+        .s-sello .sello { --z: 0px; filter: drop-shadow(0 14px 18px rgba(58,34,41,.25)); }
+        .s-sello .sello-c { transform: none; }
+        .s-chip { left: -6px; bottom: 92px; z-index: 1000; --t: translateZ(150px); }
+        .s-chip .real { position: relative; left: auto; bottom: auto; box-shadow: 0 2px 4px rgba(58,34,41,.06), 0 24px 40px -18px rgba(58,34,41,.45); }
+        @media (max-width: 520px) {
+            .trio { height: 400px; }
+            .cuadro { width: 192px; border-radius: 26px; }
+            .cuadro .pic { border-radius: 20px; clip-path: inset(0 round 20px); }
+            .giro { margin-left: -96px; top: 16px; }
+            .giro.p1 { --t: translate3d(100px, 34px, -150px) rotateY(-22deg) scale(.8); }
+            .giro.p2 { --t: translate3d(0px, 22px, -300px) rotateY(0deg) scale(.7); }
+            .giro.p3 { --t: translate3d(-100px, 34px, -150px) rotateY(22deg) scale(.8); }
+            .giro.p4 { --t: translate3d(0px, 30px, -430px) rotateY(0deg) scale(.62); }
+            .s-sello { right: 0; top: -24px; width: 84px; height: 84px; --t: translateZ(60px); }
+            .s-sello .sello, .s-sello .sello-c { width: 84px; height: 84px; }
+            .s-sello .sello-c span { width: 42px; height: 42px; font-size: 17px; }
+            .s-chip { left: 10px; bottom: 40px; --t: translateZ(80px); }
+            .cuadro-n { font-size: 17px; bottom: 15px; }
+        }
+        /* Girasol */
+        .det-fotos.escena { padding: 0; }
+        #esc-det { --pb: 72px; padding: 0 8px var(--pb); transform: rotateX(5deg) rotateY(10deg); }
+        #esc-det .halo { top: -14%; left: -14%; right: -14%; bottom: calc(var(--pb) - 14%); background: radial-gradient(closest-side, rgba(255,196,60,.38), rgba(255,214,120,.18) 55%, rgba(255,214,120,0)); transform: translateZ(-110px); }
+        .grosor { position: absolute; top: 0; left: 8px; right: 8px; bottom: var(--pb); background: linear-gradient(90deg, #D9C6C2, #EFE3E0 50%, #D9C6C2); transform: translateZ(-16px); pointer-events: none; }
+        .g-rect { border-radius: 30px; }
+        #esc-det .polaroid { --z: 70px; }
+        .det .real-t { left: 30px; top: 22px; transform: translateZ(60px); }
+        @media (min-width: 760px) { #esc-det .polaroid { --z: 120px; } .det .real-t { transform: translateZ(90px); } }
+        /* Tarjetas con fotos que se inclinan, brillo y foto que se mueve dentro del marco */
+        .p3d { will-change: transform; }
+        .card.p3d { transition: opacity 1s var(--ease), box-shadow .5s var(--ease); }
+        .cerca figure.p3d, .foto.p3d { transition: opacity 1s var(--ease); }
+        .p3d img, .card.p3d:hover .foto img, .cerca figure.p3d:hover img { transform: scale(1.12) translate(var(--px, 0px), var(--py, 0px)); transition: opacity .6s ease; }
+        /* Recorte que también respeta el iPhone: sin esto, al mover la foto se ve cuadrada encima del círculo o de las esquinas */
+        .card.p3d .foto { clip-path: inset(0 round 27px 27px 0 0); }
+        .recorte { position: absolute; inset: 0; overflow: hidden; }
+        .brillo { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(circle at var(--gx, 30%) var(--gy, 40%), rgba(255,255,255,.6), rgba(255,255,255,0) 58%); mix-blend-mode: soft-light; }
+        .cerca figcaption { z-index: 2; }
+
+        /* Acabado: degradados y profundidad, con los mismos colores */
+        section > .wrap { position: relative; z-index: 1; }
+        .btn-rose { background: linear-gradient(135deg, #EC93AB 0%, var(--rose) 48%, var(--rose-d) 100%); background-size: 150% 150%; background-position: 0% 0%; box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 1px 2px rgba(196,80,110,.25), 0 16px 30px -14px rgba(196,80,110,.75); transition: background-position .6s var(--ease), transform .2s var(--ease), box-shadow .3s ease, color .25s ease, opacity .2s ease; }
+        .btn-line { background: linear-gradient(180deg, rgba(255,255,255,.95), rgba(255,246,248,.75)); box-shadow: 0 1px 2px rgba(58,34,41,.05), 0 12px 22px -18px rgba(58,34,41,.45); }
+        .btn:active { transform: translateY(1px) scale(.98); }
+        .btn { position: relative; }
+        .btn::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 6px; }
+        @media (hover: hover) {
+            .btn-rose:hover { background: linear-gradient(135deg, #EC93AB 0%, var(--rose) 48%, var(--rose-d) 100%); background-size: 150% 150%; background-position: 100% 100%; transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 2px 4px rgba(196,80,110,.25), 0 24px 38px -14px rgba(196,80,110,.85); }
+            .btn-line:hover { transform: translateY(-2px); }
+        }
+        h1 em, h2 em { background: linear-gradient(100deg, #EA93AC 0%, var(--rose) 42%, var(--rose-d) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .08em; }
+        .cierre h2 em, .gancho b { background: linear-gradient(100deg, #FBD0DC 0%, #F5A3BB 50%, #E8809D 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+        .kicker::before { background: linear-gradient(90deg, transparent, currentColor); }
+        .center .kicker::after, .cierre .kicker::after { background: linear-gradient(90deg, currentColor, transparent); }
+        .top { background: linear-gradient(180deg, rgba(251,244,241,.95), rgba(251,244,241,.8)); border-bottom-color: transparent; box-shadow: 0 1px 0 rgba(224,112,143,.14), 0 12px 30px -26px rgba(58,34,41,.45); }
+        /* Zonas oscuras con degradado */
+        .franja { position: relative; background: linear-gradient(90deg, #2B171D 0%, var(--ink) 30%, #4C2B37 70%, #2B171D 100%); }
+        .franja::before, .franja::after { content: ""; position: absolute; top: 0; bottom: 0; width: 90px; z-index: 1; pointer-events: none; }
+        .franja::before { left: 0; background: linear-gradient(90deg, #2B171D, rgba(43,23,29,0)); }
+        .franja::after { right: 0; background: linear-gradient(270deg, #2B171D, rgba(43,23,29,0)); }
+        .gancho, .lim { background: radial-gradient(130% 150% at 0% 0%, #5E3545 0%, var(--ink) 48%, #2A161C 100%); }
+        .gancho { box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(58,34,41,.12), 0 40px 70px -40px rgba(58,34,41,.85); }
+        .lim { box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 2px 4px rgba(58,34,41,.12), 0 50px 80px -40px rgba(58,34,41,.85); }
+        .cierre { background: radial-gradient(90% 75% at 50% 0%, #5A3242 0%, var(--ink) 55%, #24131A 100%); }
+        .nat { background: linear-gradient(160deg, #F7F1EE, #EEE4E1); }
+        .sello-v, .pd-check { background: linear-gradient(135deg, #EC93AB, var(--rose-d)); }
+        /* Secciones claras: degradado y luces suaves de fondo */
+        .cat { background: linear-gradient(180deg, #FFFFFF 0%, #FFFCFB 55%, #FBF0F2 100%); border-top: 0; border-bottom: 0; overflow-x: clip; }
+        .cat::before { content: ""; position: absolute; width: 760px; height: 760px; left: -300px; top: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(248,211,223,.6), rgba(248,211,223,0) 66%); pointer-events: none; }
+        #cerca, #opiniones { overflow-x: clip; }
+        #cerca::before { content: ""; position: absolute; width: 720px; height: 720px; right: -300px; top: -80px; border-radius: 50%; background: radial-gradient(circle, rgba(221,201,243,.45), rgba(221,201,243,0) 66%); pointer-events: none; }
+        #opiniones::before { content: ""; position: absolute; width: 720px; height: 720px; right: -280px; top: 40px; border-radius: 50%; background: radial-gradient(circle, rgba(248,211,223,.55), rgba(248,211,223,0) 66%); pointer-events: none; }
+        footer { background: linear-gradient(180deg, rgba(249,227,234,0), rgba(249,227,234,.6)); }
+        /* Tarjetas: borde con degradado y sombra en capas */
+        .card { background: linear-gradient(180deg, #FFFCFC, #FBF1F3) padding-box, linear-gradient(165deg, #FFFFFF, #ECD3DA 55%, #E2C0CA) border-box; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(58,34,41,.05), 0 14px 26px -18px rgba(58,34,41,.28), 0 46px 76px -46px rgba(90,40,55,.55); }
+        .panel, .op-form, .ig, .paso-p, .op-card { background: linear-gradient(180deg, #FFFFFF, #FFF8F9) padding-box, linear-gradient(165deg, #FFFFFF, #ECD3DA 55%, #E2C0CA) border-box; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(58,34,41,.05), 0 14px 26px -20px rgba(58,34,41,.24), 0 44px 74px -50px rgba(90,40,55,.5); }
+        .vista { background: radial-gradient(70% 60% at 50% 45%, #FFFFFF, #F8DCE5) padding-box, linear-gradient(165deg, #FFFFFF, #E9C6D0) border-box; border: 1px solid transparent; box-shadow: inset 0 1px 0 #fff, 0 2px 4px rgba(58,34,41,.05), 0 44px 74px -46px rgba(90,40,55,.55); }
+        .ocas a { background: linear-gradient(135deg, #FFFFFF, #FDF3F6) padding-box, linear-gradient(165deg, #FFFFFF, #ECD3DA) border-box; border: 1px solid transparent; box-shadow: 0 1px 2px rgba(58,34,41,.04), 0 12px 22px -18px rgba(58,34,41,.3); }
+        @media (hover: hover) { .ocas a:hover { background: linear-gradient(135deg, #FFFFFF, #FBE6ED) padding-box, linear-gradient(165deg, #F5A3BB, var(--rose)) border-box; } }
+        .cerca figure { box-shadow: 0 1px 2px rgba(58,34,41,.06), 0 18px 30px -20px rgba(58,34,41,.38), 0 44px 64px -42px rgba(90,40,55,.55); }
+        .reales button { background: linear-gradient(180deg, #FFFFFF, #FFF6F8); box-shadow: 0 8px 16px -14px rgba(58,34,41,.4); }
+        .ch { background: linear-gradient(180deg, #FFFFFF, #FFF7F9); }
+        .ch[aria-pressed="true"], .reales button[aria-pressed="true"], .tams button[aria-pressed="true"] { background: linear-gradient(135deg, #563140, var(--ink)); }
+
+        /* Logo de la marca */
+        .logo-img { width: 46px; height: 46px; border-radius: 12px; display: block; box-shadow: 0 6px 14px -8px rgba(196,80,110,.55), 0 0 0 1px rgba(224,112,143,.15); }
+        .logo-grande { display: block; width: 220px; height: 220px; margin: 0 auto 38px; border-radius: 30px; box-shadow: 0 0 0 6px rgba(255,255,255,.08), 0 40px 70px -28px rgba(0,0,0,.7), 0 0 90px -20px rgba(245,163,187,.35); }
+        /* Nota de ella al final */
+        .nota-final { position: relative; max-width: 640px; margin: 0 auto 54px; padding-top: 18px; }
+        .nota-final::before { content: "\201C"; position: absolute; left: 50%; top: -46px; transform: translateX(-50%); font-family: var(--serif); font-size: 120px; line-height: 1; color: rgba(245,163,187,.32); }
+        .cierre .nota-final p { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(20px, 4.8vw, 25px); line-height: 1.55; color: #FBE9EE; max-width: none; margin: 0; letter-spacing: -0.005em; }
+        .nota-final figcaption { margin-top: 18px; font-family: var(--hand); font-size: 32px; line-height: 1; color: #F5A3BB; }
+        .nota-final::after { content: ""; display: block; width: 64px; height: 1.5px; margin: 40px auto 0; background: linear-gradient(90deg, transparent, rgba(245,163,187,.7), transparent); }
+        /* Frase estratégica */
+        .frase-band { padding: 10px 0 80px; }
+        .frase { max-width: 900px; margin: 0 auto; text-align: center; }
+        .frase-orla { display: flex; align-items: center; justify-content: center; gap: 16px; margin-bottom: 26px; }
+        .frase-orla i { width: 70px; height: 1.5px; background: linear-gradient(90deg, transparent, #E9A9BC); }
+        .frase-orla i:last-child { background: linear-gradient(90deg, #E9A9BC, transparent); }
+        .frase-orla svg { width: 30px; height: 30px; }
+        .frase p { font-family: var(--serif); font-weight: 500; font-size: clamp(30px, 6.4vw, 52px); line-height: 1.12; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+        .frase p em { background: linear-gradient(100deg, #EA93AC 0%, var(--rose) 42%, var(--rose-d) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: .06em; }
+        .frase figcaption { margin-top: 22px; font-family: var(--hand); font-size: clamp(28px, 5vw, 36px); line-height: 1.1; color: var(--rose-d); }
+        @media (min-width: 760px) { .frase-band { padding: 10px 0 112px; } }
+        .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+        .pie-mail { display: block; margin-top: 10px; }
+        #pd-fallo .pd-check { font-size: 26px; }
+        #pd-fallo .pd-priv b { color: var(--ink); word-break: break-all; }
+        .pd-priv a, .op-nota a { color: var(--rose-d); font-weight: 600; text-decoration: underline; text-underline-offset: 2px; }
+        /* Móvil: título y carrusel en la primera pantalla; el texto y los botones, justo debajo */
+        @media (max-width: 759px) {
+            .hero { padding-top: 22px; }
+            .hero .wrap { gap: 0; }
+            .hero-txt { display: contents; }
+            .hero .pill { order: 1; justify-self: start; margin-bottom: 14px; }
+            .hero h1 { order: 2; }
+            .hero #marco { order: 3; margin-top: 22px; }
+            .hero .s-sello { top: 6px; }
+            .hero .lead { order: 4; margin-top: 6px; }
+            .hero .cta { order: 5; }
+            .hero .ventajas { order: 6; }
+        }
+        .tams button { min-height: 44px; }
+    </style>
+</head>
+<body>
+
+<div class="cinta" id="cinta">Hechos a mano, uno a uno · <b>Con su nombre en la tarjeta</b> · Pídelo sin compromiso</div>
+<header class="top">
+    <div class="wrap">
+        <a href="#" class="logo" aria-label="Pétalo Eterno, inicio"><img class="logo-img" src="img/logo-128.jpg" alt="" width="46" height="46"><span><b>Pétalo Eterno</b><small>Flores de limpiapipas</small></span></a>
+        <nav class="nav" aria-label="Secciones"><a href="#ramos">Ramos</a><a href="#detalles">Detalles</a><a href="#cerca">De cerca</a><a href="#disena">Diseña el tuyo</a><a href="#preguntas">Preguntas</a></nav>
+        <a class="btn btn-rose" href="#" data-pedido="">Pedir</a>
+    </div>
+</header>
+
+<main>
+<section class="hero">
+    <div class="wrap">
+        <div class="hero-txt">
+            <span class="pill"><b>Hecho a mano</b> Pétalo a pétalo</span>
+            <h1>Regala flores que <span class="subraya"><em>nunca</em><svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3,14 C50,4 120,2 197,10" stroke="#E0708F" stroke-width="5" fill="none" stroke-linecap="round"/></svg></span> se marchitan.</h1>
+            <p class="lead">Lirios, girasoles, rosas, gerberas y tulipanes hechos a mano con limpiapipas de terciopelo. Tú eliges las flores, los colores y su nombre en la tarjeta. Quien lo reciba lo tendrá a la vista cada día, no una semana.</p>
+            <div class="cta">
+                <a class="btn btn-rose" href="#disena">Diseñar su ramo</a>
+                <a class="btn btn-line" href="#ramos">Ver ramos reales</a>
+            </div>
+            <ul class="ventajas">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hecho a mano, uno a uno</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Con su nombre en la tarjeta</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sin compromiso: primero te damos el precio</li>
+            </ul>
+        </div>
+        <div class="trio escena" id="marco">
+          <div class="escena-in" id="esc-hero">
+            <div class="halo" aria-hidden="true"></div>
+            <div class="slot giro p0" data-q="0"><div class="cuadro zoom" data-big="img/rojo.jpg"><div class="pic"><img src="img/rojo-700.jpg" srcset="img/rojo-700.jpg 700w, img/rojo.jpg 1300w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Rojo Pasión: lirios rojos con borde blanco, un tulipán rojo y capullos verdes" width="1300" height="1311" fetchpriority="high"><i class="velo"></i></div><span class="cuadro-n">Rojo Pasión</span></div></div>
+            <div class="slot giro p1" data-q="1"><div class="cuadro" data-big="img/rosa-1.jpg"><div class="pic"><img src="img/rosa-1-700.jpg" srcset="img/rosa-1-700.jpg 700w, img/rosa-1.jpg 1400w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Jardín Rosa: gerbera rosa, lirios rosas y blancos y margaritas" width="1400" height="1325" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Jardín Rosa</span></div></div>
+            <div class="slot giro p2" data-q="2"><div class="cuadro" data-big="img/sol.jpg"><div class="pic"><img src="img/sol-700.jpg" srcset="img/sol-700.jpg 700w, img/sol.jpg 1200w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Sol y Mariposas: girasol, lirio y tulipán naranjas en papel kraft con mariposas" width="1200" height="1600" loading="lazy" style="object-position:50% 30%"><i class="velo"></i></div><span class="cuadro-n">Sol y Mariposas</span></div></div>
+            <div class="slot giro p4" data-q="3"><div class="cuadro" data-big="img/cielo.jpg"><div class="pic"><img src="img/cielo.jpg" alt="Ramo Suspiro de Cielo: lirios azul cielo y azul marino con borde blanco, tulipanes y margaritas de limpiapipas" width="896" height="622" loading="lazy" style="object-position:48% 50%"><i class="velo"></i></div><span class="cuadro-n">Suspiro de Cielo</span></div></div>
+            <div class="slot giro p4" data-q="4"><div class="cuadro" data-big="img/encaje.jpg"><div class="pic"><img src="img/encaje-700.jpg" srcset="img/encaje-700.jpg 700w, img/encaje.jpg 1200w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Encaje Rosa: lirios rosas con el borde rizado y capullos" width="1200" height="1600" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Encaje Rosa</span></div></div>
+            <div class="slot giro p4" data-q="5"><div class="cuadro" data-big="img/girasol-1.jpg"><div class="pic"><img src="img/girasol-1-700.jpg" srcset="img/girasol-1-700.jpg 700w, img/girasol-1.jpg 1300w" sizes="(max-width: 520px) 192px, 264px" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Girasol</span></div></div>
+            <div class="slot giro p4" data-q="6"><div class="cuadro" data-big="img/lila.jpg"><div class="pic"><img src="img/lila.jpg" alt="Ramo Esencia Lila: lirios blancos y morados, gerberas lila y lavanda de limpiapipas" width="736" height="678" loading="lazy" style="object-position:45% 50%"><i class="velo"></i></div><span class="cuadro-n">Esencia Lila</span></div></div>
+            <div class="slot giro p4" data-q="7"><div class="cuadro" data-big="img/caja-rosa.jpg"><div class="pic"><img src="img/caja-rosa-700.jpg" srcset="img/caja-rosa-700.jpg 700w, img/caja-rosa.jpg 1200w" sizes="(max-width: 520px) 192px, 264px" alt="Caja Rosa: gerbera, rosa, tulipán, lirio y florecitas con perlas en una caja redonda" width="1200" height="1420" loading="lazy" style="object-position:50% 25%"><i class="velo"></i></div><span class="cuadro-n">Caja Rosa</span></div></div>
+            <div class="slot giro p3" data-q="8"><div class="cuadro" data-big="img/lavanda.jpg"><div class="pic"><img src="img/lavanda-700.jpg" srcset="img/lavanda-700.jpg 700w, img/lavanda.jpg 1100w" sizes="(max-width: 520px) 192px, 264px" alt="Ramo Lavanda: lirios morados y lavanda de limpiapipas" width="1100" height="1127" loading="lazy"><i class="velo"></i></div><span class="cuadro-n">Lavanda</span></div></div>
+            <div class="slot s-sello" aria-hidden="true"><svg class="sello" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="circ" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="58" fill="#fff" stroke="#EEDCE0"/><text font-family="DM Sans, sans-serif" font-size="11.5" font-weight="700" letter-spacing="3.2" fill="#3A2229"><textPath href="#circ">HECHO A MANO · PARA SIEMPRE · </textPath></text></svg><div class="sello-c"><span>✿</span></div></div>
+            <div class="slot s-chip"><div class="real"><i></i><div><b>Fotos reales</b><span>de nuestros ramos</span></div></div></div>
+            <div class="petalos" id="petalos" aria-hidden="true"></div>
+          </div>
+        </div>
+    </div>
+</section>
+
+<div class="franja" aria-hidden="true"><div><span>Cumpleaños</span><span>San Valentín</span><span>Aniversarios</span><span>Día de la Madre</span><span>Graduaciones</span><span>Bodas</span><span>Porque sí</span><span>Cumpleaños</span><span>San Valentín</span><span>Aniversarios</span><span>Día de la Madre</span><span>Graduaciones</span><span>Bodas</span><span>Porque sí</span></div></div>
+
+<section class="cat" id="ramos">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Ramos reales</span><h2>No son fotos de catálogo. <em>Son nuestros ramos.</em></h2><p>Cada uno está hecho a mano y fotografiado tal cual. Si te gusta uno, te hacemos uno así, en los colores que quieras.</p></div>
+        <div class="ramos" id="lista"></div>
+    </div>
+</section>
+
+<section class="detalle" id="detalles">
+    <div class="wrap det">
+        <div class="det-fotos escena rv">
+          <div class="escena-in" id="esc-det">
+            <div class="halo" aria-hidden="true"></div>
+            <div class="grosor g-rect" aria-hidden="true"></div>
+            <span class="real-t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Foto real</span>
+            <div class="foto principal zoom" data-big="img/girasol-1.jpg"><img src="img/girasol-1-700.jpg" srcset="img/girasol-1-700.jpg 700w, img/girasol-1.jpg 1300w" sizes="(min-width: 760px) 470px, 80vw" alt="Girasol y maceta hechos de limpiapipas" width="1300" height="1455" loading="lazy"></div>
+            <div class="polaroid zoom" data-big="img/girasol-2.jpg"><div class="foto"><img src="img/girasol-2.jpg" alt="El mismo girasol visto desde otro ángulo" loading="lazy"></div><span>desde otro lado</span></div>
+          </div>
+        </div>
+        <div class="det-txt rv">
+            <span class="kicker">Detalles pequeños</span>
+            <h2>Una sola flor <em>también dice mucho.</em></h2>
+            <p>Un girasol en su maceta, todo hecho de limpiapipas: la flor, las hojas y también la maceta. Para alegrarle el día a alguien sin esperar a ninguna fecha.</p>
+            <div class="lleva"><span>Girasol</span><span>Hojas</span><span>Maceta de limpiapipas</span></div>
+            <p class="det-nota">¿Buscas algo más sencillo que un ramo? También hacemos <b>flores sueltas</b> y <b>ramos pequeños</b>: elige «Pequeño» en cualquier ramo o en el diseñador.</p>
+            <div class="det-acc"><a class="btn btn-rose" href="#" data-pedido="El girasol en maceta.">Quiero este girasol</a><a class="btn btn-line" href="#" data-pedido="Una flor suelta. ¿Qué flores hacéis?">Pedir otra flor suelta</a></div>
+        </div>
+    </div>
+</section>
+
+<section id="cerca">
+    <div class="wrap">
+        <div class="head center rv"><span class="kicker">De cerca</span><h2>Acércate. <em>Cada pétalo está doblado a mano.</em></h2><p>Fotos sin filtros. Toca cualquiera para verla en grande.</p></div>
+        <div class="cerca">
+            <figure class="grande rv zoom" data-big="img/det-estambres.jpg"><img src="img/det-estambres.jpg" alt="Lirio rosa claro de limpiapipas con estambres blancos" loading="lazy"><figcaption><b>Estambres uno a uno</b>El corazón de cada lirio, montado a mano.</figcaption></figure>
+            <figure class="rv zoom" data-big="img/det-gerbera.jpg"><img src="img/det-gerbera.jpg" alt="Gerbera rosa de limpiapipas con centro amarillo" loading="lazy"><figcaption><b>Gerbera</b>Centro en espiral.</figcaption></figure>
+            <figure class="rv zoom" data-big="img/det-borde.jpg"><img src="img/det-borde.jpg" alt="Lirio rojo con borde blanco esponjoso" loading="lazy"><figcaption><b>Borde de nube</b>Para los lirios rojos.</figcaption></figure>
+            <figure class="rv zoom" data-big="img/det-lirio.jpg"><img src="img/det-lirio.jpg" alt="Lirios morados de limpiapipas" loading="lazy"><figcaption><b>Lirio morado</b>Seis pétalos con relieve.</figcaption></figure>
+            <figure class="rv zoom" data-big="img/det-lavanda.jpg"><img src="img/det-lavanda.jpg" alt="Espigas de lavanda de limpiapipas en dos tonos" loading="lazy"><figcaption><b>Lavanda</b>En dos tonos de lila.</figcaption></figure>
+        </div>
+        <div class="gancho rv"><p>¿Te lo imaginas con <b>su nombre en la tarjeta?</b> Diséñalo en treinta segundos.</p><a class="btn btn-rose" href="#disena">Diseñar su ramo</a></div>
+    </div>
+</section>
+
+<section class="disena" id="disena">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Diseña su ramo</span><h2>Tú lo diseñas. <em>Lo hacemos a mano.</em></h2><p>Pon las flores que quieras, gíralo y toca cualquiera para cambiarle el color. Nos llega la lista exacta y te contestamos con el precio y el plazo.</p></div>
+        <div class="lab">
+            <div class="vista rv" id="vista">
+                <div class="escenario" id="escenario">
+                    <div id="preview"></div>
+                    <div class="desde" id="desde"><img alt=""><span>basado en</span></div>
+                    <div class="v-bot"><button type="button" id="v-atras" aria-label="Deshacer el último cambio" title="Deshacer" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -4)"/></svg></button><button type="button" id="v-cerca" aria-pressed="false" aria-label="Ver de cerca" title="Ver de cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></button><button type="button" id="v-foto" aria-label="Guardar una foto de tu ramo" title="Guardar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg></button></div>
+                    <p class="v-pista" id="v-pista">Arrastra para girarlo. Toca una flor para cambiarla.</p>
+                </div>
+                <div class="mesa-f" id="mesa-f">
+                    <div class="mf-cab"><b id="mf-t" aria-live="polite">Añade flores</b><div class="mf-acc" id="mf-acc" hidden><button type="button" id="mf-otra">Otra igual</button><button type="button" id="mf-quitar">Quitar</button><button type="button" id="mf-listo" class="fuerte">Listo</button></div><button type="button" class="mf-sor" id="mf-sor">Sorpréndeme</button></div>
+                    <div class="bandeja" id="bandeja"></div>
+                    <div class="mf-col"><span id="mf-c">Color</span><div class="opts chicas" id="mf-color"></div></div>
+                    <div class="mf-col" id="mf-b" hidden><span>Borde</span><div class="opts chicas" id="mf-borde"></div></div>
+                </div>
+                <small>Imagen orientativa: tu ramo lo hacemos a mano con limpiapipas.</small>
+            </div>
+            <div class="panel rv">
+                <div class="grupo"><b>Empieza desde un ramo real <span>· o elige a tu gusto</span></b><div class="reales" id="reales"></div></div>
+                <div class="grupo"><b>Tu ramo <span id="t-tam"></span></b><ul class="lista-f" id="lista-f"></ul></div>
+                <div class="grupo"><b>Papel <span id="t-papel"></span></b><div class="opts" data-k="papel"></div></div>
+                <div class="grupo"><b>Añadir</b><div class="opts"><button class="ch" data-x="verde">Hojas y rizos</button><button class="ch" data-x="perlas">Perlas</button><button class="ch" data-x="tarjeta">Tarjeta con mensaje</button></div></div>
+                <div class="grupo"><b>Para regalar <span>· extras opcionales</span></b><div class="opts"><button class="ch" data-e="bombones">Bombones</button><button class="ch" data-e="peluche">Peluche</button><button class="ch" data-e="luces">Luces</button><button class="ch" data-e="caja">Caja de regalo</button></div></div>
+                <div class="grupo"><b>¿Para quién es? <span>· saldrá en la tarjeta</span></b><input class="campo" id="para" type="text" maxlength="18" placeholder="Su nombre, por ejemplo: Lucía" autocomplete="off"><div class="opts" data-k="ocasion" style="margin-top:10px"><button class="ch" data-v="su cumpleaños">Cumpleaños</button><button class="ch" data-v="San Valentín">San Valentín</button><button class="ch" data-v="vuestro aniversario">Aniversario</button><button class="ch" data-v="el Día de la Madre">Día de la Madre</button><button class="ch" data-v="porque sí">Porque sí</button></div></div>
+                <p class="resumen" id="resumen"></p>
+                <a class="btn btn-rose" href="#" id="pedir-diseno">Quiero este ramo</a>
+                <p class="nota-c">Sin compromiso: primero te decimos el precio y cuándo estaría.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section style="padding-top:0">
+    <div class="wrap">
+        <div class="head center rv"><span class="kicker">Por qué regalar uno</span><h2>Las flores duran una semana. <em>El recuerdo, no.</em></h2><p>No regalas flores: regalas algo que verá cada día y que le hará pensar en ti.</p></div>
+        <div class="versus rv">
+            <div class="vcol nat"><h3>Flores naturales</h3><ul>
+                <li><span>Duran</span>una o dos semanas</li>
+                <li><span>Cuidados</span>agua cada día y jarrón</li>
+                <li><span>Al final</span>acaban en la basura</li>
+                <li><span>Colores</span>los que haya en la tienda</li>
+            </ul></div>
+            <div class="vs" aria-hidden="true">vs</div>
+            <div class="vcol lim"><span class="sello-v">Hecho a mano</span><h3>Flores de limpiapipas</h3><ul>
+                <li><span>Duran</span>no se marchitan</li>
+                <li><span>Cuidados</span>ninguno, ni agua ni sol</li>
+                <li><span>Al final</span>se quedan en su estantería</li>
+                <li><span>Colores</span>los que tú elijas</li>
+            </ul></div>
+        </div>
+    </div>
+</section>
+
+<section class="frase-band">
+    <div class="wrap">
+        <figure class="frase rv">
+            <span class="frase-orla" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><g fill="#F5A3BB" stroke="#fff" stroke-width=".8"><ellipse cx="12" cy="6.6" rx="3.6" ry="5.4"/><ellipse cx="12" cy="6.6" rx="3.6" ry="5.4" transform="rotate(72 12 12)"/><ellipse cx="12" cy="6.6" rx="3.6" ry="5.4" transform="rotate(144 12 12)"/><ellipse cx="12" cy="6.6" rx="3.6" ry="5.4" transform="rotate(216 12 12)"/><ellipse cx="12" cy="6.6" rx="3.6" ry="5.4" transform="rotate(288 12 12)"/></g><circle cx="12" cy="12" r="2.8" fill="#F4EEE5"/></svg><i></i></span>
+            <blockquote><p>Porque hay personas que iluminan todos los días y merecen un detalle que siga ahí <em>mañana, el mes que viene y siempre.</em></p></blockquote>
+            <figcaption>Gracias por regalar recuerdos que florecen sin prisa <span aria-hidden="true">♡</span></figcaption>
+        </figure>
+    </div>
+</section>
+
+<section id="proceso" style="padding-top:0">
+    <div class="wrap">
+        <div class="head center rv"><span class="kicker">Cómo se hacen</span><h2>De un limpiapipas <em>a un ramo.</em></h2><p>Sin moldes ni máquinas. Por eso no hay dos ramos iguales.</p></div>
+        <div class="proceso">
+            <div class="paso-p rv"><div class="ilu" id="ilu1"></div><div><h3>Elegimos los colores</h3><p>Limpiapipas de terciopelo en los tonos de tu ramo.</p></div></div>
+            <div class="paso-p rv"><div class="ilu" id="ilu2"></div><div><h3>Doblamos cada pétalo</h3><p>Uno a uno, con sus estrías y su forma.</p></div></div>
+            <div class="paso-p rv"><div class="ilu" id="ilu3"></div><div><h3>Montamos la flor</h3><p>Pétalos, estambres y tallo, hasta que parece de verdad.</p></div></div>
+            <div class="paso-p rv"><div class="ilu f"><div class="foto"><img src="img/rosa-1-700.jpg" alt="Ramo terminado de gerbera y lirios rosas, envuelto en papel" loading="lazy"></div></div><div><h3>Lo envolvemos</h3><p>Papel de floristería en capas, listo para regalar.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section style="padding-top:0">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Para cada ocasión</span><h2>¿Qué quieres <em>decirle?</em></h2></div>
+        <div class="ocas rv">
+            <a href="#" data-pedido="Un ramo para un cumpleaños."><span>🎂</span><div><b>Cumpleaños</b><small>Un regalo que no acaba en un cajón</small></div></a>
+            <a href="#" data-pedido="Un ramo para San Valentín."><span>💌</span><div><b>San Valentín</b><small>Que dure más que la cena</small></div></a>
+            <a href="#" data-pedido="Un ramo para un aniversario."><span>💍</span><div><b>Aniversario</b><small>Un año más, y este no se marchita</small></div></a>
+            <a href="#" data-pedido="Un ramo para el Día de la Madre."><span>🌷</span><div><b>Día de la Madre</b><small>Para la que se acuerda de todo</small></div></a>
+            <a href="#" data-pedido="Un ramo para una graduación."><span>🎓</span><div><b>Graduación</b><small>Para celebrar lo que ha costado</small></div></a>
+            <a href="#" data-pedido="Un ramo para una boda o evento."><span>🤍</span><div><b>Bodas y eventos</b><small>Detalles que duran más que la fiesta</small></div></a>
+        </div>
+    </div>
+</section>
+
+<section id="como" style="padding-top:0">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Cómo pedir</span><h2>Tres pasos y <em>listo.</em></h2></div>
+        <div class="pasos">
+            <div class="paso rv"><div><h3>Elige o diseña</h3><p>Escoge uno de nuestros ramos o crea el tuyo con los colores que quieras.</p></div></div>
+            <div class="paso rv"><div><h3>Envíanos tu pedido</h3><p>Te sale ya escrito: solo añades tu nombre y cómo contactarte. Te contestamos con el precio y el plazo.</p></div></div>
+            <div class="paso rv"><div><h3>Lo hacemos a mano</h3><p>Montamos tu ramo flor a flor y te avisamos cuando esté listo.</p></div></div>
+        </div>
+    </div>
+</section>
+
+<section id="opiniones" style="padding-top:0">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Opiniones</span><h2 id="op-titulo">¿Ya tienes uno? <em>Cuéntanos qué tal.</em></h2><p id="op-intro">Acabamos de empezar, así que todavía no hay opiniones. Si ya tienes uno de nuestros ramos, nos encantaría que la primera fuera la tuya.</p></div>
+        <div class="op">
+            <div class="op-lista rv" id="op-lista"></div>
+            <form class="op-form rv" id="op-form" novalidate>
+                <h3>Deja tu opinión</h3>
+                <div><span class="lbl">¿Cuántas estrellas le das?</span><div class="pon-estrellas" id="pon-estrellas" role="radiogroup" aria-label="Estrellas"></div></div>
+                <div><span class="lbl">¿Qué tienes?</span><div class="opts" id="op-ramo"></div></div>
+                <label>Tu nombre <span>· como quieres que salga</span><input class="campo" id="op-nombre" type="text" maxlength="30" placeholder="Por ejemplo: Lucía G." autocomplete="given-name"></label>
+                <label>Tu correo o teléfono <span>· no se publica</span><input class="campo" id="op-contacto" type="text" maxlength="80" autocomplete="email" placeholder="Para comprobar que has recibido un ramo"></label>
+                <label>Tu opinión<textarea class="campo" id="op-texto" maxlength="500" rows="4" placeholder="¿Qué te pareció? ¿Le gustó a quien lo recibió?"></textarea></label>
+                <button class="btn btn-rose" type="submit">Enviar mi opinión</button>
+                <p class="op-nota">Solo publicamos opiniones de personas que han recibido un ramo nuestro: lo comprobamos con tu correo o teléfono, que no se publica. Las publicamos tal cual nos llegan, buenas o malas, con el nombre que pongas. <a href="privacidad.html">Privacidad</a></p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="faq" id="preguntas" style="padding-top:0">
+    <div class="wrap">
+        <div class="head rv"><span class="kicker">Preguntas</span><h2>Antes de pedir, <em>resolvemos tus dudas.</em></h2></div>
+        <details><summary>No sé cuál elegir, ¿me ayudáis?</summary><p>Claro. Cuéntanos para quién es, qué colores le gustan y para cuándo lo necesitas, y te proponemos un ramo. Sin compromiso.</p></details>
+        <details><summary>¿Llegará a tiempo para la fecha?</summary><p>Cada ramo se hace a mano, así que conviene encargarlo con unos días de antelación. Escríbenos con la fecha y te decimos si llegamos.</p></details>
+        <details><summary>¿De qué están hechas las flores?</summary><p>De limpiapipas: un alambre forrado de pelo suave, como el terciopelo. Se doblan a mano pétalo a pétalo, se les ponen estambres y se montan en ramo con papel de floristería.</p></details>
+        <details><summary>¿Cómo se cuidan?</summary><p>No necesitan agua ni sol. Para quitarles el polvo basta con soplar o pasar un pincel suave de vez en cuando. Mejor que no se mojen.</p></details>
+        <details><summary>¿Puedo pedir uno como los de las fotos?</summary><p>Sí. Dinos cuál te gusta y en qué colores lo quieres. Como se hace a mano, cada ramo sale único: muy parecido, nunca idéntico.</p></details>
+        <details><summary>¿Puedo añadir algo más al regalo?</summary><p>Sí: bombones, un peluche, luces o una caja de regalo. Márcalo en el diseñador o dínoslo en tu mensaje.</p></details>
+        <details><summary>¿Hacéis flores sueltas o ramos pequeños?</summary><p>Sí. Por ejemplo, el girasol en maceta. Y cualquiera de nuestros ramos se puede hacer en tamaño pequeño.</p></details>
+        <details><summary>¿Cuánto tarda y cuánto cuesta?</summary><p>Depende del tamaño y de cuántas flores lleve. Escríbenos con el ramo que te gusta y te decimos el precio exacto y cuándo estaría listo.</p></details>
+        <details><summary>¿Hacéis envíos?</summary><p>Dinos dónde estás al hacer tu pedido y te contamos las opciones de entrega.</p></details>
+    </div>
+</section>
+
+<section class="ig-sec" id="instagram" style="padding-top:0" hidden>
+    <div class="wrap">
+        <div class="ig rv">
+            <span class="ig-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></span>
+            <div><b>Síguenos en Instagram</b><p>Allí subimos nuestros ramos nuevos<span id="ig-user"></span></p></div>
+            <a class="btn btn-line" href="#" id="ig-btn">Ver Instagram</a>
+        </div>
+    </div>
+</section>
+
+<section class="cierre">
+    <div class="wrap">
+        <img class="logo-grande rv" src="img/logo-480.jpg" alt="Logotipo de Pétalo Eterno, flores de limpiapipas" width="220" height="220" loading="lazy">
+        <figure class="nota-final rv">
+            <blockquote><p>Cada flor lleva mi tiempo, mi paciencia y una delicadeza que pongo en cada giro y cada pétalo. Me gusta que mires de cerca y aprecies el trabajo hecho a mano, porque cuando regalas Pétalo Eterno estás dedicando ese mismo mimo a la persona que lo recibe.</p></blockquote>
+            <figcaption>Con cariño, Pétalo Eterno</figcaption>
+        </figure>
+        <span class="kicker rv">Delicadeza · Cariño · Alegría</span>
+        <h2 class="rv">Hay regalos que se olvidan. <em>Este se queda a la vista.</em></h2>
+        <p class="rv">Cuéntanos para quién es y te ayudamos a elegir. Te contestamos con el precio y el plazo, sin compromiso.</p>
+        <a class="btn btn-rose rv" href="#" data-pedido="">Pedir su ramo</a>
+    </div>
+</section>
+</main>
+
+<footer><b>Pétalo Eterno</b>Ramos de flores de limpiapipas hechos a mano, con delicadeza, cariño y alegría · <span id="anio">2026</span><span id="pie-ig"></span><span class="pie-mail">¿Dudas? Escríbenos a <a href="mailto:petaloeterno026@gmail.com">petaloeterno026@gmail.com</a></span><span class="pie-mail"><a href="privacidad.html">Política de privacidad</a></span></footer>
+
+<div class="barra"><a class="btn btn-rose" href="#disena">Diseñar su ramo</a></div>
+<div class="pedido" id="pedido" role="dialog" aria-modal="true" aria-labelledby="pd-titulo" hidden>
+    <form class="pd-caja" id="pd-form" novalidate>
+        <button type="button" class="pd-cerrar" aria-label="Cerrar">×</button>
+        <div class="pd-paso" id="pd-datos">
+            <span class="kicker">Sin compromiso</span>
+            <h3 id="pd-titulo">Tu pedido</h3>
+            <p class="pd-sub">Rellénalo y nos llega al momento. Te contestamos con el precio y cuándo estaría listo.</p>
+            <label>Lo que quieres<textarea class="campo" id="pd-que" maxlength="600" rows="3" placeholder="Por ejemplo: un ramo de lirios rosas para el cumpleaños de mi madre."></textarea></label>
+            <label>Tu nombre<input class="campo" id="pd-nombre" type="text" maxlength="40" autocomplete="name"></label>
+            <label>Tu correo o teléfono <span>· para contestarte</span><input class="campo" id="pd-contacto" type="text" maxlength="80" autocomplete="email" placeholder="tucorreo@ejemplo.com o 600 000 000"></label>
+            <input class="trampa" id="pd-trampa" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <label>¿Para cuándo lo necesitas? <span>· si tienes fecha</span><input class="campo" id="pd-fecha" type="date"></label>
+            <button class="btn btn-rose" type="submit" id="pd-enviar">Enviar pedido</button>
+            <p class="pd-priv">Solo usamos tus datos para contestarte sobre este pedido. <a href="privacidad.html">Privacidad</a></p>
+        </div>
+        <div class="pd-paso pd-ok" id="pd-ok" hidden>
+            <div class="pd-check" aria-hidden="true">✓</div>
+            <h3>¡Recibido!</h3>
+            <p>Ya tenemos tu pedido. Te contestaremos al correo o teléfono que nos has dejado con el precio y el plazo. Gracias.</p>
+            <button type="button" class="btn btn-line pd-cerrar">Cerrar</button>
+        </div>
+        <div class="pd-paso pd-ok" id="pd-fallo" hidden>
+            <div class="pd-check" aria-hidden="true">✉</div>
+            <h3>Envíalo por correo</h3>
+            <p>No se ha podido enviar desde aquí. Toca el botón y se abrirá tu correo con el mensaje ya escrito.</p>
+            <a class="btn btn-rose" id="pd-mail" href="mailto:petaloeterno026@gmail.com">Enviar por correo</a>
+            <p class="pd-priv">O escríbenos a <b>petaloeterno026@gmail.com</b></p>
+            <button type="button" class="btn btn-line pd-cerrar">Cerrar</button>
+        </div>
+    </form>
+</div>
+<div class="visor" id="visor" role="dialog" aria-modal="true" aria-label="Foto en grande"><img alt=""><button type="button" aria-label="Cerrar">×</button></div>
+<div class="aviso" id="aviso" role="status"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"}}</script>
+<script src="ramo.js"></script>
+<script>
+(function () {
+    // Los pedidos y las opiniones llegan por correo a Pétalo Eterno (servicio FormSubmit).
+    var CORREO = 'petaloeterno026@gmail.com';
+    var FORMULARIO = 'https://formsubmit.co/ajax/' + CORREO;
+
+    var aviso = document.getElementById('aviso'), tAviso;
+    function avisar(t) { aviso.textContent = t; aviso.classList.add('on'); clearTimeout(tAviso); tAviso = setTimeout(function () { aviso.classList.remove('on'); }, 3200); }
+    var quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    (function () {
+        var hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+        function madre(y) { var d = new Date(y, 4, 1); d.setDate(1 + (7 - d.getDay()) % 7); return d; }
+        var fechas = [];
+        [hoy.getFullYear(), hoy.getFullYear() + 1].forEach(function (y) { fechas.push(['San Valentín', new Date(y, 1, 14)], ['el Día de la Madre', madre(y)], ['Navidad', new Date(y, 11, 25)]); });
+        var prox = fechas.filter(function (x) { return x[1] >= hoy; }).sort(function (a, b) { return a[1] - b[1]; })[0];
+        if (!prox) return;
+        var dias = Math.round((prox[1] - hoy) / 864e5);
+        if (dias > 60) return;
+        document.getElementById('cinta').innerHTML = dias === 0 ? 'Hoy es ' + prox[0] + ' · Un regalo que no se marchita' : 'Faltan <b>' + dias + (dias === 1 ? ' día' : ' días') + '</b> para ' + prox[0] + ' · Cada ramo se hace a mano: encárgalo con tiempo';
+    })();
+    document.getElementById('anio').textContent = new Date().getFullYear();
+
+
+    // Pedido: ventana con el formulario
+    var pd = document.getElementById('pedido'), pdForm = document.getElementById('pd-form');
+    function val(id) { return document.getElementById(id).value.trim(); }
+    function contactoValido(c) { return /^\S+@\S+\.\S+$/.test(c) || c.replace(/\D/g, '').length >= 9; }
+    function enCorreo(asunto, campos) { return 'mailto:' + CORREO + '?subject=' + encodeURIComponent(asunto) + '&body=' + encodeURIComponent(Object.keys(campos).map(function (k) { return k + ': ' + campos[k]; }).join('\n')); }
+    function mostrar(id) { ['pd-datos', 'pd-ok', 'pd-fallo'].forEach(function (x) { document.getElementById(x).hidden = x !== id; }); pd.hidden = false; document.documentElement.style.overflow = 'hidden'; pdForm.scrollTop = 0; }
+    // Fuera de la web publicada es una prueba: se puede rellenar todo, pero no se manda ningún correo
+    var PRUEBA = location.hostname !== 'petaloeterno.vercel.app';
+    if (PRUEBA) { var pr = document.createElement('div'); pr.className = 'prueba'; pr.textContent = 'Versión de prueba: los pedidos no se envían'; document.body.insertBefore(pr, document.body.firstChild); }
+    // Envía por correo; si el servicio falla, ofrece mandarlo desde el correo del cliente con todo escrito
+    function enviar(asunto, campos, contacto, boton, listo) {
+        if (PRUEBA) { listo(); return; }
+        var datos = { _subject: asunto, _template: 'table', _captcha: 'false' };
+        Object.keys(campos).forEach(function (k) { datos[k] = campos[k]; });
+        if (/^\S+@\S+\.\S+$/.test(contacto)) datos._replyto = contacto;
+        var txt = boton.innerHTML; boton.disabled = true; boton.setAttribute('aria-busy', 'true'); boton.textContent = 'Enviando…';
+        fetch(FORMULARIO, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(datos) })
+            .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || r.status); }); })
+            .then(listo)
+            .catch(function () { document.getElementById('pd-mail').href = enCorreo(asunto, campos); mostrar('pd-fallo'); })
+            .then(function () { boton.disabled = false; boton.removeAttribute('aria-busy'); boton.innerHTML = txt; });
+    }
+    function abrirPedido(t) {
+        document.getElementById('pd-que').value = t || '';
+        document.getElementById('pd-datos').hidden = false; document.getElementById('pd-ok').hidden = true; document.getElementById('pd-fallo').hidden = true;
+        var d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+        document.getElementById('pd-fecha').min = d.toISOString().slice(0, 10);
+        pd.hidden = false; document.documentElement.style.overflow = 'hidden';
+        pdForm.scrollTop = 0;
+        if (window.matchMedia('(hover: hover)').matches) document.getElementById(t ? 'pd-nombre' : 'pd-que').focus();
+    }
+    function cerrarPedido() { pd.hidden = true; document.documentElement.style.overflow = ''; }
+    pd.addEventListener('click', function (e) { if (e.target === pd || e.target.closest('.pd-cerrar')) cerrarPedido(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !pd.hidden) cerrarPedido(); });
+    pdForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var que = val('pd-que'), nombre = val('pd-nombre'), contacto = val('pd-contacto'), fecha = val('pd-fecha');
+        if (que.length < 3) { avisar('Cuéntanos qué ramo quieres.'); document.getElementById('pd-que').focus(); return; }
+        if (!nombre) { avisar('Escribe tu nombre.'); document.getElementById('pd-nombre').focus(); return; }
+        if (!contactoValido(contacto)) { avisar('Escribe un correo o un teléfono para poder contestarte.'); document.getElementById('pd-contacto').focus(); return; }
+        if (val('pd-trampa')) { mostrar('pd-ok'); return; }
+        var campos = { 'Pedido': que, 'Nombre': nombre, 'Contacto': contacto, 'Para cuándo': fecha ? fecha.split('-').reverse().join('/') : 'sin fecha fija' };
+        enviar('🌷 Nuevo pedido de ' + nombre, campos, contacto, document.getElementById('pd-enviar'), function () { pdForm.reset(); mostrar('pd-ok'); });
+    });
+
+    // Visor de fotos
+    var visor = document.getElementById('visor'), vimg = visor.querySelector('img');
+    function cerrarVisor() { visor.classList.remove('on'); }
+    visor.addEventListener('click', function (e) { if (e.target !== vimg) cerrarVisor(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrarVisor(); });
+    document.addEventListener('click', function (e) {
+        var a = e.target.closest('[data-pedido]');
+        if (a) { e.preventDefault(); abrirPedido(a.getAttribute('data-pedido')); return; }
+        var z = e.target.closest('.zoom');
+        if (z) { vimg.src = z.getAttribute('data-big'); vimg.alt = (z.querySelector('img') || {}).alt || ''; visor.classList.add('on'); }
+    });
+
+
+    // Pétalos que caen sobre la foto de portada
+    if (!quieto) { var m = document.getElementById('petalos'); for (var i = 0; i < 9; i++) { var p = document.createElement('i'); p.className = 'petalo'; p.style.left = (4 + Math.random() * 88) + '%'; p.style.animationDuration = (8 + Math.random() * 7) + 's'; p.style.animationDelay = (-Math.random() * 12) + 's'; p.style.width = (9 + Math.random() * 7) + 'px'; p.style.height = (13 + Math.random() * 8) + 'px'; if (i % 3 === 1) p.style.background = '#C7A1EB'; if (i % 4 === 2) p.style.background = '#FFFFFF'; m.appendChild(p); } }
+
+    // Proceso
+    document.getElementById('ilu1').innerHTML = flor('hebras', 'rosa', 'a');
+    document.getElementById('ilu2').innerHTML = flor('petalo', 'rosa', 'b');
+    document.getElementById('ilu3').innerHTML = flor('lirio', 'rosa', 'c');
+
+    // Catálogo: ramos reales
+    var RAMOS = [
+        { id: 'jardin', n: 'Jardín Rosa', d: 'Para quien lo ilumina todo. Gerbera rosa, lirios rosas y blancos, margaritas y una mariposa.', tag: 'Favorito', fotos: ['img/rosa-1.jpg', 'img/rosa-2.jpg'], lleva: ['Gerbera', 'Lirios', 'Margaritas', 'Mariposa'],
+          base: { flor: 'mezcla', color: 'rosa', color2: 'blanco', papel: 'blanco', tam: 'mediano', gerbera: true, lavanda: false, perlas: false, tarjeta: false } },
+        { id: 'cielo', n: 'Suspiro de Cielo', d: 'Para quien es tu lugar favorito. Lirios azul cielo y azul marino con borde blanco, tulipanes, gerberas, margaritas y capullos, en papel blanco con filo azul.', tag: 'Por lo que siento por ti', fotos: ['img/cielo.jpg'], pos: '48% 50%', lleva: ['Lirios', 'Tulipanes', 'Gerberas', 'Margaritas', 'Capullos'],
+          base: { flor: 'mezcla', color: 'azul', color2: 'blanco', papel: 'blanco', tam: 'mediano', gerbera: true, lavanda: false, perlas: false, tarjeta: false } },
+        { id: 'lavanda', n: 'Lavanda', d: 'Para quien te da calma. Lirios morados y lavanda en dos tonos, en papel kraft con mariposas.', tag: 'Nuevo', fotos: ['img/lavanda.jpg'], lleva: ['Lirios', 'Lavanda', 'Papel kraft'],
+          base: { flor: 'lirios', color: 'morado', color2: 'lila', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: true, perlas: false, tarjeta: false } },
+        { id: 'rojo', n: 'Rojo Pasión', d: 'Para decir «te quiero» sin decir nada. Lirios rojos con borde blanco, un tulipán rojo y capullos verdes.', tag: (function () { var d = new Date(), mes = d.getMonth(); return mes >= 10 ? 'Para Navidad' : (mes === 0 || (mes === 1 && d.getDate() <= 14)) ? 'Para San Valentín' : 'Para decir te quiero'; })(), fotos: ['img/rojo.jpg'], lleva: ['Lirios', 'Tulipán', 'Capullos'],
+          base: { flor: 'mezcla', color: 'rojo', color2: 'blanco', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: true } },
+        { id: 'lila', n: 'Esencia Lila', d: 'Para quien siempre te recibe con un abrazo. Lirios blancos y morados, gerberas lila, lavanda, margaritas con perla y capullos, en papel blanco translúcido.', tag: 'Un abrazo en flores', fotos: ['img/lila.jpg'], pos: '45% 50%', lleva: ['Lirios', 'Gerberas', 'Lavanda', 'Margaritas', 'Perlas', 'Capullos'],
+          base: { flor: 'mezcla', color: 'morado', color2: 'lila', papel: 'blanco', tam: 'mediano', gerbera: true, lavanda: true, perlas: true, tarjeta: false } },
+        { id: 'sol', n: 'Sol y Mariposas', d: 'Para quien te alegra los días. Un girasol, un lirio y un tulipán naranjas, en papel kraft con mariposas y lazo dorado.', tag: 'Para alegrar el día', fotos: ['img/sol.jpg'], pos: '50% 20%', lleva: ['Girasol', 'Lirio', 'Tulipán', 'Mariposa'],
+          base: { flor: 'mezcla', color: 'amarillo', color2: 'melocoton', papel: 'crema', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: false } },
+        { id: 'caja', n: 'Caja Rosa', d: 'Para quien merece un detalle con lazo. Gerbera, rosa, tulipán, lirio y florecitas con perlas, en una caja redonda de regalo.', tag: 'En caja de regalo', fotos: ['img/caja-rosa.jpg'], pos: '50% 6%', lleva: ['Gerbera', 'Rosa', 'Tulipán', 'Lirio', 'Perlas', 'Caja'],
+          base: { flor: 'mezcla', color: 'rosa', color2: 'rosaclaro', papel: 'rosa', tam: 'pequeno', gerbera: true, lavanda: false, perlas: true, tarjeta: false } },
+        { id: 'encaje', n: 'Encaje Rosa', d: 'Para quien lo cuida todo con detalle. Lirios rosas con el borde rizado y capullos a punto de abrirse, en papel de seda rosa.', tag: 'Nuevo', fotos: ['img/encaje.jpg'], pos: '50% 45%', lleva: ['Lirios', 'Capullos', 'Borde rizado'],
+          base: { flor: 'lirios', color: 'rosa', color2: 'rosaclaro', papel: 'rosa', tam: 'mediano', gerbera: false, lavanda: false, perlas: false, tarjeta: false } }
+    ];
+    var ANCHO = {"rojo": 1300, "rosa-1": 1400, "rosa-2": 1400, "sol": 1200, "encaje": 1200, "caja-rosa": 1200, "lavanda": 1100, "girasol-1": 1300};
+    function ligera(f) { var n = f.replace('img/', '').replace('.jpg', ''); return ANCHO[n] ? 'img/' + n + '-700.jpg' : f; }
+    var CAM = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+    var lista = document.getElementById('lista');
+    RAMOS.forEach(function (r) {
+        var card = document.createElement('article'); card.className = 'card rv';
+        card.innerHTML = '<div class="foto zoom" data-big="' + r.fotos[0] + '"><span class="tag ok">' + r.tag + '</span><span class="real-t">' + CAM + 'Foto real</span>' +
+            '<img src="' + ligera(r.fotos[0]) + '" alt="Ramo ' + r.n + ' de limpiapipas" loading="lazy"' + (r.pos ? ' style="object-position:' + r.pos + '"' : '') + '>' + (r.fotos[1] ? '<img class="b" src="' + ligera(r.fotos[1]) + '" alt="" loading="lazy">' : '') + '</div>' +
+            '<div class="in"><h3>' + r.n + '</h3><p>' + r.d + '</p><div class="lleva">' + r.lleva.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div>' +
+            '<div class="tams" role="group" aria-label="Tamaño"><button aria-pressed="false" data-t="pequeño">Pequeño</button><button aria-pressed="true" data-t="mediano">Mediano</button><button aria-pressed="false" data-t="grande">Grande</button></div>' +
+            '<div class="acc"><a class="btn btn-rose pedir" href="#">Quiero este</a><a class="btn btn-line crear" href="#disena">Personalizar</a></div></div>';
+        var tam = 'mediano';
+        card.querySelectorAll('.tams button').forEach(function (b) { b.addEventListener('click', function () { tam = b.dataset.t; card.querySelectorAll('.tams button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); }); }); });
+        card.querySelector('.pedir').addEventListener('click', function (e) { e.preventDefault(); abrirPedido('El ramo «' + r.n + '», en tamaño ' + tam + '.'); });
+        card.querySelector('.crear').addEventListener('click', function () { desdeReal(r.id); });
+        lista.appendChild(card);
+    });
+
+    // Diseñador
+    var NOMBRES = { rosa: 'Rosa', rosaclaro: 'Rosa claro', lila: 'Lila', morado: 'Morado', blanco: 'Blanco', rojo: 'Rojo', amarillo: 'Amarillo', azul: 'Azul', melocoton: 'Melocotón', crema: 'Crema', negro: 'Negro', periodico: 'Periódico', panal: 'Panal rosa', ninguno: 'Ninguno' };
+    var HEX = { rosa: '#F07BA3', rosaclaro: '#F9B9C9', blanco: '#FFFFFF', lila: '#B595E8', morado: '#6A43BF', rojo: '#D41F2E', amarillo: '#FFC02E', azul: '#6FAAE8', melocoton: '#FF9F66' };
+    var PAP = { blanco: '#FFFFFF', rosa: '#F8CAD7', crema: '#F3E6D4', lila: '#E6D5F5', negro: '#3A3233', panal: 'radial-gradient(circle at 3px 3px, #E7A3B7 1.4px, #F7C6D3 1.6px) 0 0/7px 7px', periodico: 'repeating-linear-gradient(0deg,#F4EFE6 0 5px,#B9B0A5 5px 6px)' };
+    // Las flores del ramo, una a una: tipo, color y color del borde
+    var TIPOS = { lirio: ['Lirio', 'lirio', 'lirios'], tulipan: ['Tulipán', 'tulipán', 'tulipanes'], rosa: ['Rosa', 'rosa', 'rosas'], gerbera: ['Gerbera', 'gerbera', 'gerberas'], girasol: ['Girasol', 'girasol', 'girasoles'], lavanda: ['Lavanda', 'lavanda', 'lavandas'], florecita: ['Margarita', 'margarita', 'margaritas'] };
+    var COMP = {
+        jardin: ['gerbera rosa', 'lirio rosaclaro', 'lirio rosa', 'lirio blanco rosa', 'florecita blanco', 'florecita rosaclaro', 'florecita blanco'],
+        cielo: ['lirio azul blanco', 'lirio azul', 'gerbera azul', 'tulipan azul', 'florecita blanco', 'lirio blanco azul', 'florecita azul'],
+        lavanda: ['lirio morado', 'lirio morado', 'lavanda lila', 'lavanda morado', 'lavanda lila', 'lavanda morado'],
+        rojo: ['lirio rojo', 'lirio rojo blanco', 'lirio rojo', 'tulipan rojo', 'lirio rojo blanco'],
+        lila: ['lirio blanco morado', 'lirio morado', 'gerbera lila', 'gerbera morado', 'lavanda lila', 'florecita lila', 'lirio lila', 'florecita morado'],
+        sol: ['girasol amarillo', 'lirio melocoton', 'tulipan melocoton'],
+        caja: ['rosa rosaclaro', 'gerbera rosaclaro', 'tulipan rosa', 'lirio rosaclaro', 'florecita rosa'],
+        encaje: ['lirio rosa', 'lirio rosaclaro rosa', 'lirio rosaclaro rosa', 'lirio rosaclaro', 'tulipan rosa', 'tulipan rosa']
+    };
+    var MAX = 16, num = 0, color = 'rosa', elegida = null, atras = [], v3 = null;
+    function nueva(t, c, b) { return { i: ++num, t: t, c: c, b: b || 'ninguno' }; }
+    function comp(id) { return COMP[id].map(function (x) { var p = x.split(' '); return nueva(p[0], p[1], p[2]); }); }
+    var est = { flores: comp('jardin'), papel: 'blanco', verde: true, perlas: false, tarjeta: false, ocasion: null }, base = 'jardin', para = '';
+    var EXTRAS = { bombones: 'bombones', peluche: 'un peluche', luces: 'luces', caja: 'una caja de regalo' }, extras = {};
+    function y(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' y ' + a[a.length - 1]; }
+    function chips(k, mapa, extra) {
+        var c = document.querySelector('.opts[data-k="' + k + '"]');
+        (extra || []).concat(Object.keys(mapa)).forEach(function (v) {
+            var b = document.createElement('button'); b.className = 'sw'; b.dataset.v = v; b.setAttribute('aria-label', NOMBRES[v]); b.title = NOMBRES[v];
+            b.style.background = v === 'ninguno' ? 'linear-gradient(135deg,#fff 45%,#E0708F 46%,#E0708F 54%,#fff 55%)' : mapa[v]; c.appendChild(b);
+        });
+    }
+    function pon(el, mapa, extra) { el.dataset.k = 'tmp'; chips('tmp', mapa, extra); el.removeAttribute('data-k'); }
+    pon(document.getElementById('mf-color'), HEX); pon(document.getElementById('mf-borde'), HEX, ['ninguno']); chips('papel', PAP);
+    var prev = document.getElementById('preview'), res = document.getElementById('resumen');
+    function tam() { var n = est.flores.length; return n < 6 ? 'pequeño' : n < 11 ? 'mediano' : 'grande'; }
+    function nombre(f) { return 'en ' + NOMBRES[f.c].toLowerCase() + (f.b !== 'ninguno' && f.b !== f.c ? ' con borde ' + NOMBRES[f.b].toLowerCase() : ''); }
+    function grupos() { var g = {}, o = []; est.flores.forEach(function (f) { var k = f.t + f.c + f.b; if (!g[k]) { g[k] = { f: f, n: 0 }; o.push(g[k]); } g[k].n++; }); return o; }
+    function texto() {
+        var rb = base ? RAMOS.filter(function (x) { return x.id === base; })[0] : null, ex = [];
+        if (est.verde) ex.push('hojas y rizos'); if (est.perlas) ex.push('perlas'); if (est.tarjeta || para) ex.push('tarjeta con mensaje');
+        var xt = Object.keys(EXTRAS).filter(function (k) { return extras[k]; }).map(function (k) { return EXTRAS[k]; });
+        var dest = (xt.length ? '. Para regalar, con ' + y(xt) : '') + (para ? '. Es para ' + para : '') + (est.ocasion ? (para ? ', por ' : '. Es por ') + est.ocasion : '');
+        if (rb) return 'un ramo como vuestro «' + rb.n + '»' + dest;
+        var n = est.flores.length;
+        return 'ramo ' + tam() + ' de ' + n + (n === 1 ? ' flor' : ' flores') + ': ' + y(grupos().map(function (g) { return g.n + ' ' + TIPOS[g.f.t][g.n > 1 ? 2 : 1] + ' ' + nombre(g.f); })) + '. Papel ' + NOMBRES[est.papel].toLowerCase() + (ex.length ? ', con ' + y(ex) : '') + dest;
+    }
+    function lazo() { var n = {}, m = 'rosa', k = 0; est.flores.forEach(function (f) { if (f.t === 'florecita') return; n[f.c] = (n[f.c] || 0) + 1; if (n[f.c] > k) { k = n[f.c]; m = f.c; } }); return m; }
+    function guarda() { if (v3) { var p = v3.sitios(); est.flores.forEach(function (f) { if (p[f.i]) { f.d = p[f.i].d; f.fijo = p[f.i].fijo; } }); } atras.push(JSON.stringify({ f: est.flores, b: base, p: est.papel, v: est.verde, l: est.perlas })); if (atras.length > 40) atras.shift(); }
+    function sel() { return est.flores.filter(function (f) { return f.i === elegida; })[0]; }
+    function marca(id, v) { document.querySelectorAll('#' + id + ' button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === v ? 'true' : 'false'); }); }
+    function $(id) { return document.getElementById(id); }
+    var natural = { girasol: 'amarillo', lavanda: 'lila', florecita: 'blanco' };
+    function colorDe(t) { return color === 'rosa' && natural[t] ? natural[t] : color; }
+    function minis() { if (!v3) return; document.querySelectorAll('#bandeja button').forEach(function (b) { v3.mini(b.dataset.t, colorDe(b.dataset.t), 'ninguno', b.querySelector('canvas')); }); v3.repinta(); }
+    function pintar() {
+        if (elegida && !sel()) elegida = null;
+        if (v3) { v3.poner({ flores: est.flores, papel: est.papel, lazo: lazo(), verde: est.verde, perlas: est.perlas, tarjeta: est.tarjeta || !!para, para: para }); v3.elegir(elegida); }
+        else { var l = est.flores.some(function (f) { return f.t === 'lirio'; }), t = est.flores.some(function (f) { return f.t === 'tulipan'; }), c = est.flores.map(function (f) { return f.c; }); prev.innerHTML = window.WebGLRenderingContext && !sin3d ? '' : ramo({ id: 'pv', flor: l && t ? 'mezcla' : t ? 'tulipanes' : 'lirios', color: c[0] || 'rosa', color2: c[1] || 'ninguno', papel: est.papel, tam: { 'pequeño': 'pequeno', mediano: 'mediano', grande: 'grande' }[tam()], gerbera: est.flores.some(function (f) { return f.t === 'gerbera'; }), lavanda: est.flores.some(function (f) { return f.t === 'lavanda'; }), perlas: est.perlas, tarjeta: est.tarjeta || !!para, para: para, alt: 'Vista previa de tu ramo' }); }
+        document.querySelectorAll('.opts[data-k]').forEach(function (g) { var k = g.dataset.k; g.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.v === est[k] ? 'true' : 'false'); }); });
+        document.querySelectorAll('[data-x]').forEach(function (b) { b.setAttribute('aria-pressed', est[b.dataset.x] ? 'true' : 'false'); });
+        document.querySelectorAll('[data-e]').forEach(function (b) { b.setAttribute('aria-pressed', extras[b.dataset.e] ? 'true' : 'false'); });
+        $('t-papel').textContent = '· ' + NOMBRES[est.papel];
+        var f = sel(), n = est.flores.length;
+        $('mf-t').textContent = f ? TIPOS[f.t][0] + ' ' + nombre(f) : n >= MAX ? 'Tu ramo está completo' : 'Añade flores';
+        $('mf-acc').hidden = !f; $('mf-sor').hidden = !!f; $('bandeja').hidden = !!f; $('mf-b').hidden = !f || f.t === 'gerbera' || f.t === 'lavanda';
+        marca('mf-color', f ? f.c : color); marca('mf-borde', f ? f.b : '');
+        document.querySelectorAll('#bandeja button').forEach(function (b) { b.disabled = n >= MAX; }); $('mf-otra').disabled = n >= MAX; $('v-atras').disabled = !atras.length;
+        $('t-tam').textContent = n ? '· ' + tam() + ', ' + n + (n === 1 ? ' flor' : ' flores') : '';
+        $('lista-f').innerHTML = n ? grupos().map(function (g) { var q = TIPOS[g.f.t][0] + ' ' + nombre(g.f); return '<li><i style="background:' + HEX[g.f.c] + ';border-color:' + HEX[g.f.b === 'ninguno' ? g.f.c : g.f.b] + '"></i><span>' + q + '</span><button type="button" data-menos="' + g.f.i + '" aria-label="Quitar: ' + q + '">−</button><b>' + g.n + '</b><button type="button" data-mas="' + g.f.i + '" aria-label="Añadir: ' + q + '"' + (n >= MAX ? ' disabled' : '') + '>+</button></li>'; }).join('') : '<li class="vacio">Aún no hay flores. Toca una de la bandeja para empezar.</li>';
+        res.innerHTML = n ? 'Tu ramo: <b>' + texto() + '</b>' : '';
+        var r = RAMOS.filter(function (x) { return x.id === base; })[0], d = $('desde');
+        document.querySelectorAll('#reales button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.id === base ? 'true' : 'false'); });
+        if (r) { d.querySelector('img').src = ligera(r.fotos[0]); d.querySelector('span').innerHTML = 'basado en<br>' + r.n; d.classList.add('on'); } else d.classList.remove('on');
+    }
+    function cambia(fn) { guarda(); fn(); base = null; pintar(); }
+    function anade(t, c, b) { if (est.flores.length >= MAX) return; cambia(function () { est.flores.push(nueva(t, c, b)); }); }
+    function quita(i) { cambia(function () { est.flores = est.flores.filter(function (f) { return f.i !== i; }); }); }
+    function porId(i) { return est.flores.filter(function (f) { return f.i === i; })[0]; }
+    Object.keys(TIPOS).forEach(function (t) { var b = document.createElement('button'); b.type = 'button'; b.dataset.t = t; b.setAttribute('aria-label', 'Añadir ' + TIPOS[t][1]); b.innerHTML = '<canvas width="150" height="150" aria-hidden="true"></canvas>' + TIPOS[t][0]; b.addEventListener('click', function () { anade(t, colorDe(t)); }); $('bandeja').appendChild(b); });
+    $('mf-color').addEventListener('click', function (e) { var b = e.target.closest('button'), f = sel(); if (!b) return; if (f) cambia(function () { f.c = b.dataset.v; }); else { color = b.dataset.v; pintar(); minis(); } });
+    $('mf-borde').addEventListener('click', function (e) { var b = e.target.closest('button'), f = sel(); if (b && f) cambia(function () { f.b = b.dataset.v; }); });
+    $('mf-otra').addEventListener('click', function () { var f = sel(); if (f) anade(f.t, f.c, f.b); });
+    $('mf-quitar').addEventListener('click', function () { if (elegida) quita(elegida); });
+    $('mf-listo').addEventListener('click', function () { elegida = null; pintar(); });
+    $('lista-f').addEventListener('click', function (e) { var b = e.target.closest('button'), f; if (!b) return; if (b.dataset.menos) { f = porId(+b.dataset.menos); var u = est.flores.filter(function (x) { return x.t === f.t && x.c === f.c && x.b === f.b; }); quita(u[u.length - 1].i); } else { f = porId(+b.dataset.mas); anade(f.t, f.c, f.b); } });
+    $('v-atras').addEventListener('click', function () { var a = atras.pop(); if (!a) return; a = JSON.parse(a); est.flores = a.f; base = a.b; est.papel = a.p; est.verde = a.v; est.perlas = a.l; pintar(); });
+    $('v-cerca').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false'); if (v3) v3.cerca(on); });
+    $('v-foto').addEventListener('click', function () { if (!v3) return; var im = new Image(); im.onload = function () { v3.foto(im).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mi-ramo-petalo-eterno.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); avisar('Foto de tu ramo guardada.'); }, 'image/jpeg', .92); }; im.src = 'img/r3-fondo.jpg'; });
+    // Combinaciones de colores que quedan bien juntas
+    $('mf-sor').addEventListener('click', function () {
+        var P = [['rosa', 'rosaclaro', 'blanco'], ['morado', 'lila', 'blanco'], ['rojo', 'blanco', 'rosaclaro'], ['azul', 'blanco', 'lila'], ['amarillo', 'melocoton', 'blanco'], ['melocoton', 'rosaclaro', 'rosa']], p = P[Math.floor(Math.random() * P.length)], T = ['lirio', 'rosa', 'gerbera', 'lirio', 'tulipan', 'florecita', 'lavanda', 'florecita', 'tulipan'], n = 7 + Math.floor(Math.random() * 3), a = Math.floor(Math.random() * 3), pp = ['blanco', 'crema', p[0] === 'morado' ? 'lila' : 'rosa', 'blanco'];
+        cambia(function () { est.flores = []; for (var k = 0; k < n; k++) { var c = p[(k + a) % 3]; est.flores.push(nueva(p[0] === 'amarillo' && k === 1 ? 'girasol' : T[k], c, T[k] === 'lirio' && Math.random() > .5 ? p[(k + a + 1) % 3] : null)); } est.papel = pp[Math.floor(Math.random() * 4)]; est.verde = true; elegida = null; });
+    });
+    var sin3d = false;
+    function plano() { sin3d = true; $('vista').classList.add('sin3d'); $('v-cerca').hidden = $('v-foto').hidden = $('v-pista').hidden = true; pintar(); }
+    new IntersectionObserver(function (e) { document.querySelector('.barra').classList.toggle('fuera', e[0].isIntersecting); }, { rootMargin: '-45% 0px -45% 0px' }).observe($('disena'));
+    // El 3D se carga cuando la persona se acerca a esta parte, para no frenar el resto de la página
+    new IntersectionObserver(function (e, o) {
+        if (!e[0].isIntersecting) return; o.disconnect();
+        import('./ramo3d.js').then(function (m) {
+            var h = m.crear(prev, {
+                alTocar: function (i) { elegida = i; $('v-pista').classList.add('off'); pintar(); if (i) { $('v-pista').textContent = 'Arrastra esta flor para cambiarla de sitio.'; $('v-pista').classList.remove('off'); } },
+                alMover: function () { base = null; $('v-pista').classList.add('off'); pintar(); },
+                alCargar: function () { v3 = h; pintar(); setTimeout(minis, 60); setTimeout(function () { if (!elegida) $('v-pista').classList.add('off'); }, 9000); }
+            });
+            prev.querySelector('canvas').setAttribute('role', 'img'); prev.querySelector('canvas').setAttribute('aria-label', 'Tu ramo en 3D. Puedes cambiarlo también con la lista de flores.');
+        }).catch(function () { plano(); });
+    }, { rootMargin: '700px' }).observe(prev);
+    document.getElementById('para').addEventListener('input', function (e) { para = e.target.value.trim(); pintar(); });
+    function desdeReal(id) { var r = RAMOS.filter(function (x) { return x.id === id; })[0]; if (!r) return; guarda(); est.flores = comp(id); est.papel = r.base.papel; est.perlas = r.base.perlas; est.tarjeta = r.base.tarjeta; elegida = null; base = id; pintar(); }
+    var reales = document.getElementById('reales');
+    RAMOS.forEach(function (r) { var b = document.createElement('button'); b.type = 'button'; b.dataset.id = r.id; b.innerHTML = '<img src="' + ligera(r.fotos[0]) + '" alt="" loading="lazy">' + r.n; b.addEventListener('click', function () { desdeReal(r.id); }); reales.appendChild(b); });
+    document.querySelectorAll('.opts[data-k]').forEach(function (g) { g.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; var k = g.dataset.k; if (k === 'ocasion') { est.ocasion = est.ocasion === b.dataset.v ? null : b.dataset.v; } else { guarda(); est[k] = b.dataset.v; base = null; } pintar(); }); });
+    document.querySelectorAll('[data-x]').forEach(function (b) { b.addEventListener('click', function () { guarda(); est[b.dataset.x] = !est[b.dataset.x]; if (b.dataset.x !== 'tarjeta') base = null; pintar(); }); });
+    document.querySelectorAll('[data-e]').forEach(function (b) { b.addEventListener('click', function () { extras[b.dataset.e] = !extras[b.dataset.e]; pintar(); }); });
+    document.getElementById('pedir-diseno').addEventListener('click', function (e) { e.preventDefault(); if (!est.flores.length) { avisar('Añade al menos una flor a tu ramo.'); return; } abrirPedido('Lo he diseñado en la web: ' + texto() + '.'); });
+    pintar();
+
+    // Opiniones: solo reales, de quien nos las mande desde el formulario. Formato de cada una:
+    // { nombre: 'Lucía G.', ramo: 'Rojo Pasión', estrellas: 5, texto: 'Lo que nos escribió, tal cual', fecha: 'diciembre de 2026' }
+    var OPINIONES = [];
+    var ESTRELLA = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z"/></svg>';
+    function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    function estrellas(n) { var h = ''; for (var i = 0; i < 5; i++) h += '<span style="color:' + (i < n ? '#E9A23B' : '#EBD9DE') + '">' + ESTRELLA + '</span>'; return '<span class="estrellas" role="img" aria-label="' + n + ' de 5 estrellas">' + h + '</span>'; }
+    var opLista = document.getElementById('op-lista');
+    if (OPINIONES.length) {
+        document.getElementById('op-titulo').innerHTML = 'Lo que dicen <em>quienes ya tienen uno.</em>';
+        document.getElementById('op-intro').textContent = 'Opiniones de personas que han recibido un ramo nuestro, tal cual nos las mandaron.';
+        opLista.innerHTML = OPINIONES.map(function (o) { return '<article class="op-card">' + estrellas(o.estrellas) + '<p>' + esc(o.texto) + '</p><small>' + esc(o.nombre || 'Sin nombre') + (o.ramo ? ' · ' + esc(o.ramo) : '') + (o.fecha ? ' · ' + esc(o.fecha) : '') + '</small></article>'; }).join('');
+    } else {
+        opLista.innerHTML = '<div class="op-vacio"><span class="estrellas" aria-hidden="true">' + ESTRELLA + ESTRELLA + ESTRELLA + ESTRELLA + ESTRELLA + '</span><p>La primera opinión <em>puede ser la tuya.</em></p><small>Aquí saldrán las opiniones de quienes reciban nuestros ramos.</small></div>';
+    }
+    var opN = 0, opRamo = '', pon = document.getElementById('pon-estrellas');
+    for (var s = 1; s <= 5; s++) { var sb = document.createElement('button'); sb.type = 'button'; sb.dataset.n = s; sb.setAttribute('role', 'radio'); sb.setAttribute('aria-checked', 'false'); sb.setAttribute('aria-label', s + (s === 1 ? ' estrella' : ' estrellas')); sb.innerHTML = ESTRELLA; pon.appendChild(sb); }
+    function pintaEstrellas() { pon.querySelectorAll('button').forEach(function (b) { var n = +b.dataset.n; b.classList.toggle('on', n <= opN); b.setAttribute('aria-checked', n === opN ? 'true' : 'false'); }); }
+    pon.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; opN = +b.dataset.n; pintaEstrellas(); });
+    var opR = document.getElementById('op-ramo');
+    RAMOS.map(function (r) { return r.n; }).concat(['Girasol en maceta', 'Uno diseñado por mí']).forEach(function (n) { var b = document.createElement('button'); b.type = 'button'; b.className = 'ch'; b.textContent = n; b.setAttribute('aria-pressed', 'false'); opR.appendChild(b); });
+    opR.addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b) return; opRamo = opRamo === b.textContent ? '' : b.textContent; opR.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x.textContent === opRamo ? 'true' : 'false'); }); });
+    document.getElementById('op-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var texto = val('op-texto'), nombre = val('op-nombre'), contacto = val('op-contacto'), boton = this.querySelector('[type=submit]'), form = this;
+        if (!opN) { avisar('Elige cuántas estrellas le das.'); return; }
+        if (!contactoValido(contacto)) { avisar('Escribe tu correo o teléfono para comprobar tu pedido.'); document.getElementById('op-contacto').focus(); return; }
+        if (texto.length < 3) { avisar('Escribe tu opinión antes de enviarla.'); document.getElementById('op-texto').focus(); return; }
+        var st = ''; for (var i = 0; i < 5; i++) st += i < opN ? '★' : '☆';
+        var campos = { 'Estrellas': st + ' (' + opN + ' de 5)', 'Ramo': opRamo || 'no lo dice', 'Nombre': nombre || 'prefiere que no salga', 'Contacto (no se publica)': contacto, 'Opinión': texto };
+        enviar('⭐ Nueva opinión para la web', campos, contacto, boton, function () {
+            form.reset(); opN = 0; opRamo = ''; pintaEstrellas(); opR.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
+            avisar('¡Gracias! Hemos recibido tu opinión.');
+        });
+    });
+
+    // Instagram: el usuario, sin la @ (por ejemplo: petaloeterno)
+    var INSTAGRAM = 'petalo_eterno_26';
+    var igBtn = document.getElementById('ig-btn');
+    if (INSTAGRAM) {
+        var igUrl = 'https://www.instagram.com/' + INSTAGRAM + '/';
+        igBtn.href = igUrl; igBtn.target = '_blank'; igBtn.rel = 'noopener';
+        document.getElementById('ig-user').textContent = ': @' + INSTAGRAM;
+        document.getElementById('pie-ig').innerHTML = ' · <a href="' + igUrl + '" target="_blank" rel="noopener">@' + esc(INSTAGRAM) + '</a>';
+        document.getElementById('instagram').hidden = false;
+    }
+
+    // Portada: cada foto gira desde el centro de la escena, así las tres comparten el mismo punto de fuga
+    (function () {
+        var esc = document.getElementById('esc-hero'); if (!esc) return;
+        if (window.innerWidth < 600) esc.style.setProperty('--ry', '-5deg');
+        function centra() { var w = esc.offsetWidth, h = esc.offsetHeight; esc.querySelectorAll('.slot').forEach(function (sl) { sl.style.transformOrigin = (w / 2 - sl.offsetLeft) + 'px ' + (h * 0.42 - sl.offsetTop) + 'px'; }); }
+        centra(); window.addEventListener('resize', centra);
+    })();
+
+    // Profundidad 3D en las fotos reales: las escenas se mecen solas y giran con el ratón (o al bajar, en el móvil);
+    // las tarjetas se levantan al aparecer, se inclinan y la foto se mueve dentro del marco.
+    (function () {
+        if (quieto || !('IntersectionObserver' in window)) return;
+        var fino = window.matchMedia('(hover: hover) and (pointer: fine)').matches, vh = window.innerHeight, items = [], corriendo = false, t0 = 0;
+        window.addEventListener('resize', function () { vh = window.innerHeight; });
+        var io = new IntersectionObserver(function (es) { es.forEach(function (x) { var it = x.target.__p3d; it.vis = x.isIntersecting; if (x.intersectionRatio >= 0.15) it.visto = true; if (it.vis) arranca(); }); }, { threshold: [0, 0.15] });
+        function nuevo(el, tipo, o) {
+            o = o || {};
+            var it = { el: el, tipo: tipo, o: o, mx: 0, my: 0, enc: false, vis: false, visto: false, rx: o.rx || 0, ry: o.ry || 0, ty: 0, gx: 30, gy: 40, px: 0, py: 0, ent: tipo === 'tarjeta' && !o.sinEntrada ? 1 : 0 };
+            var zona = o.zona || el;
+            if (fino) {
+                zona.addEventListener('pointermove', function (e) { var r = zona.getBoundingClientRect(); it.mx = (e.clientX - r.left) / r.width - 0.5; it.my = (e.clientY - r.top) / r.height - 0.5; it.enc = true; arranca(); });
+                zona.addEventListener('pointerleave', function () { it.mx = 0; it.my = 0; it.enc = false; });
+            }
+            if (tipo === 'tarjeta') {
+                el.classList.add('p3d');
+                var caja = el.querySelector('.foto');
+                if (!caja) { var im = el.querySelector('img'); if (im) { var rc = document.createElement('div'); rc.className = 'recorte'; rc.style.clipPath = 'inset(0 round ' + getComputedStyle(el).borderTopLeftRadius + ')'; im.parentNode.insertBefore(rc, im); rc.appendChild(im); } }
+                var b = document.createElement('i'); b.className = 'brillo'; (caja || el).appendChild(b);
+            }
+            el.__p3d = it; items.push(it); io.observe(el);
+        }
+
+        // Carrusel de la portada: cada pocos segundos todas avanzan un puesto (derecha -> delante -> izquierda -> detrás -> derecha)
+        var carr = (function () {
+            // Anillo de fotos: delante (0), derecha (1), detrás (2), izquierda (última). Las demás esperan escondidas detrás.
+            var cartas = [].slice.call(document.querySelectorAll('#esc-hero .giro')); if (!cartas.length) return null;
+            var N = cartas.length, movil = window.innerWidth < 600;
+            var POS = movil
+                ? [{ x: 0, y: 0, z: 60, a: 0, s: 1, v: 0, o: 1 }, { x: 100, y: 34, z: -150, a: -22, s: .8, v: .16, o: 1 }, { x: 0, y: 22, z: -300, a: 0, s: .7, v: .3, o: 1 }, { x: -100, y: 34, z: -150, a: 22, s: .8, v: .16, o: 1 }, { x: 0, y: 30, z: -430, a: 0, s: .62, v: .4, o: 0 }]
+                : [{ x: 0, y: 0, z: 60, a: 0, s: 1, v: 0, o: 1 }, { x: 172, y: 48, z: -150, a: -22, s: .86, v: .16, o: 1 }, { x: 0, y: 30, z: -330, a: 0, s: .74, v: .3, o: 1 }, { x: -172, y: 48, z: -150, a: 22, s: .86, v: .16, o: 1 }, { x: 0, y: 40, z: -470, a: 0, s: .66, v: .4, o: 0 }];
+            function rol(q) { return q === 0 ? 0 : q === 1 ? 1 : q === N - 1 ? 3 : q === 2 ? 2 : 4; }
+            function copia(o) { return { x: o.x, y: o.y, z: o.z, a: o.a, s: o.s, v: o.v, o: o.o }; }
+            var st = cartas.map(function (c, i) { var q = c.dataset.q != null ? +c.dataset.q : i, r = rol(q); return { el: c, cu: c.querySelector('.cuadro'), velo: c.querySelector('.velo'), q: q, r: r, de: copia(POS[r]), a: copia(POS[r]), ya: copia(POS[r]) }; });
+            var DUR = 1300, ESPERA = 3000, t0 = -1e9, ultimo = performance.now(), pausa = false;
+            function suave(x) { return x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+            function avanza(dir) {
+                st.forEach(function (c) {
+                    c.de = copia(c.ya); c.q = (c.q + (dir > 0 ? N - 1 : 1)) % N; c.r = rol(c.q); c.a = POS[c.r];
+                    c.el.className = c.el.className.replace(/\bp\d\b/, 'p' + c.r); c.cu.classList.toggle('zoom', c.r === 0);
+                });
+                t0 = ultimo = performance.now(); arranca();
+            }
+            st.forEach(function (c) { c.cu.addEventListener('click', function (e) { if (c.r === 0) return; e.stopPropagation(); if (c.r !== 4) avanza(c.r === 3 ? -1 : 1); }); });
+            var marco = document.getElementById('marco');
+            if (fino) { marco.addEventListener('pointerenter', function () { pausa = true; }); marco.addEventListener('pointerleave', function () { pausa = false; ultimo = performance.now() - ESPERA * 0.5; }); }
+            document.addEventListener('visibilitychange', function () { ultimo = performance.now(); });
+            return function (ahora, rx, ry) {
+                if (!pausa && ahora - ultimo > ESPERA + DUR) avanza(1);
+                var e = suave(Math.min(1, Math.max(0, (ahora - t0) / DUR)));
+                st.forEach(function (c) {
+                    var v = c.ya; for (var k in v) v[k] = c.de[k] + (c.a[k] - c.de[k]) * e;
+                    c.el.style.transform = 'perspective(1500px) rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg) translate3d(' + v.x.toFixed(1) + 'px,' + v.y.toFixed(1) + 'px,' + v.z.toFixed(1) + 'px) rotateY(' + v.a.toFixed(2) + 'deg) scale(' + v.s.toFixed(3) + ')';
+                    c.el.style.zIndex = Math.round(500 + v.z);
+                    c.el.style.opacity = v.o.toFixed(3);
+                    c.el.style.pointerEvents = v.o < .5 ? 'none' : '';
+                    c.velo.style.opacity = v.v.toFixed(3);
+                });
+            };
+        })();
+        function arranca() { if (!corriendo) { corriendo = true; t0 = performance.now(); requestAnimationFrame(paso); } }
+        function paso(t) {
+            var dt = Math.min(50, Math.max(0, t - t0)); t0 = t;
+            var k = 1 - Math.pow(0.9, dt / 16.7), s = t / 1000, alguno = false;
+            items.forEach(function (it) {
+                if (!it.vis) return; alguno = true;
+                var r = it.el.getBoundingClientRect(), o = it.o;
+                var p = Math.max(-1, Math.min(1, ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2)));
+                if (it.tipo === 'escena') {
+                    var a = o.rx - p * 7 + Math.sin(s * 0.55 + o.fase) * 1.6 - it.my * 12;
+                    var b = o.ry + Math.sin(s * 0.4 + o.fase) * 5 + it.mx * 24;
+                    it.rx += (a - it.rx) * k; it.ry += (b - it.ry) * k;
+                    if (o.vars) { it.el.style.setProperty('--rx', it.rx.toFixed(2) + 'deg'); it.el.style.setProperty('--ry', it.ry.toFixed(2) + 'deg'); if (carr) carr(t, it.rx, it.ry); }
+                    else it.el.style.transform = 'rotateX(' + it.rx.toFixed(2) + 'deg) rotateY(' + it.ry.toFixed(2) + 'deg)';
+                } else {
+                    if (it.visto && it.ent > 0) it.ent = Math.max(0, it.ent - dt / 950);
+                    var e = it.ent * it.ent * it.ent;
+                    it.rx += ((p * (fino ? 6 : 9) - it.my * 12) - it.rx) * k; it.ry += (it.mx * 14 - it.ry) * k; it.ty += (0 - it.ty) * k;
+                    it.gx += ((it.enc ? (it.mx + 0.5) * 100 : 30) - it.gx) * k; it.gy += ((it.enc ? (it.my + 0.5) * 100 : 45 - p * 40) - it.gy) * k;
+                    it.px += (-it.mx * 14 - it.px) * k; it.py += ((p * 16 - it.my * 12) - it.py) * k;
+                    it.el.style.transform = 'perspective(1000px) translateY(' + (it.ty + e * 60).toFixed(1) + 'px) rotateX(' + (it.rx + e * 24).toFixed(2) + 'deg) rotateY(' + it.ry.toFixed(2) + 'deg)';
+                    var st = it.el.style; st.setProperty('--gx', it.gx.toFixed(1) + '%'); st.setProperty('--gy', it.gy.toFixed(1) + '%'); st.setProperty('--px', it.px.toFixed(1) + 'px'); st.setProperty('--py', it.py.toFixed(1) + 'px');
+                }
+            });
+            if (alguno) requestAnimationFrame(paso); else corriendo = false;
+        }
+        nuevo(document.getElementById('esc-hero'), 'escena', { rx: 6, ry: window.innerWidth < 600 ? -5 : -12, fase: 0, vars: true, zona: document.querySelector('.hero') });
+        nuevo(document.getElementById('esc-det'), 'escena', { rx: 5, ry: 10, fase: 2, zona: document.getElementById('detalles') });
+        document.querySelectorAll('#lista .card, .cerca figure').forEach(function (el) { nuevo(el, 'tarjeta'); });
+        var red = document.querySelector('.cierre .redonda'); if (red) nuevo(red, 'tarjeta', { sinEntrada: true });
+    })();
+
+    // Aparición al bajar
+    var rv = document.querySelectorAll('.rv');
+    if (!('IntersectionObserver' in window) || quieto) rv.forEach(function (x) { x.classList.add('in'); });
+    else { var io = new IntersectionObserver(function (es) { es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: 0.1 }); rv.forEach(function (x) { io.observe(x); }); }
+})();
+</script>
+</body>
+</html>
