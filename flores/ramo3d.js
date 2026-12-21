@@ -219,12 +219,16 @@ export function crear(caja, avisos) {
     Object.assign(sol.shadow.camera, { left: -3.4, right: 3.4, top: 3.8, bottom: -3.4, near: 1, far: 16 }); sol.shadow.bias = -.0012; sol.shadow.normalBias = .03; sol.shadow.radius = 5; sol.target.position.set(0, 1.5, 0); escena.add(sol, sol.target);
     const relleno = new THREE.DirectionalLight('#dfe6ff', .9); relleno.position.set(-4, 2.5, 3); escena.add(relleno);
     const cargar = new THREE.TextureLoader();
-    cargar.load('img/r3-luz.jpg', t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.PMREMGenerator(R); escena.environment = g.fromEquirectangular(t).texture; escena.environmentIntensity = 1.1; g.dispose(); t.dispose(); listo.luz = true; anima(); if (avisos.alCargar) avisos.alCargar(); });
+    // Si una imagen falla se reintenta; y si no llega, el ramo sale igual con luz de estudio
+    function imagen(url, bien, mal, n = 0) { cargar.load(url + (n ? '?r=' + n : ''), bien, undefined, () => n < 2 ? setTimeout(() => imagen(url, bien, mal, n + 1), 900 * (n + 1)) : mal && mal()); }
+    function empieza() { listo.luz = true; anima(); if (avisos.alCargar) avisos.alCargar(); }
+    imagen('img/r3-luz.jpg', t => { t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace; const g = new THREE.PMREMGenerator(R); escena.environment = g.fromEquirectangular(t).texture; escena.environmentIntensity = 1.1; g.dispose(); t.dispose(); empieza(); },
+        () => { const h = new THREE.HemisphereLight('#ffffff', '#c9b3a6', 2.2); escena.add(h); me.add(h.clone()); empieza(); });
     const listo = {};
 
     // La mesa, con el borde del fondo desenfocado como en una foto
-    const madera = cargar.load('img/r3-mesa.jpg', () => anima()); madera.colorSpace = THREE.SRGBColorSpace; madera.wrapS = madera.wrapT = THREE.RepeatWrapping; madera.repeat.set(3, 3); madera.rotation = PI / 2; madera.anisotropy = 8;
-    const mm = new THREE.MeshStandardMaterial({ map: madera, roughness: .55, transparent: true });
+    const madera = new THREE.Texture(); imagen('img/r3-mesa.jpg', t => { madera.image = t.image; madera.needsUpdate = true; mm.color.set('#ffffff'); mm.map = madera; mm.needsUpdate = true; anima(); }); madera.colorSpace = THREE.SRGBColorSpace; madera.wrapS = madera.wrapT = THREE.RepeatWrapping; madera.repeat.set(3, 3); madera.rotation = PI / 2; madera.anisotropy = 8;
+    const mm = new THREE.MeshStandardMaterial({ color: '#D3BFA8', roughness: .55, transparent: true });
     mm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position.xy;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <opaque_fragment>', 'diffuseColor.a *= 1. - smoothstep(2.3, 4.6, vQ.y);\n#include <opaque_fragment>'); };
     const mesa = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), mm); mesa.rotation.x = -PI / 2; mesa.position.z = 0; mesa.receiveShadow = true; escena.add(mesa);
 
