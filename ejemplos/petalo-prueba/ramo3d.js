@@ -199,7 +199,7 @@ function hojaPapel(az, alto, abre, semilla) {           // una hoja de papel dob
     return superficie(56, 40, (a, v) => {
         const u = a * 2 - 1, g = az + u * abre, frente = Math.cos(g), H = alto * (1 - .2 * Math.pow(Math.abs(u), 1.3) + .035 * Math.sin(u * 7 + semilla * 3));
         if (v < .3) { const k = 1 - v / .3, r = .13 + .3 * Math.pow(k, 1.25) * (1 + .16 * Math.sin(g * 7 + semilla)); return V(Math.sin(g) * r, -ATADO * .97 * k, Math.cos(g) * r); }
-        const k = (v - .3) / .7, al = (.3 + suave(0, .55, k) * (.5 - .02 * frente)) + .05 * k * Math.sin(u * 8 + semilla * 5) + .028 * k * ruido(u * 5 + semilla, k * 5), l = k * H;
+        const k = (v - .3) / .7, al = (.3 + suave(0, .55, k) * (.52 + .03 * frente)) + .05 * k * Math.sin(u * 8 + semilla * 5) + .028 * k * ruido(u * 5 + semilla, k * 5), l = k * H;
         return V(Math.sin(g) * (.13 + Math.sin(al) * l), Math.cos(al) * l + .05 * k * k * ruido(u * 3, semilla), Math.cos(g) * (.13 + Math.sin(al) * l));
     });
 }
@@ -227,10 +227,10 @@ export function crear(caja, avisos) {
     const listo = {};
 
     // La mesa, con el borde del fondo desenfocado como en una foto
-    const madera = new THREE.Texture(); imagen('img/r3-mesa.jpg', t => { madera.image = t.image; madera.needsUpdate = true; mm.color.set('#ffffff'); mm.map = madera; mm.needsUpdate = true; anima(); }); madera.colorSpace = THREE.SRGBColorSpace; madera.wrapS = madera.wrapT = THREE.RepeatWrapping; madera.repeat.set(3, 3); madera.rotation = PI / 2; madera.anisotropy = 8;
+    const madera = new THREE.Texture(); imagen('img/r3-mesa.jpg', t => { madera.image = t.image; madera.needsUpdate = true; mm.color.set('#ffffff'); mm.map = madera; mm.needsUpdate = true; anima(); }); madera.colorSpace = THREE.SRGBColorSpace; madera.wrapS = madera.wrapT = THREE.RepeatWrapping; madera.repeat.set(5, 3.4); madera.rotation = PI / 2; madera.anisotropy = 8;
     const mm = new THREE.MeshStandardMaterial({ color: '#D3BFA8', roughness: .55, transparent: true });
-    mm.onBeforeCompile = s => { s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position.xy;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <opaque_fragment>', 'diffuseColor.a *= 1. - smoothstep(2.3, 4.6, vQ.y);\n#include <opaque_fragment>'); };
-    const mesa = new THREE.Mesh(new THREE.PlaneGeometry(24, 14), mm); mesa.rotation.x = -PI / 2; mesa.position.z = 0; mesa.receiveShadow = true; escena.add(mesa);
+    const borde = { value: 0 }; mm.onBeforeCompile = s => { s.uniforms.uBorde = borde; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vQ;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvQ = position.xy;'); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uBorde; varying vec2 vQ;').replace('#include <opaque_fragment>', 'diffuseColor.a *= 1. - smoothstep(2.3 + uBorde, 4.6 + uBorde * 1.4, vQ.y);\n#include <opaque_fragment>'); };
+    const mesa = new THREE.Mesh(new THREE.PlaneGeometry(26, 26, 40, 40), mm); mesa.rotation.x = -PI / 2; mesa.position.z = 0; mesa.receiveShadow = true; escena.add(mesa);
 
     const GEO = {}, geo = t => GEO[t] || (GEO[t] = (() => { const q = new Pieza(); HACER[t](q); return q.geo(CAPAS); })());
     function planta(t, c, b) { const m = new THREE.Mesh(geo(t), material(paleta(t, c, b))); m.receiveShadow = true; const s = new THREE.Mesh(geo(t).userData.sombra, SOMBRA); s.castShadow = true; m.add(s); return m; }
@@ -238,15 +238,15 @@ export function crear(caja, avisos) {
     TALLO.translate(0, .5, 0);
 
     // ---------- Colocar las flores: se reparten solas en una cúpula ----------
-    const vivas = new Map(), eje = V(0, Math.cos(.46), Math.sin(.46)); let Rd = 1.6, Rv = 1.6, elegida = null, arrastre = null;
+    const vivas = new Map(), eje = V(0, Math.cos(.17), Math.sin(.17)); let Rd = 1.6, Rv = 1.6, elegida = null, arrastre = null;
     const ALTA = { tulipan: 1, lavanda: 1 };
     function sitio(f, i) {
         const g = i * 2.4 + .6, a = ALTA[f.t] ? .5 : .22 + .1 * (i % 4), d = V(Math.sin(a) * Math.cos(g), 0, Math.sin(a) * Math.sin(g));
-        return eje.clone().add(d).add(ALTA[f.t] ? V(0, .5, -.75) : V(0, 0, .1)).normalize();
+        return eje.clone().add(d).add(ALTA[f.t] ? V(0, .5, -.12) : V(0, 0, 0)).normalize();
     }
     function repartir() {
         const L = [...vivas.values()].filter(f => !f.fuera); let area = 0; L.forEach(f => area += FLORES[f.t] ** 2);
-        Rd = Math.min(2.5, Math.max(1.5, Math.sqrt(area * 1.12)));
+        Rd = Math.min(2.5, Math.max(1.42, Math.sqrt(area * .96)));
         const e = V();
         for (let k = 0; k < 160; k++) {
             for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
@@ -254,7 +254,9 @@ export function crear(caja, avisos) {
                 if (l < 1e-3) { e.set(.01 * (i + 1), 0, .01 * (j + 1)); l = e.length(); }
                 if (l < min) { e.multiplyScalar((min - l) / l * .5); a.d.addScaledVector(e, a.fijo ? .25 : 1); b.d.addScaledVector(e, b.fijo ? -.25 : -1); }
             }
-            L.forEach(f => { if (!f.fijo) f.d.addScaledVector(ALTA[f.t] ? V(0, .9, -.1) : eje, .012); f.d.normalize(); if (f.d.y < .42) { f.d.y = .42; f.d.normalize(); } if (f.d.z < -.36) { f.d.z = -.36; f.d.normalize(); } });
+            // que el conjunto quede centrado, para verse lleno desde cualquier lado
+            let mx = 0, mz = 0; L.forEach(f => { const w = FLORES[f.t] ** 2 / area; mx += f.d.x * w; mz += f.d.z * w; }); L.forEach(f => { if (!f.fijo && k < 140) { f.d.x -= mx * .06; f.d.z -= (mz - .07) * .06; } });
+            L.forEach(f => { if (!f.fijo) f.d.addScaledVector(ALTA[f.t] ? V(0, 1, -.06) : eje, .009); f.d.normalize(); if (f.d.y < .5) { const h = Math.hypot(f.d.x, f.d.z) || 1, q = .866 / h; f.d.set(f.d.x * q, .5, f.d.z * q); } });
         }
     }
     const UP = V(0, 1, 0), qa = new THREE.Quaternion(), qb = new THREE.Quaternion(), va = V();
@@ -262,22 +264,32 @@ export function crear(caja, avisos) {
         const alza = (ALTA[f.t] ? .16 : 0) + f.extra + f.sube * .42, l = Rv + alza;
         f.g.quaternion.setFromUnitVectors(UP, va.copy(f.dv).normalize()); qa.setFromEuler(new THREE.Euler(f.bx, 0, f.bz)); f.g.quaternion.premultiply(qa);
         f.g.scale.setScalar(Math.max(.001, f.s)); f.tallo.scale.y = l; f.cab.position.y = l;
-        va.copy(f.dv).multiplyScalar(ALTA[f.t] ? 1.6 : .75).add(V(0, .06, ALTA[f.t] ? .12 : .55)).normalize(); qb.setFromUnitVectors(UP, va); qa.setFromUnitVectors(UP, f.dv.clone().normalize()).invert();
+        va.copy(f.dv).multiplyScalar(ALTA[f.t] ? 1.6 : .75).add(V(0, .06, ALTA[f.t] ? .04 : .2)).normalize(); qb.setFromUnitVectors(UP, va); qa.setFromUnitVectors(UP, f.dv.clone().normalize()).invert();
         f.cab.quaternion.copy(qa).multiply(qb).multiply(qa.setFromAxisAngle(UP, f.giro));
         f.m.material.userData.u.uLuz.value = f.luz;
     }
     const verdes = new THREE.Group(), perlas = new THREE.Group(), papel = new THREE.Group(), tarjeta = new THREE.Group(); ramo.position.y = ATADO; ramo.add(verdes, perlas, papel, tarjeta);
+    // Los huecos más libres entre las flores, para que un rizo o una perla no tape ninguna
+    function huecos(n, max, min) {
+        const C = [], O = [...vivas.values()].filter(f => !f.fuera).map(f => [f.d, FLORES[f.t] * .85 / Rd]), S = [];
+        for (let i = 0; i < 260; i++) { const g = i * 2.39996, a = min + (max - min) * Math.sqrt((i + .5) / 260); C.push(V(Math.sin(a) * Math.sin(g), Math.cos(a), Math.sin(a) * Math.cos(g))); }
+        for (let k = 0; k < n; k++) { let m = null, mejor = -9; C.forEach(c => { let q = 9; O.forEach(([d, r]) => { q = Math.min(q, c.distanceTo(d) - r); }); S.forEach(d => { q = Math.min(q, c.distanceTo(d) - .16); }); if (q > mejor) { mejor = q; m = c; } }); if (mejor < .015) break; S.push(m); }
+        return S;
+    }
     function hacerVerdes() {
-        verdes.clear();
-        [[-1.25, .95, 'hoja', 1], [1.3, .9, 'hoja', .95], [2.5, .55, 'hoja', 1], [-2.45, .5, 'hoja', .95], [.0, 1.12, 'hoja', .8], [-.75, 1.08, 'hoja', .75], [-1.9, .72, 'rizo', 1], [1.75, .78, 'rizo', .95]].forEach(([g, a, t, e]) => {
-            const o = new THREE.Group(), m = planta(t, 'rosa'); m.scale.setScalar(e); m.position.y = t === 'rizo' ? Rd * .82 : Rd * .72; m.rotation.y = -PI / 2; o.add(m); const k = a * (.8 + .12 * Rd);
+        verdes.children.forEach(o => o.children[0].material.dispose()); verdes.clear();
+        // corona de hojas por todo el borde, relleno entre las flores y tres rizos
+        const L = []; for (let i = 0; i < 9; i++) L.push([.35 + i * 2 * PI / 9, .98 + .1 * Math.sin(i * 4), 'hoja', .9 + .1 * Math.sin(i * 7)]); for (let i = 0; i < 6; i++) L.push([i * PI / 3, .42 + .12 * (i % 2), 'hoja', .62]);
+        huecos(3, .8, .5).forEach(d => L.push([Math.atan2(d.x, d.z), Math.acos(d.y), 'rizo', .9]));
+        L.forEach(([g, a, t, e]) => {
+            const o = new THREE.Group(), m = planta(t, 'rosa'); m.scale.setScalar(e); m.position.y = t === 'rizo' ? Rd * .82 : e < .7 ? Rd * .6 : Rd * .68; m.rotation.y = -PI / 2; o.add(m); const k = t === 'rizo' ? a : a * (.68 + .12 * Rd);
             o.quaternion.setFromUnitVectors(UP, V(Math.sin(g) * Math.sin(k), Math.cos(k), Math.cos(g) * Math.sin(k))); if (t === 'hoja') m.rotation.y = -g + PI / 2 + Math.sin(g * 9) * .3; o.userData.b = o.quaternion.clone(); verdes.add(o);
         });
     }
     const PERLA = new THREE.MeshPhysicalMaterial({ color: '#F6EEE6', roughness: .22, clearcoat: .8, sheen: .4 }), HILO = new THREE.MeshStandardMaterial({ color: '#DDD3C4', roughness: .6 });
     function hacerPerlas() {
         perlas.clear(); const bg = new THREE.SphereGeometry(.052, 20, 14), hg = new THREE.CylinderGeometry(.006, .006, 1, 5); hg.translate(0, .5, 0);
-        for (let i = 0; i < 11; i++) { const g = i * 2.4, a = .18 + .055 * i, d = eje.clone().add(V(Math.cos(g) * a, 0, Math.sin(g) * a)).normalize(), l = Rd + .2 + .08 * Math.sin(i * 4), b = new THREE.Mesh(bg, PERLA), h = new THREE.Mesh(hg, HILO); b.position.copy(d).multiplyScalar(l); h.quaternion.setFromUnitVectors(UP, d); h.scale.y = l; b.castShadow = true; perlas.add(b, h); }
+        huecos(11, .95, 0).forEach((d, i) => { const l = Rd + .16 + .08 * Math.sin(i * 4), b = new THREE.Mesh(bg, PERLA), h = new THREE.Mesh(hg, HILO); b.position.copy(d).multiplyScalar(l); h.quaternion.setFromUnitVectors(UP, d); h.scale.y = l; b.castShadow = true; perlas.add(b, h); });
     }
     let RP = 0;
     function hacerPapel(k, lazo) {
@@ -286,7 +298,7 @@ export function crear(caja, avisos) {
         const fino = k === 'blanco' || k === 'rosa' || k === 'lila';
         const m = new THREE.MeshPhysicalMaterial({ color: map ? '#ffffff' : PAPEL[k], map, bumpMap: am, bumpScale: 1.6, roughness: .78, side: THREE.DoubleSide, sheen: fino ? .3 : 0, emissive: fino ? PAPEL[k] : '#000', emissiveIntensity: fino ? .1 : 0 });
         RP = Rd; const e = .62 + Rd * .3;
-        [[PI, 2.25, 1.05, 1], [PI - 1.15, 1.95, .95, 2], [PI + 1.15, 1.98, .95, 3], [1.35, 1.5, .85, 4], [-1.35, 1.52, .85, 5], [.55, 1.12, .85, 6], [-.5, 1.08, .9, 7]].forEach(([az, H, ab, s], i) => { const h = new THREE.Mesh(hojaPapel(az, H * e, ab, s), m); h.castShadow = h.receiveShadow = true; h.scale.setScalar(1 + i * .012); papel.add(h); });
+[[PI, 1.86, 1, 1], [PI - 1.1, 1.72, .95, 2], [PI + 1.1, 1.74, .95, 3], [1.2, 1.56, .9, 4], [-1.2, 1.58, .9, 5], [.42, 1.4, .85, 6], [-.45, 1.36, .9, 7]].forEach(([az, H, ab, s], i) => { const h = new THREE.Mesh(hojaPapel(az, H * e, ab, s), m); h.castShadow = h.receiveShadow = true; h.scale.setScalar(1 + i * .012); papel.add(h); });
         const c = new THREE.Color(COL[lazo] || COL.rosa), raso = new THREE.MeshPhysicalMaterial({ color: c, roughness: .34, sheen: 1, sheenColor: c.clone().lerp(new THREE.Color('#fff'), .5), sheenRoughness: .4, side: THREE.DoubleSide });
         const b = new THREE.Mesh(superficie(40, 4, (a, v) => { const g = a * 2 * PI, r = .185 + .012 * Math.sin(v * PI); return V(Math.sin(g) * r, (v - .5) * .17, Math.cos(g) * r); }), raso), L = [];
         const an = x => { x.w = v => .36 + .64 * Math.sqrt(Math.sin(PI * Math.min(1, Math.max(0, v)))) - .3 * Math.exp(-Math.pow((v - .5) / .12, 2)); return x; };
@@ -326,16 +338,19 @@ export function crear(caja, avisos) {
             const k = f.c + f.b; if (v.k !== k) { v.k = k; paleta(f.t, f.c, f.b).forEach((c, j) => v.m.material.userData.u.uPal.value[j].set(c)); if (v.s > .5) v.vs += 2.2; }
         });
         if (cambia) repartir(); ant.n = e.flores.length;
-        if (e.papel !== ant.papel || e.lazo !== ant.lazo || Math.abs(RP - Rd) > .12) { hacerPapel(e.papel, e.lazo); hacerVerdes(); hacerPerlas(); ant.papel = e.papel; ant.lazo = e.lazo; }
+        if (e.papel !== ant.papel || e.lazo !== ant.lazo || Math.abs(RP - Rd) > .12) { hacerPapel(e.papel, e.lazo); ant.papel = e.papel; ant.lazo = e.lazo; }
+        if (cambia) { hacerVerdes(); hacerPerlas(); }
         verdes.visible = !!e.verde; perlas.visible = !!e.perlas; hacerTarjeta(e.tarjeta, e.para || ''); if (!vivas.has(elegida) || vivas.get(elegida).fuera) elegida = null; sombras = true; anima();
     }
     function sitios() { const o = {}; vivas.forEach(f => { if (!f.fuera) o[f.id] = { d: f.d.toArray(), fijo: f.fijo }; }); return o; }
 
     // ---------- Movimiento: solo se dibuja cuando algo cambia ----------
-    let giro = quieto ? 0 : -1.1, vg = 0, meta = 0, libre = false, cerca = 0, cercaM = 0, raf = 0, t0 = 0, visible = false, sombras = true, A = 1;
+    const FRENTE = .4; let alza = FRENTE, alzaM = FRENTE, giro = quieto ? 0 : -1.1, vg = 0, meta = 0, libre = false, cerca = 0, cercaM = 0, raf = 0, t0 = 0, visible = false, sombras = true, A = 1;
     function encuadre() {
         const alto = Rv + 1.05, dist = (A > .95 ? 1 : .95 / A) * (6.1 + Rv * 2.3) * (1 - .42 * cerca), y = 1.06 + Rv * .52 + cerca * .85;
-        cam.position.set(0, y + dist * .27, dist); cam.lookAt(0, y - .05, 0); cam.updateProjectionMatrix();
+        const d = dist * 1.035, arr = suave(.4, 1.3, alza), ty = y - .05 * (1 - arr), k = .16 * arr; borde.value = 6 * suave(.3, .75, alza);
+        // desde arriba se centra en las flores, que miran un poco hacia delante
+        const cx = Math.sin(giro) * k, cz = Math.cos(giro) * k; cam.position.set(cx, Math.max(.25, ty + Math.sin(alza) * d), cz + Math.cos(alza) * d); cam.lookAt(cx, ty, cz); cam.updateProjectionMatrix();
     }
     // Si el aparato va justo, menos nitidez y menos capas de pelusa antes que ir a tirones
     let lentos = 0, nivel = 0;
@@ -351,6 +366,7 @@ export function crear(caja, avisos) {
         else { giro += vg * dt; vg *= Math.exp(-dt * 2.6); }
         if (Math.abs(vg) > .004) mueve = true;
         ramo.rotation.y = giro; const tiron = -vg * .5;
+        const pa = alza; alza += (alzaM - alza) * Math.min(1, dt * (arrastre ? 18 : 5)); if (quieto && !arrastre) alza = alzaM; if (Math.abs(alzaM - alza) > .0015) mueve = true; else alza = alzaM;
         const pr = Rv; Rv += (Rd - Rv) * Math.min(1, dt * 7); if (Math.abs(Rd - Rv) > .002) mueve = true; else Rv = Rd;
         const pc = cerca; cerca += (cercaM - cerca) * Math.min(1, dt * 6); if (Math.abs(cercaM - cerca) > .002) mueve = true; else cerca = cercaM;
         vivas.forEach(f => {
@@ -370,7 +386,7 @@ export function crear(caja, avisos) {
     function anima() { if (!raf && visible && listo.luz) raf = requestAnimationFrame(paso); }
     function medir() { const w = caja.clientWidth, h = caja.clientHeight; if (!w || !h) return; A = w / h; cam.aspect = A; R.setSize(w, h, false); if (visible && listo.luz) { encuadre(); R.render(escena, cam); } anima(); }
     new ResizeObserver(medir).observe(caja);
-    new IntersectionObserver(e => { visible = e[0].isIntersecting; t0 = performance.now(); anima(); }, { rootMargin: '120px' }).observe(caja);
+    new IntersectionObserver(e => { visible = e[0].isIntersecting; if (!visible) lz.style.touchAction = 'pan-y'; t0 = performance.now(); anima(); }, { rootMargin: '120px' }).observe(caja);
 
     // ---------- Tocar, girar y mover ----------
     const rayo = new THREE.Raycaster(), pt = new THREE.Vector2(), bola = new THREE.Sphere(), pos = V();
@@ -382,22 +398,24 @@ export function crear(caja, avisos) {
     }
     lz.addEventListener('touchstart', e => { const f = elegida !== null && e.touches.length === 1 && bajo(e.touches[0]); if (f && f.id === elegida) e.preventDefault(); }, { passive: false });
     lz.addEventListener('pointerdown', e => {
-        if (e.button) return; const f = bajo(e); arrastre = { x: e.clientX, y: e.clientY, g: giro, meta: giro, f, modo: f && f.id === elegida ? 'mover' : 'girar', n: 0 }; try { lz.setPointerCapture(e.pointerId); } catch (_) {} anima();
+        if (e.button) return; const f = bajo(e); arrastre = { x: e.clientX, y: e.clientY, g: giro, meta: giro, a: alza, f, modo: f && f.id === elegida ? 'mover' : 'girar', n: 0 }; try { lz.setPointerCapture(e.pointerId); } catch (_) {} anima();
     });
     lz.addEventListener('pointermove', e => {
         if (!arrastre) { if (e.pointerType === 'mouse') { const f = bajo(e); lz.style.cursor = f ? 'pointer' : 'grab'; if (f && f !== lz._f && !quieto) { f.vx += .55; f.vz += (e.movementX || 1) > 0 ? -.75 : .75; anima(); } lz._f = f; } return; }
         const dx = e.clientX - arrastre.x, dy = e.clientY - arrastre.y; arrastre.n = Math.max(arrastre.n, Math.hypot(dx, dy)); if (arrastre.n < 6) return;
-        if (arrastre.modo === 'girar') { libre = true; arrastre.meta = arrastre.g + dx * .0085; }
+        if (arrastre.modo === 'girar') { libre = true; toma(true); arrastre.meta = arrastre.g + dx * .0085; alzaM = Math.min(1.5, Math.max(-.08, arrastre.a + dy * .0075)); if (avisos.alGirar) avisos.alGirar(); }
         else {
             const f = arrastre.f, o = V(); apunta(e); ramo.getWorldPosition(pos); bola.set(pos, Rd + .3);
             if (!rayo.ray.intersectSphere(bola, o)) { rayo.ray.closestPointToPoint(pos, o); }
-            o.sub(pos).applyAxisAngle(UP, -giro).normalize(); if (o.y < .42) o.y = .42; f.d.copy(o.normalize()); f.fijo = true; repartir(); arrastre.movida = true;
+            o.sub(pos).applyAxisAngle(UP, -giro).normalize(); if (o.y < .5) o.y = .5; f.d.copy(o.normalize()); f.fijo = true; repartir(); arrastre.movida = true;
         }
         anima();
     });
+    // En el móvil, el primer gesto vertical mueve la página; al empezar a girar el ramo, el dedo ya lo mueve en todas direcciones
+    function toma(si) { lz.style.touchAction = si ? 'none' : 'pan-y'; }
     function suelta(e) {
-        const a = arrastre; if (!a) return; arrastre = null; if (e.type === 'pointerup' && a.n < 6) { elegida = a.f && a.f.id !== elegida ? a.f.id : null; if (a.f && !quieto) a.f.vx += 1.1; avisos.alTocar(elegida); }
-        if (a.movida && avisos.alMover) avisos.alMover(); anima();
+        const a = arrastre; if (!a) return; arrastre = null; if (e.type === 'pointerup' && a.n < 6) { toma(true); elegida = a.f && a.f.id !== elegida ? a.f.id : null; if (a.f && !quieto) a.f.vx += 1.1; avisos.alTocar(elegida); }
+        if (a.movida) { hacerVerdes(); hacerPerlas(); if (avisos.alMover) avisos.alMover(); } anima();
     }
     lz.addEventListener('pointerup', suelta); lz.addEventListener('pointercancel', suelta);
 
@@ -416,5 +434,5 @@ export function crear(caja, avisos) {
         const k = Math.max(c.width / fondo.naturalWidth, c.height / fondo.naturalHeight), w = fondo.naturalWidth * k, h = fondo.naturalHeight * k; x.drawImage(fondo, (c.width - w) / 2, 0, w, h); x.drawImage(lz, 0, 0); return c;
     }
     medir();
-    return { poner, sitios, mini, repinta, foto, elegir(i) { elegida = i; anima(); }, cerca(si) { cercaM = si ? 1 : 0; anima(); }, gira(a) { libre = false; meta = giro + a; anima(); }, soltar() { vivas.forEach(f => { f.fijo = false; }); } };
+    return { poner, sitios, mini, repinta, foto, elegir(i) { elegida = i; anima(); }, cerca(si) { cercaM = si ? 1 : 0; anima(); }, vista(n) { const [g, a] = { frente: [0, FRENTE], arriba: [0, 1.45], lado: [-PI / 2, FRENTE], detras: [PI, FRENTE] }[n], v = 2 * PI; libre = false; meta = g + v * Math.round((giro - g) / v); if (quieto) giro = meta; alzaM = a; anima(); }, soltar() { vivas.forEach(f => { f.fijo = false; }); } };
 }
