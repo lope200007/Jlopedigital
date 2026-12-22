@@ -19,11 +19,11 @@
     <link rel="canonical" href="https://jlopedigital.vercel.app/">
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"AutoWeb Studio","description":"Páginas web, atención automática en Instagram, cartas digitales y captación de clientes para negocios.","url":"https://jlopedigital.vercel.app/","image":"https://jlopedigital.vercel.app/og-autoweb.jpg","logo":"https://jlopedigital.vercel.app/logo-autoweb.jpg","telephone":"+34644694667","areaServed":"ES","sameAs":["https://www.instagram.com/auto_webstudio26/"]}</script>
     <script>(function(d){d.classList.add('js');var q=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(q)d.classList.add('ld-done');else setTimeout(function(){d.classList.add('ld-done')},2200);})(document.documentElement);</script>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Anton&family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
             --bg: #0B0A09;
@@ -472,10 +472,42 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
+    
+        /* Móvil 3D de cada trabajo */
+        .project .shot.tres { height: 540px; background: #14110e var(--local) 50% 40% / cover no-repeat; isolation: isolate; }
+        .shot.tres::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,8,6,.12), rgba(10,8,6,.3)); }
+        .shot.tres .esc { position: absolute; inset: 0; z-index: 2; }
+        .shot.tres .m3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; touch-action: pan-y; cursor: grab; }
+        .shot.tres .m3d.coge { cursor: grabbing; }
+        .shot.tres .listo .m3d { opacity: 1; }
+        .shot.tres .esc:not(.listo) { pointer-events: none; }
+        .shot.tres .phone { transition: opacity .5s; }
+        .shot.tres .esc.listo ~ .phone { opacity: 0; visibility: hidden; }
+        .shot.tres .mandos { position: absolute; z-index: 3; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(16,14,12,.82); opacity: 0; visibility: hidden; transition: opacity .5s; }
+        .shot.tres .esc.listo ~ .mandos { opacity: 1; visibility: visible; }
+        .mandos button { font: 600 14px/1 var(--sans, inherit); font-family: inherit; color: #F2EFE9; background: none; border: 0; border-radius: 999px; min-height: 44px; padding: 0 15px; white-space: nowrap; cursor: pointer; }
+        .mandos button:first-child { background: #F2EFE9; color: #14110e; }
+        .mandos button:focus-visible, .tuyo input:focus-visible, .tuyo input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .project.next.tuyo { display: grid; text-align: left; justify-content: stretch; }
+        .tuyo form { min-width: 0; }
+        .tuyo form > label { display: block; font-size: 15px; color: #CFCDC8; margin-bottom: 10px; }
+        #tu-n { width: 100%; min-height: 54px; padding: 0 18px; font: 500 17px/1 inherit; font-family: inherit; font-size: 17px; color: #F2EFE9; background: rgba(0,0,0,.28); border: 1px solid #4a463f; border-radius: 14px; }
+        #tu-n::placeholder { color: #9a958c; }
+        .tipos { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+        .tipos label { position: relative; cursor: pointer; }
+        .tipos input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .tipos span { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid #4a463f; border-radius: 999px; font-size: 15px; }
+        .tipos input:checked + span { background: var(--accent); border-color: var(--accent); color: #14110e; font-weight: 600; }
+        .project.next .nota { font-size: 13.5px; margin: 16px 0 0; }
+        @media (max-width: 520px) { .mandos button { font-size: 13px; padding: 0 11px; } }
+        @media (min-width: 1000px) {
+            .work.pin-on .project .shot.tres { height: min(580px, calc(100vh - 330px)); min-height: 400px; }
+            .work.pin-on .project.next.tuyo { width: min(980px, 82vw); align-self: center; }
+        }
     </style>
 </head>
 <body>
-<div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><img src="logo-aw.png" alt="" width="72" height="72"><span>AutoWeb Studio</span></div></div>
+<div class="loader" id="loader" aria-hidden="true"><div class="ld-in"><img src="/logo-aw.png" alt="" width="72" height="72"><span>AutoWeb Studio</span></div></div>
 <div class="progress" id="progress" aria-hidden="true"></div>
 <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
 <div class="guides" aria-hidden="true"><div><span></span><span></span><span></span><span></span></div></div>
@@ -486,7 +518,7 @@
 <a class="skip" href="#servicios">Saltar al contenido</a>
 <header class="top" id="top">
     <div class="wrap">
-        <a href="#" class="brand" aria-label="AutoWeb Studio, inicio"><img src="logo-aw.png" alt="" width="34" height="34">AutoWeb Studio</a>
+        <a href="#" class="brand" aria-label="AutoWeb Studio, inicio"><img src="/logo-aw.png" alt="" width="34" height="34">AutoWeb Studio</a>
         <nav class="nav" aria-label="Secciones">
             <a href="#servicios">Servicios</a>
             <a href="#trabajos">Trabajos</a>
@@ -535,9 +567,9 @@
         </div>
         <div class="devices" id="devices">
             <div class="stage" id="stage">
-                <div class="slot s-l"><a class="phone" href="https://patitascalidas.com" target="_blank" rel="noopener" aria-label="Ver la tienda Patitascalidas" tabindex="-1"><div class="screen"><img class="fijo" src="patitas-portada.jpg" alt="" width="360" height="779"></div></a></div>
-                <div class="slot s-r"><a class="phone" href="ejemplos/restaurante/" aria-label="Ver el diseño de ejemplo de restaurante" tabindex="-1"><div class="screen"><img class="fijo" src="ejemplos/img/restaurante-video.jpg" alt="" width="360" height="780"></div></a></div>
-                <div class="slot s-c"><div class="float-a"><a class="phone p1" href="https://petaloeterno.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Pétalo Eterno"><div class="screen"><img src="petalo-completa.jpg" alt="Web de Pétalo Eterno" width="600" height="4923"></div></a></div></div>
+                <div class="slot s-l"><a class="phone" href="https://patitascalidas.com" target="_blank" rel="noopener" aria-label="Ver la tienda Patitascalidas" tabindex="-1"><div class="screen"><img class="fijo" src="/patitas-portada.jpg" alt="" width="360" height="779"></div></a></div>
+                <div class="slot s-r"><a class="phone" href="/ejemplos/restaurante/" aria-label="Ver el diseño de ejemplo de restaurante" tabindex="-1"><div class="screen"><img class="fijo" src="/ejemplos/img/restaurante-video.jpg" alt="" width="360" height="780"></div></a></div>
+                <div class="slot s-c"><div class="float-a"><a class="phone p1" href="https://petaloeterno.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Pétalo Eterno"><div class="screen"><img src="/petalo-completa.jpg" alt="Web de Pétalo Eterno" width="600" height="4923"></div></a></div></div>
                 <div class="slot s-chat"><div class="float-b"><div class="chatcard" id="chatcard" aria-label="Ejemplo: el asistente de Instagram contesta a un cliente">
                 <div class="cc-head"><span class="cc-av">N</span><div><b>Tu negocio</b><small><i></i>Asistente activo 24/7</small></div></div>
                 <div class="cc-thread">
@@ -572,7 +604,7 @@
             <div class="rv"><a class="btn btn-light magnet" href="https://wa.me/34644694667?text=Hola%2C%20he%20visto%20el%20v%C3%ADdeo%20y%20quiero%20una%20web%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero la mía</a></div>
         </div>
         <div class="spot-vid rv">
-            <video class="demo" id="spotv" poster="anuncio-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo de AutoWeb Studio: qué hacemos, en 24 segundos"><source src="anuncio-autoweb.webm" type="video/webm"><source src="anuncio-autoweb.mp4" type="video/mp4"></video>
+            <video class="demo" id="spotv" poster="/anuncio-poster.jpg" muted loop playsinline preload="none" aria-label="Vídeo de AutoWeb Studio: qué hacemos, en 24 segundos"><source src="/anuncio-autoweb.webm" type="video/webm"><source src="/anuncio-autoweb.mp4" type="video/mp4"></video>
             <button class="spot-snd" id="spots" type="button" aria-pressed="false">🔊 Activar sonido</button>
         </div>
     </div>
@@ -638,7 +670,7 @@
 
 <!-- Vista previa que sigue al ratón (ordenador) -->
 <div class="preview" id="preview" aria-hidden="true">
-    <div class="pv" data-k="web"><img src="petalo-completa.jpg" alt=""></div>
+    <div class="pv" data-k="web"><img src="/petalo-completa.jpg" alt=""></div>
     <div class="pv" data-k="carta"><div class="pv-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M10 5.5h4M9 10h6M9 13.5h6M9 17h3"/></svg><b>Tu carta en un enlace</b><span>Precios a la vista y reserva por WhatsApp.</span></div></div>
     <div class="pv" data-k="ig"><div class="pv-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg><b>«¿Tenéis hueco mañana?»</b><span>Respondido al momento, a cualquier hora.</span></div></div>
     <div class="pv" data-k="redes"><div class="pv-card"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="M8 14h3M8 17h6"/></svg><b>Publicaciones programadas</b><span>Tu negocio comunica todos los días.</span></div></div>
@@ -656,8 +688,10 @@
     <div class="wrap work-wrap">
         <div class="work-track" id="track">
             <article class="project">
-                <div class="shot rosa">
-                    <a class="phone" href="https://petaloeterno.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Pétalo Eterno"><div class="screen"><video class="demo" poster="flores-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la web de Pétalo Eterno en un móvil"><source src="flores-video.webm" type="video/webm"><source src="flores-video.mp4" type="video/mp4"></video></div></a>
+                <div class="shot rosa tres" data-k="petalo" data-lugar="flores" data-barra="1" data-nombre="Pétalo Eterno" style="--local:url(portada/flores-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="https://petaloeterno.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Pétalo Eterno"><div class="screen"><video class="demo" poster="/flores-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la web de Pétalo Eterno en un móvil"><source src="/flores-video.webm" type="video/webm"><source src="/flores-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Pedir un ramo</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Flores hechas a mano</span><span>Web de venta</span></div>
@@ -672,8 +706,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot dark">
-                    <a class="phone" href="https://patitascalidas.com" target="_blank" rel="noopener" aria-label="Ver la tienda Patitascalidas"><div class="screen"><img src="patitas-completa.jpg" alt="Tienda online Patitascalidas en un móvil" width="600" height="5076" loading="lazy"></div></a>
+                <div class="shot dark tres" data-k="patitas" data-lugar="mascotas" data-barra="0" data-nombre="Patitascalidas" style="--local:url(portada/mascotas-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="https://patitascalidas.com" target="_blank" rel="noopener" aria-label="Ver la tienda Patitascalidas"><div class="screen"><img src="/patitas-completa.jpg" alt="Tienda online Patitascalidas en un móvil" width="600" height="5076" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Hacer un pedido</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Mascotas</span><span>Tienda online</span></div>
@@ -688,8 +724,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot warm">
-                    <a class="phone" href="ejemplos/restaurante/" aria-label="Ver el diseño de ejemplo: Asador Lumbre"><div class="screen"><video class="demo" poster="ejemplos/img/restaurante-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: el diseño de ejemplo de un restaurante en un móvil"><source src="ejemplos/img/restaurante-video.webm" type="video/webm"><source src="ejemplos/img/restaurante-video.mp4" type="video/mp4"></video></div></a>
+                <div class="shot warm tres" data-k="restaurante" data-lugar="restaurante" data-barra="1" data-nombre="Asador Lumbre" style="--local:url(portada/restaurante-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="/ejemplos/restaurante/" aria-label="Ver el diseño de ejemplo: Asador Lumbre"><div class="screen"><video class="demo" poster="/ejemplos/img/restaurante-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: el diseño de ejemplo de un restaurante en un móvil"><source src="/ejemplos/img/restaurante-video.webm" type="video/webm"><source src="/ejemplos/img/restaurante-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar mesa</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Restaurante</span><span class="ej">Diseño de ejemplo</span></div>
@@ -699,12 +737,14 @@
                         <div><dt>Qué lleva</dt><dd>Carta con precios por secciones, reserva con día, hora y personas, aviso de si está abierto ahora y cómo llegar.</dd></div>
                         <div><dt>Pruébalo</dt><dd>Toca cualquier botón del ejemplo: te enseña qué pasaría en tu web.</dd></div>
                     </dl>
-                    <a class="btn btn-line magnet" href="ejemplos/restaurante/">Ver el ejemplo</a>
+                    <a class="btn btn-line magnet" href="/ejemplos/restaurante/">Ver el ejemplo</a>
                 </div>
             </article>
             <article class="project">
-                <div class="shot sage">
-                    <a class="phone" href="ejemplos/clinica/" aria-label="Ver el diseño de ejemplo: Clínica Alba"><div class="screen"><video class="demo" poster="ejemplos/img/clinica-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: el diseño de ejemplo de una clínica en un móvil"><source src="ejemplos/img/clinica-video.webm" type="video/webm"><source src="ejemplos/img/clinica-video.mp4" type="video/mp4"></video></div></a>
+                <div class="shot sage tres" data-k="clinica" data-lugar="clinica" data-barra="1" data-nombre="Clínica Alba" style="--local:url(portada/clinica-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="/ejemplos/clinica/" aria-label="Ver el diseño de ejemplo: Clínica Alba"><div class="screen"><video class="demo" poster="/ejemplos/img/clinica-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: el diseño de ejemplo de una clínica en un móvil"><source src="/ejemplos/img/clinica-video.webm" type="video/webm"><source src="/ejemplos/img/clinica-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Pedir cita</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Clínica de estética</span><span class="ej">Diseño de ejemplo</span></div>
@@ -714,12 +754,14 @@
                         <div><dt>Qué lleva</dt><dd>Tratamientos con duración, molestias y precio, primera visita paso a paso, equipo, preguntas frecuentes y petición de cita.</dd></div>
                         <div><dt>Pruébalo</dt><dd>Toca cualquier botón del ejemplo: te enseña qué pasaría en tu web.</dd></div>
                     </dl>
-                    <a class="btn btn-line magnet" href="ejemplos/clinica/">Ver el ejemplo</a>
+                    <a class="btn btn-line magnet" href="/ejemplos/clinica/">Ver el ejemplo</a>
                 </div>
             </article>
             <article class="project">
-                <div class="shot forja">
-                    <a class="phone" href="ejemplos/gimnasio/" aria-label="Ver el diseño de ejemplo: Nave 9"><div class="screen"><img src="ejemplos/img/gimnasio-completa.jpg" alt="Diseño de ejemplo de la web de un gimnasio en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                <div class="shot forja tres" data-k="gimnasio" data-lugar="gimnasio" data-barra="1" data-nombre="Nave 9" style="--local:url(portada/gimnasio-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="/ejemplos/gimnasio/" aria-label="Ver el diseño de ejemplo: Nave 9"><div class="screen"><img src="/ejemplos/img/gimnasio-completa.jpg" alt="Diseño de ejemplo de la web de un gimnasio en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar clase</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Gimnasio</span><span class="ej">Diseño de ejemplo</span></div>
@@ -729,12 +771,14 @@
                         <div><dt>Qué lleva</dt><dd>Actividades con filtros, horario semanal con reserva de plaza, entrenador personal, cuotas mensuales y trimestrales, instalaciones y preguntas frecuentes.</dd></div>
                         <div><dt>Pruébalo</dt><dd>Cambia de día en el horario y pulsa «Reservar», o pasa las cuotas a trimestral.</dd></div>
                     </dl>
-                    <a class="btn btn-line magnet" href="ejemplos/gimnasio/">Ver el ejemplo</a>
+                    <a class="btn btn-line magnet" href="/ejemplos/gimnasio/">Ver el ejemplo</a>
                 </div>
             </article>
             <article class="project">
-                <div class="shot mar">
-                    <a class="phone" href="ejemplos/hotel/" aria-label="Ver el diseño de ejemplo: Hotel Albada"><div class="screen"><img src="ejemplos/img/hotel-completa.jpg" alt="Diseño de ejemplo de la web de un hotel en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                <div class="shot mar tres" data-k="hotel" data-lugar="hotel" data-barra="1" data-nombre="Hotel Albada" style="--local:url(portada/hotel-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="/ejemplos/hotel/" aria-label="Ver el diseño de ejemplo: Hotel Albada"><div class="screen"><img src="/ejemplos/img/hotel-completa.jpg" alt="Diseño de ejemplo de la web de un hotel en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar noche</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Hotel</span><span class="ej">Diseño de ejemplo</span></div>
@@ -744,12 +788,14 @@
                         <div><dt>Qué lleva</dt><dd>Buscador de disponibilidad con precio por noches, habitaciones con fotos y metros, servicios, desayuno, horarios de entrada y salida, y cómo llegar.</dd></div>
                         <div><dt>Pruébalo</dt><dd>Elige fechas y habitación: calcula las noches y el precio al momento.</dd></div>
                     </dl>
-                    <a class="btn btn-line magnet" href="ejemplos/hotel/">Ver el ejemplo</a>
+                    <a class="btn btn-line magnet" href="/ejemplos/hotel/">Ver el ejemplo</a>
                 </div>
             </article>
             <article class="project">
-                <div class="shot motor">
-                    <a class="phone" href="ejemplos/taller/" aria-label="Ver el diseño de ejemplo: Talleres Arnal"><div class="screen"><img src="ejemplos/img/taller-completa.jpg" alt="Diseño de ejemplo de la web de un taller mecánico en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                <div class="shot motor tres" data-k="taller" data-lugar="taller" data-barra="1" data-nombre="Talleres Arnal" style="--local:url(portada/taller-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="/ejemplos/taller/" aria-label="Ver el diseño de ejemplo: Talleres Arnal"><div class="screen"><img src="/ejemplos/img/taller-completa.jpg" alt="Diseño de ejemplo de la web de un taller mecánico en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Pedir presupuesto</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Taller mecánico</span><span class="ej">Diseño de ejemplo</span></div>
@@ -759,12 +805,14 @@
                         <div><dt>Qué lleva</dt><dd>Servicios con precio desde, presupuesto con los servicios marcados, calculadora de la próxima ITV, cita con recogida del coche y garantía explicada.</dd></div>
                         <div><dt>Pruébalo</dt><dd>Pon la fecha de matriculación de tu coche y te dice cuándo le toca la ITV.</dd></div>
                     </dl>
-                    <a class="btn btn-line magnet" href="ejemplos/taller/">Ver el ejemplo</a>
+                    <a class="btn btn-line magnet" href="/ejemplos/taller/">Ver el ejemplo</a>
                 </div>
             </article>
             <article class="project">
-                <div class="shot dark">
-                    <a class="phone" href="https://galindo-barbershop-tarifas.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Galindo Barber Shop"><div class="screen"><video class="demo" poster="galindo-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la web de Galindo Barber Shop en un móvil"><source src="galindo-video.webm" type="video/webm"><source src="galindo-video.mp4" type="video/mp4"></video></div></a>
+                <div class="shot dark tres" data-k="galindo" data-lugar="barberia" data-barra="0" data-nombre="Galindo Barber Shop" style="--local:url(portada/barberia-fondo.jpg)">
+                    <div class="esc"></div>
+                    <a class="phone" href="https://galindo-barbershop-tarifas.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Galindo Barber Shop"><div class="screen"><video class="demo" poster="/galindo-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la web de Galindo Barber Shop en un móvil"><source src="/galindo-video.webm" type="video/webm"><source src="/galindo-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar corte</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Barbería</span><span>Página básica</span></div>
@@ -786,22 +834,29 @@
                 </div>
                 <div class="shot">
                     <div class="sector-grid">
-                        <a href="ejemplos/restaurante/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1-3.5 3.6-3.5 7v3H17"/></svg><b>Restaurantes</b><span>Carta y reservas de mesa</span><em class="ver">Ver ejemplo →</em></a>
-                        <a href="ejemplos/hotel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6M3 16h18M21 20v-6a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><b>Hoteles</b><span>Habitaciones y disponibilidad</span><em class="ver">Ver ejemplo →</em></a>
-                        <a href="ejemplos/clinica/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M12 10v4M10 12h4"/></svg><b>Clínicas</b><span>Tratamientos y citas</span><em class="ver">Ver ejemplo →</em></a>
+                        <a href="/ejemplos/restaurante/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8M4.5 3v5a2.5 2.5 0 0 0 5 0V3M7 11v10M17 21V3c-2.2 1-3.5 3.6-3.5 7v3H17"/></svg><b>Restaurantes</b><span>Carta y reservas de mesa</span><em class="ver">Ver ejemplo →</em></a>
+                        <a href="/ejemplos/hotel/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20V6M3 16h18M21 20v-6a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="2"/></svg><b>Hoteles</b><span>Habitaciones y disponibilidad</span><em class="ver">Ver ejemplo →</em></a>
+                        <a href="/ejemplos/clinica/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/><path d="M12 10v4M10 12h4"/></svg><b>Clínicas</b><span>Tratamientos y citas</span><em class="ver">Ver ejemplo →</em></a>
                         <a href="https://patitascalidas.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><b>Tiendas online</b><span>Catálogo y pedidos</span><em class="ver">Ver ejemplo →</em></a>
-                        <a href="ejemplos/gimnasio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><b>Gimnasios</b><span>Horarios, clases y cuotas</span><em class="ver">Ver ejemplo →</em></a>
-                        <a href="ejemplos/taller/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.4 1.4 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2-.5-.5-2z"/></svg><b>Talleres</b><span>Servicios, presupuestos e ITV</span><em class="ver">Ver ejemplo →</em></a>
+                        <a href="/ejemplos/gimnasio/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><b>Gimnasios</b><span>Horarios, clases y cuotas</span><em class="ver">Ver ejemplo →</em></a>
+                        <a href="/ejemplos/taller/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.4 1.4 0 0 0 2 2l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.5 2.5-2-.5-.5-2z"/></svg><b>Talleres</b><span>Servicios, presupuestos e ITV</span><em class="ver">Ver ejemplo →</em></a>
                     </div>
                 </div>
             </article>
-            <article class="project next">
-                <div>
+            <article class="project next tuyo">
+                <div class="shot tres" data-sector="restaurante" style="--local:url(portada/restaurante-fondo.jpg)">
+                    <div class="esc"></div>
+                    <div class="mandos"><button type="button" data-m="r">Hacer una reserva</button><button type="button" data-m="v">Ver por detrás</button></div>
+                </div>
+                <form id="tuyo" onsubmit="return false">
                     <span class="next-k">Próximo proyecto</span>
                     <h3>¿Y si el siguiente es <em>el tuyo?</em></h3>
-                    <p>Cuéntanos tu negocio y te enseñamos cómo quedaría.</p>
-                    <a class="btn btn-light magnet" href="https://wa.me/34644694667?text=Hola%2C%20he%20visto%20vuestros%20trabajos%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Empezar mi web</a>
-                </div>
+                    <label for="tu-n">Escribe el nombre de tu negocio y míralo en el móvil</label>
+                    <input id="tu-n" type="text" maxlength="32" autocomplete="organization" placeholder="Tu negocio">
+                    <div class="tipos" role="radiogroup" aria-label="Tipo de negocio"><label><input type="radio" name="tsector" value="restaurante" checked><span>Restaurante</span></label><label><input type="radio" name="tsector" value="tienda"><span>Tienda</span></label><label><input type="radio" name="tsector" value="gimnasio"><span>Gimnasio</span></label><label><input type="radio" name="tsector" value="hotel"><span>Hotel</span></label><label><input type="radio" name="tsector" value="clinica"><span>Clínica</span></label><label><input type="radio" name="tsector" value="taller"><span>Taller</span></label></div>
+                    <a class="btn btn-light magnet" id="tu-wa" href="https://wa.me/34644694667?text=Hola%2C%20he%20visto%20vuestros%20trabajos%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una web así</a>
+                    <p class="nota">Es un ejemplo con precios y clientes inventados. La tuya se diseña a medida.</p>
+                </form>
             </article>
         </div>
     </div>
@@ -962,7 +1017,7 @@
     <div class="wrap">
         <div class="foot-grid">
             <div class="foot-brand">
-                <a href="#" class="brand"><img src="logo-aw.png" alt="" width="34" height="34" loading="lazy">AutoWeb Studio</a>
+                <a href="#" class="brand"><img src="/logo-aw.png" alt="" width="34" height="34" loading="lazy">AutoWeb Studio</a>
                 <p>Webs, automatizaciones y captación de clientes para negocios.</p>
             </div>
             <div><h4>Servicios</h4><a href="#servicios">Páginas web</a><a href="#servicios">Atención automática</a><a href="#servicios">Carta digital</a><a href="#captacion">Captación de clientes</a></div>
@@ -1258,8 +1313,8 @@
             var mover = function (e) {
                 cx(e.clientX); cy(e.clientY); cur.classList.add('vivo');
                 var t = e.target.closest ? e.target : null;
-                cur.classList.toggle('view', !!(t && t.closest('.project .shot')));
-                cur.classList.toggle('link', !!(t && !t.closest('.project .shot') && t.closest('a, button, summary, .svc')));
+                cur.classList.toggle('view', !!(t && t.closest('.project .shot:not(.tres)')));
+                cur.classList.toggle('link', !!(t && !t.closest('.project .shot:not(.tres)') && t.closest('a, button, summary, .svc')));
             };
             window.addEventListener('pointermove', mover);
             quitar.push(function () { window.removeEventListener('pointermove', mover); });
@@ -1282,5 +1337,25 @@
 })();
 </script>
 
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// Móviles 3D: se cargan al acercarse a los trabajos. Si algo falla, se queda el móvil de siempre.
+const zona = document.getElementById('trabajos');
+new IntersectionObserver(async (e, o) => {
+    if (!e.some(x => x.isIntersecting)) return; o.disconnect();
+    try {
+        const [{ motor }, { TEMAS }] = await Promise.all([import('./portada/movil.js'), import('./portada/pantallas.js')]), m = await motor(); window.__m = m;
+        zona.querySelectorAll('.shot.tres').forEach(s => {
+            const d = s.dataset, v = m.vista(s.querySelector('.esc'), d.sector ? { sector: d.sector } : { k: d.k, lugar: d.lugar, barra: +d.barra, nombre: d.nombre, tema: TEMAS[d.k] }), [r, g] = s.querySelectorAll('.mandos button');
+            const texto = t => g.textContent = t ? 'Ver por delante' : 'Ver por detrás'; r.onclick = () => { texto(false); v.reserva(); }; g.onclick = () => texto(v.vuelta());
+            if (!d.sector) return;
+            const n = document.getElementById('tu-n'), wa = document.getElementById('tu-wa'), quien = { restaurante: 'un restaurante', tienda: 'una tienda', gimnasio: 'un gimnasio', hotel: 'un hotel', clinica: 'una clínica', taller: 'un taller' }, hace = { restaurante: 'Hacer una reserva', tienda: 'Hacer un pedido', gimnasio: 'Reservar clase', hotel: 'Hacer una reserva', clinica: 'Pedir cita', taller: 'Pedir cita' };
+            const pon = () => { const k = document.querySelector('[name=tsector]:checked').value, t = n.value.trim(); r.textContent = hace[k]; s.style.setProperty('--local', `url(portada/${k}-fondo.jpg)`); wa.href = 'https://wa.me/34644694667?text=' + encodeURIComponent(`Hola, he visto vuestros trabajos. Tengo ${quien[k]}${t ? ' que se llama ' + t : ''} y me gustaría una web así.`); return k; };
+            n.addEventListener('input', () => { pon(); v.llama(n.value); }); document.querySelectorAll('[name=tsector]').forEach(i => i.addEventListener('change', () => { texto(false); v.elige(pon()); }));
+            if (n.value) v.llama(n.value); const k = pon(); if (k !== d.sector) v.elige(k);
+        });
+    } catch (x) { console.warn('Sin 3D', x); }
+}, { rootMargin: '1200px 0px' }).observe(zona);
+</script>
 </body>
 </html>
