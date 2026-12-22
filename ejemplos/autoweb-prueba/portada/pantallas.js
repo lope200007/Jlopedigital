@@ -25,7 +25,7 @@ export const SECTORES = {
 };
 
 const fotos = new Map();
-export function foto(u) { if (!fotos.has(u)) fotos.set(u, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { fotos.delete(u); ok(null); }; i.src = u; })); return fotos.get(u); }
+export function foto(u) { if (!fotos.has(u)) fotos.set(u, new Promise(ok => { let n = 0; const pide = () => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { if (++n < 4) setTimeout(pide, 700 * n); else { fotos.delete(u); ok(null); } }; i.src = u + (n ? (u.includes('?') ? '&' : '?') + 'v=' + n : ''); }; pide(); })); return fotos.get(u); }
 function lienzo(h) { const c = document.createElement('canvas'); c.width = AN * E; c.height = Math.round(h * E); const x = c.getContext('2d'); x.scale(E, E); x.textBaseline = 'alphabetic'; return [c, x]; }
 const letra = (x, t, f, p = 400) => { x.font = `${p} ${t}px "${f}", sans-serif`; };
 function caja(x, a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, r); }
