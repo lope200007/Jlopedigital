@@ -473,48 +473,36 @@
             *, *::before, *::after { animation: none !important; transition: none !important; }
         }
     
-        /* Portada viva: el móvil sobre el mostrador de cada negocio */
-        .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-        .viva { display: block; min-height: 0; padding: 104px 0 44px; isolation: isolate; }
-        .viva::before { display: none; }
-        .viva .wrap { gap: 0; }
-        .viva h1 { font-size: clamp(46px, 13vw, 92px); margin: 0 0 18px; }
-        .viva p.lead { color: var(--text); max-width: 420px; }
-        .local, .escena, .velo { position: absolute; left: 0; right: 0; }
-        .local { inset: 0; z-index: -3; background: #1a1613; overflow: hidden; }
-        .local i { position: absolute; inset: -14px; background-size: cover; background-position: 50% 40%; opacity: 0; transition: opacity .9s ease; filter: brightness(.62) saturate(.95); }
-        .local i.on { opacity: 1; }
-        .escena { z-index: -2; } .escena canvas { display: block; opacity: 0; transition: opacity .7s ease; } .escena.lista canvas { opacity: 1; }
-        .velo { inset: 0; z-index: -1; pointer-events: none; }
-        .agarre { position: relative; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
-        .agarre.coge { cursor: grabbing; }
-        .cartel { position: absolute; pointer-events: none; transition: opacity .7s ease; } .cartel.fuera { opacity: 0; }
-        .pista { position: absolute; left: 0; right: 0; bottom: 10px; color: var(--text); font-size: 14px; text-align: center; text-shadow: 0 1px 6px rgba(0,0,0,.9); pointer-events: none; }
-        .mandos { position: absolute; left: 50%; bottom: 40px; transform: translateX(-50%); display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(11,10,9,.82); cursor: default; }
-        .mandos[hidden] { display: none; }
-        .mandos button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: none; color: var(--text); font: 600 14px var(--body); white-space: nowrap; cursor: pointer; } .mandos button:first-child { background: var(--text); color: #14120f; }
-        .prueba-web { position: relative; }
-        .pw-l { display: block; font-size: 15px; font-weight: 600; margin-bottom: 9px; }
-        .prueba-web input[type=text] { width: 100%; height: 56px; padding: 0 18px; border-radius: 14px; border: 1px solid rgba(242,240,235,.34); background: rgba(11,10,9,.72); color: var(--text); font: 500 18px var(--body); } .prueba-web input[type=text]::placeholder { color: #A8A39A; } .prueba-web input[type=text]:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
-        .pw-s { border: 0; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; min-width: 0; }
-        .pw-s label { position: relative; cursor: pointer; } .pw-s input { position: absolute; opacity: 0; inset: 0; }
-        .pw-s span { display: flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 999px; border: 1px solid rgba(242,240,235,.3); background: rgba(11,10,9,.6); font-size: 15px; font-weight: 500; transition: background .2s, color .2s; }
-        .pw-s input:checked + span { background: var(--accent); border-color: var(--accent); color: #17130b; font-weight: 600; } .pw-s input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
-        .viva .actions { margin-top: 22px; } .viva .btn-line { background: rgba(11,10,9,.5); }
-        .pw-nota { margin-top: 16px; font-size: 13.5px; color: var(--soft); max-width: 430px; }
-        @media (max-width: 999px) {
-            .escena, .local { top: 0; bottom: auto; } .local { height: calc(var(--fin, 900px) - 60px); } .escena { top: var(--ini, 380px); height: var(--h3, 480px); }
-            .agarre { height: min(500px, 118vw); margin: 0 -22px; } .cartel { left: 50%; top: 0; height: 100%; width: auto; transform: translateX(-50%); }
-            .velo { background: linear-gradient(rgba(11,10,9,.86), rgba(11,10,9,.7) 300px, rgba(11,10,9,0) var(--ini, 400px)); }
-            .prueba-web { margin: 0 -22px; padding: 24px 22px 0; background: var(--bg); }
-        }
+        /* Móvil 3D de cada trabajo */
+        .project .shot.tres { height: 540px; background: #14110e var(--local) 50% 40% / cover no-repeat; isolation: isolate; }
+        .shot.tres::before { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,8,6,.12), rgba(10,8,6,.3)); }
+        .shot.tres .esc { position: absolute; inset: 0; z-index: 2; }
+        .shot.tres .m3d { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .7s; touch-action: pan-y; cursor: grab; }
+        .shot.tres .m3d.coge { cursor: grabbing; }
+        .shot.tres .listo .m3d { opacity: 1; }
+        .shot.tres .esc:not(.listo) { pointer-events: none; }
+        .shot.tres .phone { transition: opacity .5s; }
+        .shot.tres .esc.listo ~ .phone { opacity: 0; visibility: hidden; }
+        .shot.tres .mandos { position: absolute; z-index: 3; left: 50%; bottom: 14px; transform: translateX(-50%); display: flex; gap: 2px; padding: 4px; border-radius: 999px; background: rgba(16,14,12,.82); opacity: 0; visibility: hidden; transition: opacity .5s; }
+        .shot.tres .esc.listo ~ .mandos { opacity: 1; visibility: visible; }
+        .mandos button { font: 600 14px/1 var(--sans, inherit); font-family: inherit; color: #F2EFE9; background: none; border: 0; border-radius: 999px; min-height: 44px; padding: 0 15px; white-space: nowrap; cursor: pointer; }
+        .mandos button:first-child { background: #F2EFE9; color: #14110e; }
+        .mandos button:focus-visible, .tuyo input:focus-visible, .tuyo input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+        .project.next.tuyo { display: grid; text-align: left; justify-content: stretch; }
+        .tuyo form { min-width: 0; }
+        .tuyo form > label { display: block; font-size: 15px; color: #CFCDC8; margin-bottom: 10px; }
+        #tu-n { width: 100%; min-height: 54px; padding: 0 18px; font: 500 17px/1 inherit; font-family: inherit; font-size: 17px; color: #F2EFE9; background: rgba(0,0,0,.28); border: 1px solid #4a463f; border-radius: 14px; }
+        #tu-n::placeholder { color: #9a958c; }
+        .tipos { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 22px; }
+        .tipos label { position: relative; cursor: pointer; }
+        .tipos input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+        .tipos span { display: flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid #4a463f; border-radius: 999px; font-size: 15px; }
+        .tipos input:checked + span { background: var(--accent); border-color: var(--accent); color: #14110e; font-weight: 600; }
+        .project.next .nota { font-size: 13.5px; margin: 16px 0 0; }
+        @media (max-width: 520px) { .mandos button { font-size: 13px; padding: 0 11px; } }
         @media (min-width: 1000px) {
-            .viva { min-height: max(100svh, 760px); display: flex; padding: 92px 0 84px; }
-            .viva .wrap { grid-template-columns: minmax(0, 560px) minmax(0, 1fr); grid-template-rows: auto auto; align-content: center; column-gap: 30px; row-gap: 26px; }
-            .viva h1 { font-size: clamp(50px, 5vw, 68px); } .viva h1 .line:nth-child(1), .viva h1 .line:nth-child(2) { display: inline-block; vertical-align: bottom; }
-            .h-txt { grid-area: 1 / 1; } .prueba-web { grid-area: 2 / 1; max-width: 500px; } .agarre { grid-area: 1 / 2 / 3 / 3; min-height: min(74svh, 700px); margin: -14px calc((1240px - 100vw) / 2 * .6) -56px 0; }
-            .escena { inset: 0; } .cartel { display: none; } .viva.sin3d .cartel { display: block; right: 8%; bottom: 0; height: 100%; width: auto; -webkit-mask-image: radial-gradient(closest-side, #000 70%, transparent); mask-image: radial-gradient(closest-side, #000 70%, transparent); }
-            .velo { background: linear-gradient(90deg, rgba(11,10,9,.93) 0, rgba(11,10,9,.84) 34%, rgba(11,10,9,.1) 62%, rgba(11,10,9,0) 75%), linear-gradient(0deg, rgba(11,10,9,.85), rgba(11,10,9,0) 130px); }
+            .work.pin-on .project .shot.tres { height: min(580px, calc(100vh - 330px)); min-height: 400px; }
+            .work.pin-on .project.next.tuyo { width: min(980px, 82vw); align-self: center; }
         }
     </style>
 </head>
@@ -556,36 +544,46 @@
 </div>
 
 <!-- Portada -->
-<section class="hero viva" id="inicio" data-sector="restaurante">
-    <div class="local" id="local" aria-hidden="true"><i class="on" style="background-image:url(portada/restaurante-fondo.jpg)"></i><i></i></div>
-    <div class="escena" id="escena" aria-hidden="true"></div>
-    <div class="velo" aria-hidden="true"></div>
+<section class="hero" id="inicio">
+    <div class="glow" id="glow"></div>
+    <div class="glow two"></div>
     <div class="wrap">
-        <div class="h-txt">
+        <div>
+            <span class="tag hero-in">Webs · Automatizaciones · Captación de clientes</span>
             <h1 aria-label="Webs que trabajan mientras tú atiendes tu negocio.">
                 <span class="line"><span>Webs que</span></span>
                 <span class="line"><span>trabajan</span></span>
                 <span class="line"><span>mientras tú</span></span>
                 <span class="line"><span><em class="shine">atiendes.</em></span></span>
             </h1>
-            <p class="lead hero-in">Escribe el nombre de tu negocio, elige qué es y mira cómo quedaría tu web.</p>
-        </div>
-        <div class="agarre" id="agarre">
-            <img class="cartel" id="cartel" src="portada/cartel.webp" alt="Móvil sobre un mostrador con la web de ejemplo de un restaurante" width="780" height="920">
-            <p class="pista" id="pista" hidden>Arrastra el móvil para girarlo</p>
-            <div class="mandos" id="mandos" hidden><button type="button" id="m-reserva">Hacer una reserva</button><button type="button" id="m-vuelta">Ver por detrás</button></div>
-        </div>
-        <form class="prueba-web hero-in" id="pw" autocomplete="off">
-            <label class="pw-l" for="pw-n">El nombre de tu negocio</label>
-            <input id="pw-n" type="text" maxlength="32" placeholder="Por ejemplo, Casa Marisol" enterkeyhint="done" spellcheck="false">
-            <fieldset class="pw-s"><legend class="oculto">Tipo de negocio</legend><label><input type="radio" name="vsector" value="restaurante" checked><span>Restaurante</span></label><label><input type="radio" name="vsector" value="tienda"><span>Tienda</span></label><label><input type="radio" name="vsector" value="gimnasio"><span>Gimnasio</span></label><label><input type="radio" name="vsector" value="hotel"><span>Hotel</span></label><label><input type="radio" name="vsector" value="clinica"><span>Clínica</span></label><label><input type="radio" name="vsector" value="taller"><span>Taller</span></label></fieldset>
-            <div class="actions">
-                <a class="btn btn-light" id="pw-wa" href="https://wa.me/34644694667?text=Hola%2C%20vengo%20de%20vuestra%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.41 9.41 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02"/></svg> Quiero una web así</a>
-                <a class="btn btn-line" href="#trabajos">Ver trabajos</a>
+            <p class="lead hero-in">Diseñamos tu web, automatizamos la atención de tu Instagram y te traemos clientes nuevos. Tú te dedicas a tu negocio; nosotros, a que te encuentren.</p>
+            <div class="actions hero-in">
+                <a class="btn btn-light magnet" href="https://wa.me/34644694667?text=Hola%2C%20vengo%20de%20vuestra%20p%C3%A1gina%20y%20me%20gustar%C3%ADa%20informaci%C3%B3n%20para%20mi%20negocio." target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35M12.05 21.5h-.01a9.4 9.4 0 0 1-4.8-1.31l-.34-.2-3.57.93.95-3.48-.22-.36a9.41 9.41 0 0 1-1.44-5.02c0-5.2 4.23-9.43 9.44-9.43 2.52 0 4.89.98 6.67 2.77a9.37 9.37 0 0 1 2.76 6.67c0 5.2-4.24 9.43-9.44 9.43m8.03-17.46A11.27 11.27 0 0 0 12.05.7C5.8.7.7 5.8.7 12.05c0 2 .52 3.95 1.52 5.67L.6 23.3l5.72-1.5a11.33 11.33 0 0 0 5.42 1.38h.01c6.25 0 11.34-5.09 11.35-11.34 0-3.03-1.18-5.88-3.32-8.02"/></svg>
+                    Escríbenos por WhatsApp
+                </a>
+                <a class="btn btn-line magnet" href="#trabajos">Ver trabajos</a>
             </div>
-            <p class="pw-nota">Es un ejemplo con precios y clientes inventados. La tuya se diseña a medida.</p>
-            <p class="oculto" id="pw-voz" aria-live="polite"></p>
-        </form>
+        </div>
+        <div class="devices" id="devices">
+            <div class="stage" id="stage">
+                <div class="slot s-l"><a class="phone" href="https://patitascalidas.com" target="_blank" rel="noopener" aria-label="Ver la tienda Patitascalidas" tabindex="-1"><div class="screen"><img class="fijo" src="/patitas-portada.jpg" alt="" width="360" height="779"></div></a></div>
+                <div class="slot s-r"><a class="phone" href="/ejemplos/restaurante/" aria-label="Ver el diseño de ejemplo de restaurante" tabindex="-1"><div class="screen"><img class="fijo" src="/ejemplos/img/restaurante-video.jpg" alt="" width="360" height="780"></div></a></div>
+                <div class="slot s-c"><div class="float-a"><a class="phone p1" href="https://petaloeterno.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Pétalo Eterno"><div class="screen"><img src="/petalo-completa.jpg" alt="Web de Pétalo Eterno" width="600" height="4923"></div></a></div></div>
+                <div class="slot s-chat"><div class="float-b"><div class="chatcard" id="chatcard" aria-label="Ejemplo: el asistente de Instagram contesta a un cliente">
+                <div class="cc-head"><span class="cc-av">N</span><div><b>Tu negocio</b><small><i></i>Asistente activo 24/7</small></div></div>
+                <div class="cc-thread">
+                    <div class="cc-day">Hoy · 23:47</div>
+                    <div class="cc-b them">Hola, ¿abrís mañana?</div>
+                    <div class="cc-b bot">¡Sí! De 10:00 a 20:00. ¿Te reservo hora a las 16:00?</div>
+                    <div class="cc-b them">Perfecto 👌</div>
+                    <div class="cc-typing"><b></b><b></b><b></b></div>
+                    <div class="cc-ok">✓ Reserva apuntada</div>
+                </div>
+            </div></div></div>
+                <div class="slot s-chip"><div class="chip c1"><span class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><div><b>Hechas a medida</b><span>una distinta para cada negocio</span></div></div></div>
+            </div>
+        </div>
     </div>
     <div class="hero-foot"><div class="hf"><span>Diseño a medida</span><span>Hecha para el móvil</span><span>Sin saber de tecnología</span><span>Atención por WhatsApp</span></div></div>
 </section>
@@ -690,8 +688,10 @@
     <div class="wrap work-wrap">
         <div class="work-track" id="track">
             <article class="project">
-                <div class="shot rosa">
+                <div class="shot rosa tres" data-k="petalo" data-lugar="flores" data-barra="1" data-nombre="Pétalo Eterno" style="--local:url(portada/flores-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="https://petaloeterno.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Pétalo Eterno"><div class="screen"><video class="demo" poster="/flores-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la web de Pétalo Eterno en un móvil"><source src="/flores-video.webm" type="video/webm"><source src="/flores-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Pedir un ramo</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Flores hechas a mano</span><span>Web de venta</span></div>
@@ -706,8 +706,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot dark">
+                <div class="shot dark tres" data-k="patitas" data-lugar="mascotas" data-barra="0" data-nombre="Patitascalidas" style="--local:url(portada/mascotas-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="https://patitascalidas.com" target="_blank" rel="noopener" aria-label="Ver la tienda Patitascalidas"><div class="screen"><img src="/patitas-completa.jpg" alt="Tienda online Patitascalidas en un móvil" width="600" height="5076" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Hacer un pedido</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Mascotas</span><span>Tienda online</span></div>
@@ -722,8 +724,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot warm">
+                <div class="shot warm tres" data-k="restaurante" data-lugar="restaurante" data-barra="1" data-nombre="Asador Lumbre" style="--local:url(portada/restaurante-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="/ejemplos/restaurante/" aria-label="Ver el diseño de ejemplo: Asador Lumbre"><div class="screen"><video class="demo" poster="/ejemplos/img/restaurante-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: el diseño de ejemplo de un restaurante en un móvil"><source src="/ejemplos/img/restaurante-video.webm" type="video/webm"><source src="/ejemplos/img/restaurante-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar mesa</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Restaurante</span><span class="ej">Diseño de ejemplo</span></div>
@@ -737,8 +741,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot sage">
+                <div class="shot sage tres" data-k="clinica" data-lugar="clinica" data-barra="1" data-nombre="Clínica Alba" style="--local:url(portada/clinica-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="/ejemplos/clinica/" aria-label="Ver el diseño de ejemplo: Clínica Alba"><div class="screen"><video class="demo" poster="/ejemplos/img/clinica-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: el diseño de ejemplo de una clínica en un móvil"><source src="/ejemplos/img/clinica-video.webm" type="video/webm"><source src="/ejemplos/img/clinica-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Pedir cita</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Clínica de estética</span><span class="ej">Diseño de ejemplo</span></div>
@@ -752,8 +758,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot forja">
+                <div class="shot forja tres" data-k="gimnasio" data-lugar="gimnasio" data-barra="1" data-nombre="Nave 9" style="--local:url(portada/gimnasio-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="/ejemplos/gimnasio/" aria-label="Ver el diseño de ejemplo: Nave 9"><div class="screen"><img src="/ejemplos/img/gimnasio-completa.jpg" alt="Diseño de ejemplo de la web de un gimnasio en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar clase</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Gimnasio</span><span class="ej">Diseño de ejemplo</span></div>
@@ -767,8 +775,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot mar">
+                <div class="shot mar tres" data-k="hotel" data-lugar="hotel" data-barra="1" data-nombre="Hotel Albada" style="--local:url(portada/hotel-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="/ejemplos/hotel/" aria-label="Ver el diseño de ejemplo: Hotel Albada"><div class="screen"><img src="/ejemplos/img/hotel-completa.jpg" alt="Diseño de ejemplo de la web de un hotel en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar noche</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Hotel</span><span class="ej">Diseño de ejemplo</span></div>
@@ -782,8 +792,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot motor">
+                <div class="shot motor tres" data-k="taller" data-lugar="taller" data-barra="1" data-nombre="Talleres Arnal" style="--local:url(portada/taller-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="/ejemplos/taller/" aria-label="Ver el diseño de ejemplo: Talleres Arnal"><div class="screen"><img src="/ejemplos/img/taller-completa.jpg" alt="Diseño de ejemplo de la web de un taller mecánico en un móvil" width="600" height="6769" loading="lazy"></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Pedir presupuesto</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Taller mecánico</span><span class="ej">Diseño de ejemplo</span></div>
@@ -797,8 +809,10 @@
                 </div>
             </article>
             <article class="project">
-                <div class="shot dark">
+                <div class="shot dark tres" data-k="galindo" data-lugar="barberia" data-barra="0" data-nombre="Galindo Barber Shop" style="--local:url(portada/barberia-fondo.jpg)">
+                    <div class="esc"></div>
                     <a class="phone" href="https://galindo-barbershop-tarifas.vercel.app" target="_blank" rel="noopener" aria-label="Ver la web de Galindo Barber Shop"><div class="screen"><video class="demo" poster="/galindo-video.jpg" muted loop playsinline preload="none" aria-label="Vídeo: la web de Galindo Barber Shop en un móvil"><source src="/galindo-video.webm" type="video/webm"><source src="/galindo-video.mp4" type="video/mp4"></video></div></a>
+                    <div class="mandos"><button type="button" data-m="r">Reservar corte</button><button type="button" data-m="v">Ver por detrás</button></div>
                 </div>
                 <div>
                     <div class="meta"><span>Barbería</span><span>Página básica</span></div>
@@ -829,13 +843,20 @@
                     </div>
                 </div>
             </article>
-            <article class="project next">
-                <div>
+            <article class="project next tuyo">
+                <div class="shot tres" data-sector="restaurante" style="--local:url(portada/restaurante-fondo.jpg)">
+                    <div class="esc"></div>
+                    <div class="mandos"><button type="button" data-m="r">Hacer una reserva</button><button type="button" data-m="v">Ver por detrás</button></div>
+                </div>
+                <form id="tuyo" onsubmit="return false">
                     <span class="next-k">Próximo proyecto</span>
                     <h3>¿Y si el siguiente es <em>el tuyo?</em></h3>
-                    <p>Cuéntanos tu negocio y te enseñamos cómo quedaría.</p>
-                    <a class="btn btn-light magnet" href="https://wa.me/34644694667?text=Hola%2C%20he%20visto%20vuestros%20trabajos%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Empezar mi web</a>
-                </div>
+                    <label for="tu-n">Escribe el nombre de tu negocio y míralo en el móvil</label>
+                    <input id="tu-n" type="text" maxlength="32" autocomplete="organization" placeholder="Tu negocio">
+                    <div class="tipos" role="radiogroup" aria-label="Tipo de negocio"><label><input type="radio" name="tsector" value="restaurante" checked><span>Restaurante</span></label><label><input type="radio" name="tsector" value="tienda"><span>Tienda</span></label><label><input type="radio" name="tsector" value="gimnasio"><span>Gimnasio</span></label><label><input type="radio" name="tsector" value="hotel"><span>Hotel</span></label><label><input type="radio" name="tsector" value="clinica"><span>Clínica</span></label><label><input type="radio" name="tsector" value="taller"><span>Taller</span></label></div>
+                    <a class="btn btn-light magnet" id="tu-wa" href="https://wa.me/34644694667?text=Hola%2C%20he%20visto%20vuestros%20trabajos%20y%20quiero%20algo%20as%C3%AD%20para%20mi%20negocio." target="_blank" rel="noopener">Quiero una web así</a>
+                    <p class="nota">Es un ejemplo con precios y clientes inventados. La tuya se diseña a medida.</p>
+                </form>
             </article>
         </div>
     </div>
@@ -1168,7 +1189,20 @@
     var intro = gsap.timeline({ delay: 0.7, defaults: { ease: 'expo.out' } });
     intro.from('.hero h1 .line > span', { yPercent: 110, duration: 1.3, stagger: 0.09 }, 0.15)
          .from('.hero-in', { y: 24, opacity: 0, duration: 1.1, stagger: 0.08 }, 0.45)
-         ;
+         .from('.devices .phone, .chatcard', { y: 140, opacity: 0, duration: 1.6, stagger: 0.12 }, 0.3)
+         .from('.chip', { scale: 0.6, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'back.out(1.7)' }, 1.0);
+
+    // Los móviles de la portada se separan al bajar
+    gsap.to('.phone.p1', { yPercent: -12, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+    gsap.to('#chatcard', { yPercent: 26, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+    // Brillo que sigue al ratón en la portada
+    var glow = document.getElementById('glow');
+    if (window.matchMedia('(pointer: fine)').matches) {
+        var gx = gsap.quickTo(glow, 'left', { duration: 1.2, ease: 'power3' }), gy = gsap.quickTo(glow, 'top', { duration: 1.2, ease: 'power3' });
+        document.querySelector('.hero').addEventListener('pointermove', function (e) { gx(e.clientX); gy(e.clientY); });
+        gsap.set(glow, { left: window.innerWidth * 0.6, top: window.innerHeight * 0.3 });
+    }
 
     // Franja: avanza sola y acelera con el scroll
     function bucle(sel, dir) {
@@ -1251,6 +1285,17 @@
             s.addEventListener('pointermove', function (e) { px(e.clientX + 170); py(e.clientY); });
         });
 
+        // Portada en 3D: la escena gira con el ratón
+        var stage = document.getElementById('stage'), hero = document.querySelector('.hero');
+        if (stage && window.matchMedia('(pointer: fine)').matches) {
+            stage.classList.add('libre');
+            gsap.set(stage, { rotationX: 6, rotationY: -16, transformPerspective: 0 });
+            var sy = gsap.quickTo(stage, 'rotationY', { duration: 1.1, ease: 'power3' }), sx = gsap.quickTo(stage, 'rotationX', { duration: 1.1, ease: 'power3' });
+            var giro = function (e) { var r = hero.getBoundingClientRect(); sy(-16 + ((e.clientX - r.left) / r.width - 0.5) * 26); sx(6 - ((e.clientY - r.top) / r.height - 0.5) * 12); };
+            var suelta = function () { sy(-16); sx(6); };
+            hero.addEventListener('pointermove', giro); hero.addEventListener('pointerleave', suelta);
+        }
+
         // Tarjetas de páginas que se inclinan
         var quitar = [];
         document.querySelectorAll('.plan').forEach(function (c) {
@@ -1268,8 +1313,8 @@
             var mover = function (e) {
                 cx(e.clientX); cy(e.clientY); cur.classList.add('vivo');
                 var t = e.target.closest ? e.target : null;
-                cur.classList.toggle('view', !!(t && t.closest('.project .shot')));
-                cur.classList.toggle('link', !!(t && !t.closest('.project .shot') && t.closest('a, button, summary, .svc')));
+                cur.classList.toggle('view', !!(t && t.closest('.project .shot:not(.tres)')));
+                cur.classList.toggle('link', !!(t && !t.closest('.project .shot:not(.tres)') && t.closest('a, button, summary, .svc')));
             };
             window.addEventListener('pointermove', mover);
             quitar.push(function () { window.removeEventListener('pointermove', mover); });
@@ -1292,34 +1337,25 @@
 })();
 </script>
 
-<script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js", "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }</script>
-<script>
-(function () {
-    var $ = function (i) { return document.getElementById(i); }, hero = $('inicio'), esc = $('escena'), ag = $('agarre'), n = $('pw-n'), voz = $('pw-voz'), cap = $('local').children, turno = 0, v3 = null;
-    var UNO = { restaurante: 'un restaurante', tienda: 'una tienda', gimnasio: 'un gimnasio', hotel: 'un hotel', clinica: 'una clínica', taller: 'un taller' };
-    var ACC = { restaurante: 'Hacer una reserva', tienda: 'Hacer un pedido', gimnasio: 'Reservar una clase', hotel: 'Hacer una reserva', clinica: 'Pedir una cita', taller: 'Pedir presupuesto' };
-    function sector() { return document.querySelector('[name=vsector]:checked').value; }
-    // En el móvil la escena va entre el texto y el formulario
-    function sitio() { var a = ag.offsetTop + ag.offsetParent.offsetTop, h = ag.offsetHeight; hero.style.setProperty('--ini', a + 'px'); hero.style.setProperty('--h3', h + 'px'); hero.style.setProperty('--fin', a + h + 60 + 'px'); }
-    sitio(); window.addEventListener('resize', sitio); if (document.fonts) document.fonts.ready.then(sitio);
-    function enlace() { var t = n.value.trim(), k = UNO[sector()]; $('pw-wa').href = 'https://wa.me/34644694667?text=' + encodeURIComponent('Hola, he probado el móvil de vuestra página. Tengo ' + k + (t ? ' que se llama ' + t : '') + ' y me gustaría una web así.'); }
-    function fondo(k) { var im = new Image(), m = ++turno; im.onload = function () { if (m !== turno) return; var a = cap[0].className ? 1 : 0; cap[a].style.backgroundImage = 'url(' + im.src + ')'; cap[a].className = 'on'; cap[1 - a].className = ''; }; im.src = 'portada/' + k + '-fondo.jpg'; }
-    enlace();
-    n.addEventListener('input', function () { enlace(); if (v3) v3.llama(n.value); });
-    $('pw').addEventListener('submit', function (e) { e.preventDefault(); n.blur(); });
-    document.querySelectorAll('[name=vsector]').forEach(function (r) { r.addEventListener('change', function () { var k = sector(); enlace(); $('m-reserva').textContent = ACC[k]; $('m-vuelta').textContent = 'Ver por detrás'; fondo(k); if (v3) v3.elige(k); voz.textContent = 'La pantalla enseña la web de ' + UNO[k] + '.'; }); });
-    $('m-reserva').addEventListener('click', function () { $('m-vuelta').textContent = 'Ver por detrás'; v3.reserva(); });
-    $('m-vuelta').addEventListener('click', function () { this.textContent = v3.vuelta() ? 'Ver de frente' : 'Ver por detrás'; });
-    ['pointerdown', 'pointerup'].forEach(function (t) { $('mandos').addEventListener(t, function (e) { e.stopPropagation(); }); });
-    function arranca() {
-        import(new URL('portada/movil.js', location.href).href).then(function (m) {
-            var o = m.crear(esc, { zona: ag, alGirar: function () { }, alAvisar: function () { voz.textContent = 'El cliente recibe la confirmación y a ti te llega el aviso.'; }, alFallar: function () { hero.classList.add('sin3d'); esc.classList.remove('lista'); $('cartel').classList.remove('fuera'); $('mandos').hidden = $('pista').hidden = true; } });
-            return o.letras().then(function () { o.llama(n.value); return o.elige(sector(), false); }).then(function () { v3 = o; window.__movil = o; esc.classList.add('lista'); $('cartel').classList.add('fuera'); $('mandos').hidden = $('pista').hidden = false; });
-        }).catch(function (e) { hero.classList.add('sin3d'); console.warn('Sin 3D:', e); });
-    }
-    if (document.readyState === 'complete') arranca(); else window.addEventListener('load', arranca);
-})();
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+<script type="module">
+// Móviles 3D: se cargan al acercarse a los trabajos. Si algo falla, se queda el móvil de siempre.
+const zona = document.getElementById('trabajos');
+new IntersectionObserver(async (e, o) => {
+    if (!e.some(x => x.isIntersecting)) return; o.disconnect();
+    try {
+        const [{ motor }, { TEMAS }] = await Promise.all([import('./portada/movil.js'), import('./portada/pantallas.js')]), m = await motor(); window.__m = m;
+        zona.querySelectorAll('.shot.tres').forEach(s => {
+            const d = s.dataset, v = m.vista(s.querySelector('.esc'), d.sector ? { sector: d.sector } : { k: d.k, lugar: d.lugar, barra: +d.barra, nombre: d.nombre, tema: TEMAS[d.k] }), [r, g] = s.querySelectorAll('.mandos button');
+            const texto = t => g.textContent = t ? 'Ver por delante' : 'Ver por detrás'; r.onclick = () => { texto(false); v.reserva(); }; g.onclick = () => texto(v.vuelta());
+            if (!d.sector) return;
+            const n = document.getElementById('tu-n'), wa = document.getElementById('tu-wa'), quien = { restaurante: 'un restaurante', tienda: 'una tienda', gimnasio: 'un gimnasio', hotel: 'un hotel', clinica: 'una clínica', taller: 'un taller' }, hace = { restaurante: 'Hacer una reserva', tienda: 'Hacer un pedido', gimnasio: 'Reservar clase', hotel: 'Hacer una reserva', clinica: 'Pedir cita', taller: 'Pedir cita' };
+            const pon = () => { const k = document.querySelector('[name=tsector]:checked').value, t = n.value.trim(); r.textContent = hace[k]; s.style.setProperty('--local', `url(portada/${k}-fondo.jpg)`); wa.href = 'https://wa.me/34644694667?text=' + encodeURIComponent(`Hola, he visto vuestros trabajos. Tengo ${quien[k]}${t ? ' que se llama ' + t : ''} y me gustaría una web así.`); return k; };
+            n.addEventListener('input', () => { pon(); v.llama(n.value); }); document.querySelectorAll('[name=tsector]').forEach(i => i.addEventListener('change', () => { texto(false); v.elige(pon()); }));
+            if (n.value) v.llama(n.value); const k = pon(); if (k !== d.sector) v.elige(k);
+        });
+    } catch (x) { console.warn('Sin 3D', x); }
+}, { rootMargin: '1200px 0px' }).observe(zona);
 </script>
-
 </body>
 </html>

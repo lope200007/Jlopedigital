@@ -25,7 +25,7 @@ export const SECTORES = {
 };
 
 const fotos = new Map();
-function foto(u) { if (!fotos.has(u)) fotos.set(u, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { fotos.delete(u); ok(null); }; i.src = u; })); return fotos.get(u); }
+export function foto(u) { if (!fotos.has(u)) fotos.set(u, new Promise(ok => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { fotos.delete(u); ok(null); }; i.src = u; })); return fotos.get(u); }
 function lienzo(h) { const c = document.createElement('canvas'); c.width = AN * E; c.height = Math.round(h * E); const x = c.getContext('2d'); x.scale(E, E); x.textBaseline = 'alphabetic'; return [c, x]; }
 const letra = (x, t, f, p = 400) => { x.font = `${p} ${t}px "${f}", sans-serif`; };
 function caja(x, a, b, w, h, r) { x.beginPath(); x.roundRect(a, b, w, h, r); }
@@ -82,19 +82,38 @@ export async function pagina(k, nombre) {
 // Capa fija: hora, cabecera con el nombre y botón de abajo
 export function fija(k, nombre) {
     const s = SECTORES[k], [c, x] = lienzo(AL), claro = k === 'tienda'; x.fillStyle = s.fondo; x.fillRect(0, 0, AN, 106); x.fillStyle = 'rgba(128,128,128,.18)'; x.fillRect(0, 105, AN, 1);
-    x.fillStyle = s.tinta; letra(x, 16, T, 600); x.fillText('23:47', 44, 33);
-    [0, 1, 2, 3].forEach(i => { caja(x, 292 + i * 5, 31 - i * 2.6 - 2, 3.4, 4 + i * 2.6, 1); x.fill(); }); x.lineWidth = 1.2; x.strokeStyle = s.tinta; caja(x, 322, 20.5, 25, 12, 3.6); x.globalAlpha = .5; x.stroke(); x.globalAlpha = 1; caja(x, 324, 22.5, 17, 8, 2); x.fill(); caja(x, 348.5, 24.5, 1.8, 4, 1); x.fill();
+    x.fillStyle = s.tinta; letra(x, 16, T, 600); x.fillText('23:47', 44, 33); estado(x, s.tinta);
     const n = s.fina === G ? nombre.toUpperCase() : nombre; ajusta(x, n, 255, s.fina === S ? 29 : 23, s.fina, s.fina === T ? 700 : 400); x.fillStyle = s.tinta; x.fillText(n, 24, 85); x.strokeStyle = s.tinta; x.lineWidth = 2; x.lineCap = 'round'; [73, 81].forEach(y => { x.beginPath(); x.moveTo(342, y); x.lineTo(364, y); x.stroke(); });
     const g = x.createLinearGradient(0, 730, 0, 765), h = s.fondo; g.addColorStop(0, h + '00'); g.addColorStop(1, h); x.fillStyle = g; x.fillRect(0, 730, AN, 114); boton(x, s, s.boton, 24, 760, 342, 52); x.fillStyle = s.tinta; caja(x, 128, 829, 134, 5, 3); x.fill();
-    x.fillStyle = '#000'; caja(x, 134, 11, 122, 35, 18); x.fill(); return c;
+    isla(x); return c;
 }
+function estado(x, col) {
+    [0, 1, 2, 3].forEach(i => { caja(x, 292 + i * 5, 31 - i * 2.6 - 2, 3.4, 4 + i * 2.6, 1); x.fill(); }); x.lineWidth = 1.2; x.strokeStyle = col; caja(x, 322, 20.5, 25, 12, 3.6); x.globalAlpha = .5; x.stroke(); x.globalAlpha = 1; caja(x, 324, 22.5, 17, 8, 2); x.fill(); caja(x, 348.5, 24.5, 1.8, 4, 1); x.fill();
+}
+function isla(x) { x.fillStyle = '#000'; caja(x, 134, 11, 122, 35, 18); x.fill(); const g = x.createRadialGradient(236, 26, 1, 238, 28.5, 9); g.addColorStop(0, '#2c3a63'); g.addColorStop(.35, '#111a33'); g.addColorStop(.75, '#06070c'); g.addColorStop(1, '#0d0d0f'); x.fillStyle = g; x.beginPath(); x.arc(238, 28.5, 8.5, 0, 7); x.fill(); }
+// Capa fija de un trabajo real: hora arriba y la barra de botones de esa web abajo
+export function fijaReal(pag, barra) {
+    const [c, x] = lienzo(AL), m = document.createElement('canvas'); m.width = m.height = 1; const y = m.getContext('2d'); y.drawImage(pag, 4, 4, 1, 1, 0, 0, 1, 1); const [r, g, b] = y.getImageData(0, 0, 1, 1).data, col = r * .3 + g * .59 + b * .11 > 140 ? '#111' : '#fff';
+    x.fillStyle = `rgb(${r},${g},${b})`; x.fillRect(0, 0, AN, 48); x.fillStyle = col; letra(x, 16, T, 600); x.fillText('23:47', 44, 33); estado(x, col); if (barra) { const h = barra.height / barra.width * AN; x.drawImage(barra, 0, AL - h, AN, h); } isla(x); return c;
+}
+// Colores y textos de la simulación en cada trabajo
+export const TEMAS = {
+    petalo: { tarjeta: '#FFF7F9', tinta: '#3A1A25', gris: '#8A6A74', marca: '#D9648A', sobre: '#fff', fina: S, hoja: ['Ramo listo', 'El pedido se abre escrito en WhatsApp'], aviso: ['Nuevo pedido', 'Ramo mediano · tarjeta «Para Lucía»'] },
+    patitas: { tarjeta: '#FFFBF4', tinta: '#1E2B24', gris: '#6C756E', marca: '#1F5A43', sobre: '#fff', fina: T, hoja: ['Pedido hecho', 'Cama en dónut · envío a casa'], aviso: ['Nuevo pedido', 'Cama en dónut · envío a casa'] },
+    restaurante: { tarjeta: '#211A15', tinta: '#F6EFE4', gris: '#B7AA98', marca: '#B4401F', sobre: '#fff', fina: S, hoja: ['Mesa reservada', 'Viernes, 21:00 · 4 personas'], aviso: ['Nueva reserva', 'Marta · viernes 21:00 · 4 personas'] },
+    clinica: { tarjeta: '#FFFDF9', tinta: '#22302A', gris: '#6F7A74', marca: '#4F7159', sobre: '#fff', fina: S, hoja: ['Cita pedida', 'Higiene facial · jueves, 17:30'], aviso: ['Nueva cita', 'Laura · higiene facial · jueves 17:30'] },
+    gimnasio: { tarjeta: '#1A1C21', tinta: '#fff', gris: '#A9ACB4', marca: '#F2B90F', sobre: '#141414', fina: T, hoja: ['Plaza reservada', 'Boxeo fitness · hoy, 18:00'], aviso: ['Nueva reserva', 'Iván · boxeo fitness · hoy 18:00'] },
+    hotel: { tarjeta: '#fff', tinta: '#10304A', gris: '#6A7A86', marca: '#123B4F', sobre: '#fff', fina: S, hoja: ['Habitación reservada', 'Doble Vista Mar · 3 noches'], aviso: ['Reserva directa', 'Carmen · Doble Vista Mar · 3 noches'] },
+    taller: { tarjeta: '#fff', tinta: '#141414', gris: '#6B6F75', marca: '#F2C300', sobre: '#141414', fina: T, hoja: ['Presupuesto pedido', 'Pastillas de freno y aceite'], aviso: ['Nuevo presupuesto', 'Andrés · pastillas de freno y aceite'] },
+    galindo: { tarjeta: '#171717', tinta: '#fff', gris: '#A5A5A5', marca: '#F2B90F', sobre: '#141414', fina: T, hoja: ['Reserva escrita', 'Se abre en WhatsApp, lista para enviar'], aviso: ['Nuevo WhatsApp', '«Hola, quiero reservar corte con barba»'] }
+};
 // Lo que pasa al pulsar: el cliente ve la confirmación…
 export function hoja(k) {
-    const s = SECTORES[k], [c, x] = lienzo(300); x.fillStyle = s.tarjeta; caja(x, 0, 0, AN, 340, 30); x.fill(); x.fillStyle = 'rgba(128,128,128,.4)'; caja(x, 173, 12, 44, 5, 3); x.fill(); x.fillStyle = '#2E9E5B'; x.beginPath(); x.arc(195, 78, 31, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(182, 79); x.lineTo(191, 88); x.lineTo(209, 68); x.stroke();
+    const s = SECTORES[k] || k, [c, x] = lienzo(300); x.fillStyle = s.tarjeta; caja(x, 0, 0, AN, 340, 30); x.fill(); x.fillStyle = 'rgba(128,128,128,.4)'; caja(x, 173, 12, 44, 5, 3); x.fill(); x.fillStyle = '#2E9E5B'; x.beginPath(); x.arc(195, 78, 31, 0, 7); x.fill(); x.strokeStyle = '#fff'; x.lineWidth = 5; x.lineCap = x.lineJoin = 'round'; x.beginPath(); x.moveTo(182, 79); x.lineTo(191, 88); x.lineTo(209, 68); x.stroke();
     x.textAlign = 'center'; x.fillStyle = s.tinta; letra(x, s.fina === S ? 35 : 28, s.fina, s.fina === T ? 700 : 400); x.fillText(s.fina === G ? s.hoja[0].toUpperCase() : s.hoja[0], 195, 158); x.fillStyle = s.gris; letra(x, 17, I); x.fillText(s.hoja[1], 195, 190); boton(x, s, 'Hecho', 24, 222, 342, 52); return c;
 }
 // …y al dueño le llega el aviso
 export function aviso(k, nombre) {
-    const s = SECTORES[k], [c, x] = lienzo(92); x.fillStyle = 'rgba(38,37,36,.97)'; caja(x, 10, 4, 370, 82, 24); x.fill(); x.fillStyle = s.marca; caja(x, 24, 22, 46, 46, 12); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; letra(x, 25, T, 700); x.fillText((nombre.trim()[0] || 'T').toUpperCase(), 47, 54); x.textAlign = 'left'; letra(x, 16, I, 600); x.fillText(s.aviso[0], 84, 40); x.fillStyle = 'rgba(255,255,255,.78)'; ajusta(x, s.aviso[1], 280, 15, I, 400); x.fillText(s.aviso[1], 84, 63); x.fillStyle = 'rgba(255,255,255,.55)'; letra(x, 13, I); x.textAlign = 'right'; x.fillText('ahora', 364, 39); return c;
+    const s = SECTORES[k] || k, [c, x] = lienzo(92); x.fillStyle = 'rgba(38,37,36,.97)'; caja(x, 10, 4, 370, 82, 24); x.fill(); x.fillStyle = s.marca; caja(x, 24, 22, 46, 46, 12); x.fill(); x.fillStyle = '#fff'; x.textAlign = 'center'; letra(x, 25, T, 700); x.fillText((nombre.trim()[0] || 'T').toUpperCase(), 47, 54); x.textAlign = 'left'; letra(x, 16, I, 600); x.fillText(s.aviso[0], 84, 40); x.fillStyle = 'rgba(255,255,255,.78)'; ajusta(x, s.aviso[1], 280, 15, I, 400); x.fillText(s.aviso[1], 84, 63); x.fillStyle = 'rgba(255,255,255,.55)'; letra(x, 13, I); x.textAlign = 'right'; x.fillText('ahora', 364, 39); return c;
 }
 export const letras = () => Promise.all([`400 30px "${S}"`, `400 30px "${G}"`, `700 30px "${T}"`, `600 16px "${T}"`, `400 16px "${I}"`, `500 16px "${I}"`, `600 16px "${I}"`].map(f => document.fonts.load(f, 'aáñ€').catch(() => 0)));
