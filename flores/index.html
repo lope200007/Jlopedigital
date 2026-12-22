@@ -224,12 +224,15 @@
         .v-bot svg { width: 20px; height: 20px; }
         .v-bot button:disabled { opacity: .45; }
         .v-bot button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-        .v-pista { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: rgba(58,34,41,.82); color: #fff; font-size: 13.5px; line-height: 1.35; padding: 8px 14px; border-radius: 999px; text-align: center; transition: opacity .4s ease; pointer-events: none; }
+        .v-vistas { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); display: flex; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.9); box-shadow: 0 6px 16px -8px rgba(58,34,41,.5); }
+        .v-vistas button { min-height: 44px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 600; }
+        .v-vistas button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+        .v-pista { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); background: rgba(58,34,41,.82); color: #fff; font-size: 13.5px; line-height: 1.35; padding: 8px 14px; border-radius: 999px; text-align: center; transition: opacity .4s ease; pointer-events: none; }
         .v-pista.off { opacity: 0; }
         .mesa-f { padding: 14px 4px 4px; }
         .mf-cab { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; min-height: 44px; margin-bottom: 8px; }
         .mf-cab b { font-size: 15.5px; }
-        .mf-acc { display: flex; gap: 8px; } .mf-acc[hidden], .mf-col[hidden], .mf-sor[hidden], .bandeja[hidden] { display: none; }
+        .mf-acc { display: flex; gap: 8px; } .mf-acc[hidden], .mf-col[hidden], .mf-sor[hidden], .v-vistas[hidden], .bandeja[hidden] { display: none; }
         .mf-acc button, .mf-sor { min-height: 44px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1.5px solid var(--line); font-weight: 600; font-size: 14px; }
         .mf-acc .fuerte { background: var(--ink); border-color: var(--ink); color: #fff; }
         .bandeja { display: grid; grid-template-columns: repeat(7, minmax(68px, 1fr)); gap: 6px; overflow-x: auto; margin: 0 -4px 12px; padding: 4px; scrollbar-width: none; }
@@ -688,6 +691,7 @@
                     <div class="desde" id="desde"><img alt=""><span>basado en</span></div>
                     <div class="v-bot"><button type="button" id="v-atras" aria-label="Deshacer el último cambio" title="Deshacer" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7 4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 0 12" transform="translate(0 -4)"/></svg></button><button type="button" id="v-cerca" aria-pressed="false" aria-label="Ver de cerca" title="Ver de cerca"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.3-4.3M11 8.5v5M8.5 11h5"/></svg></button><button type="button" id="v-foto" aria-label="Guardar una foto de tu ramo" title="Guardar foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg></button></div>
                     <p class="v-pista" id="v-pista">Arrastra para girarlo. Toca una flor para cambiarla.</p>
+                    <div class="v-vistas" id="v-vistas" role="group" aria-label="Ver el ramo"><button type="button" data-ver="frente" aria-pressed="true">Frente</button><button type="button" data-ver="arriba" aria-pressed="false">Arriba</button><button type="button" data-ver="lado" aria-pressed="false">Lado</button><button type="button" data-ver="detras" aria-pressed="false">Detrás</button></div>
                 </div>
                 <div class="mesa-f" id="mesa-f">
                     <div class="mf-cab"><b id="mf-t" aria-live="polite">Añade flores</b><div class="mf-acc" id="mf-acc" hidden><button type="button" id="mf-otra">Otra igual</button><button type="button" id="mf-quitar">Quitar</button><button type="button" id="mf-listo" class="fuerte">Listo</button></div><button type="button" class="mf-sor" id="mf-sor">Sorpréndeme</button></div>
@@ -1089,6 +1093,8 @@
     $('lista-f').addEventListener('click', function (e) { var b = e.target.closest('button'), f; if (!b) return; if (b.dataset.menos) { f = porId(+b.dataset.menos); var u = est.flores.filter(function (x) { return x.t === f.t && x.c === f.c && x.b === f.b; }); quita(u[u.length - 1].i); } else { f = porId(+b.dataset.mas); anade(f.t, f.c, f.b); } });
     $('v-atras').addEventListener('click', function () { var a = atras.pop(); if (!a) return; a = JSON.parse(a); est.flores = a.f; base = a.b; est.papel = a.p; est.verde = a.v; est.perlas = a.l; pintar(); });
     $('v-cerca').addEventListener('click', function () { var on = this.getAttribute('aria-pressed') !== 'true'; this.setAttribute('aria-pressed', on ? 'true' : 'false'); if (v3) v3.cerca(on); });
+    function vista(n) { document.querySelectorAll('#v-vistas button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.ver === n ? 'true' : 'false'); }); }
+    $('v-vistas').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b && v3) { vista(b.dataset.ver); v3.vista(b.dataset.ver); } });
     $('v-foto').addEventListener('click', function () { if (!v3) return; var im = new Image(); im.onload = function () { v3.foto(im).toBlob(function (b) { var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'mi-ramo-petalo-eterno.jpg'; a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); avisar('Foto de tu ramo guardada.'); }, 'image/jpeg', .92); }; im.src = 'img/r3-fondo.jpg'; });
     // Combinaciones de colores que quedan bien juntas
     $('mf-sor').addEventListener('click', function () {
@@ -1096,7 +1102,7 @@
         cambia(function () { est.flores = []; for (var k = 0; k < n; k++) { var c = p[(k + a) % 3]; est.flores.push(nueva(p[0] === 'amarillo' && k === 1 ? 'girasol' : T[k], c, T[k] === 'lirio' && Math.random() > .5 ? p[(k + a + 1) % 3] : null)); } est.papel = pp[Math.floor(Math.random() * 4)]; est.verde = true; elegida = null; });
     });
     var sin3d = false;
-    function plano() { sin3d = true; $('vista').classList.add('sin3d'); $('v-cerca').hidden = $('v-foto').hidden = $('v-pista').hidden = true; pintar(); }
+    function plano() { sin3d = true; $('vista').classList.add('sin3d'); $('v-cerca').hidden = $('v-foto').hidden = $('v-pista').hidden = $('v-vistas').hidden = true; pintar(); }
     new IntersectionObserver(function (e) { document.querySelector('.barra').classList.toggle('fuera', e[0].isIntersecting); }, { rootMargin: '-45% 0px -45% 0px' }).observe($('disena'));
     // El 3D se carga cuando la persona se acerca a esta parte, para no frenar el resto de la página
     new IntersectionObserver(function (e, o) {
@@ -1104,6 +1110,7 @@
         import('./ramo3d.js').then(function (m) {
             var h = m.crear(prev, {
                 alTocar: function (i) { elegida = i; $('v-pista').classList.add('off'); pintar(); if (i) { $('v-pista').textContent = 'Arrastra esta flor para cambiarla de sitio.'; $('v-pista').classList.remove('off'); } },
+                alGirar: function () { vista(null); $('v-pista').classList.add('off'); },
                 alMover: function () { base = null; $('v-pista').classList.add('off'); pintar(); },
                 alCargar: function () { v3 = h; pintar(); setTimeout(minis, 60); setTimeout(function () { if (!elegida) $('v-pista').classList.add('off'); }, 9000); }
             });
